@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] - unreleased
+## [1.0.0] - 2026-11-28
 
 A rewrite for the current TickerDB API. It breaks 0.2 code: see "Upgrading from 0.2" in the README.
 
