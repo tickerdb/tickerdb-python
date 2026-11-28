@@ -3,7 +3,14 @@
 [![PyPI version](https://img.shields.io/pypi/v/tickerdb.svg)](https://pypi.org/project/tickerdb/)
 [![Python versions](https://img.shields.io/pypi/pyversions/tickerdb.svg)](https://pypi.org/project/tickerdb/)
 
-Point-in-time market data for US stocks, ETFs and crypto: price, trend, momentum, fundamentals, insiders, funds and financial statements, as named bands (`momentum_rsi_zone = "oversold"`) plus raw values. This is the official Python client for the [TickerDB API](https://tickerdb.com/docs).
+**Market data for AI agents.** Technicals, fundamentals, SEC filings, insider trades and macro, ready to search and backtest. This is the official Python client for the [TickerDB API](https://tickerdb.com/docs).
+
+- **10,000+ tickers.** US stocks, ETFs and crypto, daily and weekly.
+- **Full-market screening.** Filter every stock on any field and any date, in one call.
+- **Point in time.** Each date only uses data that was public by then, without lookahead bias.
+- **Direct from the SEC.** Built from SEC EDGAR filings: 10-K, 10-Q, 8-K, Form 4, 13F and N-PORT.
+
+**Work 6.2x faster, on 55% fewer tokens.** TickerDB does the computing for you: trends, patterns and valuations for every stock, with their history, as named bands (`momentum_rsi_zone = "oversold"`) plus raw values. So there's no pipeline to build. You just ask for what you want. See the [benchmarks](https://tickerdb.com/benchmarks).
 
 ```bash
 pip install "tickerdb[pandas]"
