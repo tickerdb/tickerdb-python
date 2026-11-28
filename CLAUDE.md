@@ -8,3 +8,4 @@ This library follows the TickerDB API; it never leads it.
 - Hand-written code is only what the document cannot say: sending, retries, errors, paging, `Result`, the search builder and device login (`client.py`, `_transport.py`, `exceptions.py`, `query.py`, `auth.py`).
 - Tests run against a recording transport (`python -m pytest`). `python -m pytest -m live` makes a few real calls and needs a key in `TICKERDB_LIVE_KEY`.
 - Pushing and publishing to PyPI are the owner's call each time.
+- Releasing: `.github/workflows/publish.yml` uploads to PyPI on a push to `main` whose `_version.py` version PyPI does not have yet (trusted publishing, no token). A push without a version bump only builds.

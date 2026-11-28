@@ -1,0 +1,80 @@
+name: Publish
+
+# Every push to main builds the package. It is uploaded to PyPI only when
+# src/tickerdb/_version.py holds a version PyPI does not have yet (PyPI never
+# lets a version be reused), so a release is: bump the version, push.
+#
+# No token is stored: PyPI trusts this workflow directly ("trusted publishing").
+# One-time setup on pypi.org, project tickerdb -> Publishing -> add a GitHub
+# publisher: owner tickerdb, repository tickerdb-python, workflow publish.yml,
+# environment pypi.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      new: ${{ steps.version.outputs.new }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[dev]" build twine
+      - run: python -m ruff check .
+      - run: python -m pytest
+      - name: Build
+        run: python -m build
+      - name: Check the package
+        run: python -m twine check --strict dist/*
+      - name: Is this version on PyPI already?
+        id: version
+        run: |
+          version=$(python -c "import tickerdb; print(tickerdb.__version__)")
+          status=$(curl -s -o /dev/null -w "%{http_code}" "https://pypi.org/pypi/tickerdb/${version}/json")
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          if [ "$status" = "404" ]; then
+            echo "new=true" >> "$GITHUB_OUTPUT"
+            echo "tickerdb ${version} is not on PyPI: it will be published." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$status" = "200" ]; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            echo "tickerdb ${version} is already on PyPI: nothing to publish." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "PyPI answered ${status} for tickerdb ${version}; not publishing on a guess." >&2
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish ${{ needs.build.outputs.version }} to PyPI
+    needs: build
+    if: needs.build.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/tickerdb/${{ needs.build.outputs.version }}/
+    permissions:
+      id-token: write # lets PyPI verify this workflow; no token is stored
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

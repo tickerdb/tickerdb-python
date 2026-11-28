@@ -143,6 +143,8 @@ python -m pytest                       # the tests compare the library with the 
 python -m pytest -m live               # a few real calls (needs a key)
 ```
 
+A push to `main` with a new version in `src/tickerdb/_version.py` is published to PyPI by `.github/workflows/publish.yml`.
+
 ## Upgrading from 0.2
 
 1.0 is a rewrite for the current API, and it breaks 0.2 code.
