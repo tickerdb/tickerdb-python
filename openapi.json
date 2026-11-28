@@ -1969,7 +1969,7 @@
                     "momentum_rsi_zone"
                   ],
                   "band_contract": "bands-2.18.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "date": null,
                   "latest_dates_by_asset_class": {
                     "stock": "2026-09-04",
@@ -2381,7 +2381,7 @@
                   "order": "asset, then date: every row of one asset is contiguous; ticker is the symbol the asset held on the row date, asset_id stays the same across ticker changes; t...",
                   "page_size": 90000,
                   "band_contract": "bands-2.18.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "history_start": "2019-01-01",
                   "plan": "Pro",
                   "start": "2026-11-02",
@@ -2649,7 +2649,7 @@
                   "order": "asset, then date: every row of one asset is contiguous; ticker is the symbol the asset held on the row date, asset_id stays the same across ticker changes; t...",
                   "page_size": 90000,
                   "band_contract": "bands-2.18.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "history_start": "2019-01-01",
                   "plan": "Pro",
                   "start": "2026-11-02",
@@ -2899,7 +2899,7 @@
                   "level": "market",
                   "timeframe": "daily",
                   "band_contract": "bands-2.18.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "fields": [
                     "market_fear_greed_score",
                     "market_fear_greed_zone"
@@ -5926,7 +5926,7 @@
                 "example": {
                   "level": "model",
                   "model_band_contract": "model-bands-1.1.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "row_count": 4,
                   "models": [
                     {
@@ -6307,7 +6307,7 @@
                 "example": {
                   "level": "model",
                   "model_band_contract": "model-bands-1.1.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "limit": 5,
                   "offset": 0,
                   "has_more": false,
@@ -6508,7 +6508,7 @@
                 "example": {
                   "level": "model",
                   "model_band_contract": "model-bands-1.1.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "model": "zec-3020-breakout",
                   "name": "ZEC 3020 Breakout",
                   "summary": "An open-source trading model for Zcash that runs in Claude or ChatGPT.",
@@ -6722,7 +6722,7 @@
                   "level": "model",
                   "model": "zec-3020-breakout",
                   "model_band_contract": "model-bands-1.1.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "fields": [
                     "model_segment",
                     "model_equity_ratio"
@@ -6935,7 +6935,7 @@
                   "level": "model",
                   "model": "zec-3020-breakout",
                   "model_band_contract": "model-bands-1.1.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "date": "2026-11-23",
                   "model_segment": "live",
                   "cash_pct": 100,
@@ -7356,7 +7356,7 @@
                   "level": "model",
                   "model": "zec-3020-breakout",
                   "model_band_contract": "model-bands-1.1.0",
-                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; SEC statements and fund holdings also need an EDGAR filing date on or before the snapshot date",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date; fund holdings also need an EDGAR filing date on or before the snapshot date",
                   "limit": 5,
                   "offset": 0,
                   "has_more": true,
