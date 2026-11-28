@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/tickerdb/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tickerdb"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "scripts", "openapi.json", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[project]
+name = "tickerdb"
+dynamic = ["version"]
+description = "Point-in-time market data for US stocks, ETFs and crypto: the official Python client for the TickerDB API."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "TickerDB", email = "support@tickerdb.com" },
+]
+keywords = ["finance", "stocks", "crypto", "etf", "market-data", "backtesting", "point-in-time", "sec-filings", "api"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.24.0",
+]
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+dev = [
+    "pytest>=7.0",
+    "pandas>=1.5",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Homepage = "https://tickerdb.com"
+Documentation = "https://tickerdb.com/docs"
+Repository = "https://github.com/tickerdb/tickerdb-python"
+Changelog = "https://github.com/tickerdb/tickerdb-python/blob/main/CHANGELOG.md"
+Issues = "https://github.com/tickerdb/tickerdb-python/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["live: calls the real API (needs TICKERDB_API_KEY; run with -m live)"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 180
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/tickerdb/_generated.py" = ["E501"]
+"src/tickerdb/fields.py" = ["E501"]
