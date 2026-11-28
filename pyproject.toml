@@ -17,7 +17,7 @@ dynamic = ["version"]
 description = "Market data for AI agents: point-in-time technicals, fundamentals, SEC filings, insider trades and macro. The official Python client for the TickerDB API."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [
     { name = "TickerDB", email = "support@tickerdb.com" },
 ]
@@ -28,7 +28,6 @@ classifiers = [
     "Intended Audience :: Financial and Insurance Industry",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -64,7 +63,7 @@ addopts = "-m 'not live'"
 
 [tool.ruff]
 line-length = 180
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]

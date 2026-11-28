@@ -25,7 +25,7 @@ A rewrite for the current TickerDB API. It breaks 0.2 code: see "Upgrading from 
 - Exceptions follow the API's error types: `InvalidRequestError`, `AuthenticationError`,
   `InsufficientCreditsError` (402), `PlanRestrictedError`, `NotFoundError`, `RateLimitError`,
   `ServiceUnavailableError`.
-- Python 3.9 or newer.
+- Python 3.10 or newer (3.9 has reached its end of life).
 
 ## [0.2.2] - 2026-07-14
 
