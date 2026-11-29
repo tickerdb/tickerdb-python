@@ -1111,8 +1111,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -1127,7 +1136,7 @@
           "Market data"
         ],
         "summary": "Daily or weekly OHLCV bars for a stock, ETF or crypto pair, split-adjusted, from 2019.",
-        "description": "Daily or weekly OHLCV bars for a stock, ETF or crypto pair, split-adjusted, from 2019.\n\nCredits: 1 per 100 bars of limit (default 100), or of the start-end span when shorter.\n\nDocs: https://tickerdb.com/docs/ohlcv",
+        "description": "Daily or weekly OHLCV bars for a stock, ETF or crypto pair, split-adjusted, from 2019.\n\nCredits: 1 per 100 bars returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/ohlcv",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/ohlcv"
         },
@@ -1435,8 +1444,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -1451,7 +1469,7 @@
           "Market data"
         ],
         "summary": "Screen 10,000+ US stocks, ETFs and crypto by any band or raw value (e.g. RSI oversold, strong uptrend, cheap P/E), on...",
-        "description": "Screen 10,000+ US stocks, ETFs and crypto by any band or raw value (e.g. RSI oversold, strong uptrend, cheap P/E), on the latest or any past date.\n\nCredits: 1 per 100 rows of limit (default 20, at most 250).\n\nDocs: https://tickerdb.com/docs/search",
+        "description": "Screen 10,000+ US stocks, ETFs and crypto by any band or raw value (e.g. RSI oversold, strong uptrend, cheap P/E), on the latest or any past date.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/search",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/search"
         },
@@ -1459,7 +1477,7 @@
           {
             "name": "filters",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string"
             },
@@ -1588,6 +1606,20 @@
               "type": "string"
             },
             "description": "Fund ticker, e.g. SPY (holdings on the date)"
+          },
+          {
+            "name": "adjustment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "split",
+                "raw"
+              ],
+              "default": "split"
+            },
+            "description": "Basis of the price fields (trend_ma*_price, support/resistance_level_price) in filters, sort and results: split (default, split-adjusted to today, as /v1/summary) or raw (as stored: each row date's own basis)"
           }
         ],
         "x-rows": "results",
@@ -1680,6 +1712,12 @@
                         "null"
                       ]
                     },
+                    "has_more": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
                     "results": {
                       "type": "array",
                       "items": {
@@ -1705,6 +1743,7 @@
                   ],
                   "filter_count": 1,
                   "result_count": 5,
+                  "has_more": false,
                   "results": [
                     {
                       "ticker": "AADX",
@@ -1765,8 +1804,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -1781,7 +1829,7 @@
           "Market data"
         ],
         "summary": "Chosen fields for every ticker in the universe on one date: a whole-market cross-section.",
-        "description": "Chosen fields for every ticker in the universe on one date: a whole-market cross-section.\n\nCredits: 25 per 10 fields.\n\nDocs: https://tickerdb.com/docs/universe",
+        "description": "Chosen fields for every ticker in the universe on one date: a whole-market cross-section.\n\nCredits: 25 per 10 fields, any date (75 at most); an empty answer is free.\n\nDocs: https://tickerdb.com/docs/universe",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/universe"
         },
@@ -1858,6 +1906,20 @@
               "type": "string"
             },
             "description": "Fund ticker, e.g. SPY (holdings on the date)"
+          },
+          {
+            "name": "adjustment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "split",
+                "raw"
+              ],
+              "default": "split"
+            },
+            "description": "Basis of the price fields (trend_ma*_price, support/resistance_level_price) in filters, sort and results: split (default, split-adjusted to today, as /v1/summary) or raw (as stored: each row date's own basis)"
           }
         ],
         "x-rows": "rows",
@@ -2009,8 +2071,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -2025,7 +2096,7 @@
           "Market data"
         ],
         "summary": "Point-in-time history of chosen fields for many tickers over a date range (a panel for backtests), paged.",
-        "description": "Point-in-time history of chosen fields for many tickers over a date range (a panel for backtests), paged.\n\nCredits: the dry_run price of the request (later pages: the minimum).\n\nDocs: https://tickerdb.com/docs/history",
+        "description": "Point-in-time history of chosen fields for many tickers over a date range (a panel for backtests), paged.\n\nCredits: the same as the equivalent separate calls, charged once on the first page (dry_run and later pages: free).\n\nDocs: https://tickerdb.com/docs/history",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/history"
         },
@@ -2154,7 +2225,7 @@
               ],
               "default": "split"
             },
-            "description": "Price basis: split (default), split_dividend (total return) or raw (as traded)"
+            "description": "Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)"
           },
           {
             "name": "limit",
@@ -2360,6 +2431,25 @@
                       "type": "array",
                       "items": {}
                     },
+                    "pages_remaining": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "row_count": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "has_more": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "next_page_token": {},
                     "rows": {
                       "type": "array",
                       "items": {
@@ -2398,7 +2488,11 @@
                     "multiplier": 1
                   },
                   "pages": 1,
-                  "page_tokens": []
+                  "page_tokens": [],
+                  "pages_remaining": 0,
+                  "row_count": 5,
+                  "has_more": false,
+                  "next_page_token": null
                 }
               }
             }
@@ -2421,8 +2515,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -2628,6 +2731,25 @@
                       "type": "array",
                       "items": {}
                     },
+                    "pages_remaining": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "row_count": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "has_more": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "next_page_token": {},
                     "rows": {
                       "type": "array",
                       "items": {
@@ -2666,7 +2788,11 @@
                     "multiplier": 1
                   },
                   "pages": 1,
-                  "page_tokens": []
+                  "page_tokens": [],
+                  "pages_remaining": 0,
+                  "row_count": 5,
+                  "has_more": false,
+                  "next_page_token": null
                 }
               }
             }
@@ -2686,8 +2812,23 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -2702,7 +2843,7 @@
           "Market data"
         ],
         "summary": "Market-level and macro regime data: breadth, fear and greed, volatility, rates and economic series, per date.",
-        "description": "Market-level and macro regime data: breadth, fear and greed, volatility, rates and economic series, per date.\n\nCredits: 1 for one date; a range: 1 per 100 rows of limit (default 100), or of the span when shorter.\n\nDocs: https://tickerdb.com/docs/market",
+        "description": "Market-level and macro regime data: breadth, fear and greed, volatility, rates and economic series, per date.\n\nCredits: 1 for one date; a range: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/market",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/market"
         },
@@ -2949,8 +3090,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -2965,7 +3115,7 @@
           "Market data"
         ],
         "summary": "What changed for chosen tickers: band flips and new events since the last run, or between two dates.",
-        "description": "What changed for chosen tickers: band flips and new events since the last run, or between two dates.\n\nCredits: 1 for the newest run; between two dates: 1 per ticker.\n\nDocs: https://tickerdb.com/docs/diff",
+        "description": "What changed for chosen tickers: band flips and new events since the last run, or between two dates.\n\nCredits: 1 for the newest run; between two dates: 1 per known ticker.\n\nDocs: https://tickerdb.com/docs/diff",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/diff"
         },
@@ -3152,8 +3302,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -3167,8 +3326,8 @@
         "tags": [
           "Funds and indexes"
         ],
-        "summary": "Search funds and ETFs that file SEC N-PORT holdings, by name or by a ticker they hold.",
-        "description": "Search funds and ETFs that file SEC N-PORT holdings, by name or by a ticker they hold.\n\nCredits: 1 credit.\n\nDocs: https://tickerdb.com/docs/funds#funds",
+        "summary": "Search funds and ETFs that file SEC N-PORT holdings, by name or by the fund's own ticker or SEC series id (who holds ...",
+        "description": "Search funds and ETFs that file SEC N-PORT holdings, by name or by the fund's own ticker or SEC series id (who holds a stock: /v1/funds/holders).\n\nCredits: 1 credit.\n\nDocs: https://tickerdb.com/docs/funds#funds",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/funds#funds"
         },
@@ -3433,8 +3592,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -3449,7 +3617,7 @@
           "Funds and indexes"
         ],
         "summary": "Which funds and ETFs hold a ticker, with shares and weights, from SEC N-PORT filings, point in time.",
-        "description": "Which funds and ETFs hold a ticker, with shares and weights, from SEC N-PORT filings, point in time.\n\nCredits: 1 per 100 rows of limit (default 100).\n\nDocs: https://tickerdb.com/docs/funds#holders",
+        "description": "Which funds and ETFs hold a ticker, with shares and weights, from SEC N-PORT filings, point in time.\n\nCredits: 1, plus 1 per 100 funds beyond the first 100.\n\nDocs: https://tickerdb.com/docs/funds#holders",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/funds#holders"
         },
@@ -3766,8 +3934,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -3782,7 +3959,7 @@
           "Funds and indexes"
         ],
         "summary": "A fund or ETF's holdings with shares and weights, from its SEC N-PORT filings, point in time.",
-        "description": "A fund or ETF's holdings with shares and weights, from its SEC N-PORT filings, point in time.\n\nCredits: 1 per 100 rows of limit (default 500).\n\nDocs: https://tickerdb.com/docs/funds#holdings",
+        "description": "A fund or ETF's holdings with shares and weights, from its SEC N-PORT filings, point in time.\n\nCredits: 1, plus 1 per 100 lines beyond the first 100.\n\nDocs: https://tickerdb.com/docs/funds#holdings",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/funds#holdings"
         },
@@ -4204,8 +4381,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -4399,8 +4585,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -4415,7 +4610,7 @@
           "Funds and indexes"
         ],
         "summary": "An index's members on a date, point in time.",
-        "description": "An index's members on a date, point in time.\n\nCredits: 1 per 100 of the index's members on the date.\n\nDocs: https://tickerdb.com/docs/funds#members",
+        "description": "An index's members on a date, point in time.\n\nCredits: 1, plus 1 per 100 members beyond the first 100.\n\nDocs: https://tickerdb.com/docs/funds#members",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/funds#members"
         },
@@ -4596,8 +4791,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -4987,8 +5191,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -5003,7 +5216,7 @@
           "Insiders"
         ],
         "summary": "An insider's disclosed trades by disclosure date: Form 4, 13F changes or congressional reports.",
-        "description": "An insider's disclosed trades by disclosure date: Form 4, 13F changes or congressional reports.\n\nCredits: 1 per 100 rows of limit (default 100).\n\nDocs: https://tickerdb.com/docs/insiders",
+        "description": "An insider's disclosed trades by disclosure date: Form 4, 13F changes or congressional reports.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/insiders",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/insiders"
         },
@@ -5472,8 +5685,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -5488,7 +5710,7 @@
           "Insiders"
         ],
         "summary": "What an insider's disclosures say they hold, as of a date.",
-        "description": "What an insider's disclosures say they hold, as of a date.\n\nCredits: 1 per 100 rows of limit (default 100).\n\nDocs: https://tickerdb.com/docs/insiders",
+        "description": "What an insider's disclosures say they hold, as of a date.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/insiders",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/insiders"
         },
@@ -5798,8 +6020,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -6022,8 +6253,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -6038,7 +6278,7 @@
           "Models"
         ],
         "summary": "Which of TickerDB's trading models currently hold a ticker.",
-        "description": "Which of TickerDB's trading models currently hold a ticker.\n\nCredits: 1 per 100 rows of limit (default 250).\n\nDocs: https://tickerdb.com/docs/models",
+        "description": "Which of TickerDB's trading models currently hold a ticker.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/models",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/models"
         },
@@ -6354,8 +6594,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -6544,8 +6793,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -6560,7 +6818,7 @@
           "Models"
         ],
         "summary": "A trading model's daily equity and signal history.",
-        "description": "A trading model's daily equity and signal history.\n\nCredits: 1 per 100 rows of limit (default 100).\n\nDocs: https://tickerdb.com/docs/models",
+        "description": "A trading model's daily equity and signal history.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/models",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/models"
         },
@@ -6709,6 +6967,12 @@
                         "null"
                       ]
                     },
+                    "has_more": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
                     "rows": {
                       "type": "array",
                       "items": {
@@ -6731,6 +6995,7 @@
                   "end": null,
                   "order": "desc",
                   "row_count": 5,
+                  "has_more": false,
                   "rows": [
                     {
                       "date": "2026-11-23",
@@ -6791,8 +7056,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -6963,8 +7237,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -6979,7 +7262,7 @@
           "Models"
         ],
         "summary": "A trading model's closed and open trades.",
-        "description": "A trading model's closed and open trades.\n\nCredits: 1 per 100 rows of limit (default 100).\n\nDocs: https://tickerdb.com/docs/models",
+        "description": "A trading model's closed and open trades.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/models",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/models"
         },
@@ -7421,8 +7704,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -7437,7 +7729,7 @@
           "Statements"
         ],
         "summary": "Chosen financial statement lines (revenue, net income, cash...) for up to 50 companies, from their own SEC filings, p...",
-        "description": "Chosen financial statement lines (revenue, net income, cash...) for up to 50 companies, from their own SEC filings, point in time.\n\nCredits: 1 per 100 rows of tickers x limit (default 8 periods); with since: of limit (default 100).\n\nDocs: https://tickerdb.com/docs/statements",
+        "description": "Chosen financial statement lines (revenue, net income, cash...) for up to 50 companies, from their own SEC filings, point in time.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/statements",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/statements"
         },
@@ -7499,9 +7791,10 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 1000
             },
-            "description": "Periods per ticker, newest first (default 8); with since: rows per page (default 100)",
+            "description": "Periods per ticker, newest first (default 8, at most 40); with since: rows per page (default 100, at most 1,000 with lines and 250 without)",
             "example": 2
           },
           {
@@ -7814,8 +8107,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -7830,7 +8132,7 @@
           "Statements"
         ],
         "summary": "One company's income statement, balance sheet and cash flow from its own SEC filings, point in time, with every resta...",
-        "description": "One company's income statement, balance sheet and cash flow from its own SEC filings, point in time, with every restatement.\n\nCredits: 1 per 100 periods of limit (default 8, at most 40; revisions counted at 10 versions a period).\n\nDocs: https://tickerdb.com/docs/statements",
+        "description": "One company's income statement, balance sheet and cash flow from its own SEC filings, point in time, with every restatement.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/statements",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/statements"
         },
@@ -8573,8 +8875,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -8589,7 +8900,7 @@
           "Account"
         ],
         "summary": "Every field: its name, type, category, band values and description. Search it instead of guessing a field name.",
-        "description": "Every field: its name, type, category, band values and description. Search it instead of guessing a field name.\n\nCredits: free (the per-key burst limit applies).\n\nDocs: https://tickerdb.com/docs/schema",
+        "description": "Every field: its name, type, category, band values and description. Search it instead of guessing a field name.\n\nCredits: free (the burst limit of the account applies).\n\nDocs: https://tickerdb.com/docs/schema",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/schema"
         },
@@ -8820,8 +9131,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -8836,7 +9156,7 @@
           "Account"
         ],
         "summary": "The newest released date of each asset class and timeframe, and when it was released....",
-        "description": "The newest released date of each asset class and timeframe, and when it was released. Poll it to learn when new data is out.\n\nCredits: free (the per-key burst limit applies).\n\nDocs: https://tickerdb.com/docs/status",
+        "description": "The newest released date of each asset class and timeframe, and when it was released. Poll it to learn when new data is out.\n\nCredits: free (the burst limit of the account applies).\n\nDocs: https://tickerdb.com/docs/status",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/status"
         },
@@ -9330,8 +9650,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -9346,7 +9675,7 @@
           "Account"
         ],
         "summary": "Your plan, its limits, the credits used and left, and the first date your plan can read.",
-        "description": "Your plan, its limits, the credits used and left, and the first date your plan can read.\n\nCredits: free (the per-key burst limit applies).\n\nDocs: https://tickerdb.com/docs/account",
+        "description": "Your plan, its limits, the credits used and left, and the first date your plan can read.\n\nCredits: free (the burst limit of the account applies).\n\nDocs: https://tickerdb.com/docs/account",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/account"
         },
@@ -9499,8 +9828,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -9515,7 +9853,7 @@
           "Watchlist"
         ],
         "summary": "The account's watchlist: the tickers it tracks.",
-        "description": "The account's watchlist: the tickers it tracks.\n\nCredits: free (the per-key burst limit applies).\n\nDocs: https://tickerdb.com/docs/watchlist",
+        "description": "The account's watchlist: the tickers it tracks.\n\nCredits: free (the burst limit of the account applies).\n\nDocs: https://tickerdb.com/docs/watchlist",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/watchlist"
         },
@@ -9618,8 +9956,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -9634,7 +9981,7 @@
           "Watchlist"
         ],
         "summary": "Add tickers to the watchlist. A ticker already there is reported in already, an unknown one in unknown.",
-        "description": "Add tickers to the watchlist. A ticker already there is reported in already, an unknown one in unknown.\n\nCredits: free (the per-key burst limit applies).\n\nDocs: https://tickerdb.com/docs/watchlist",
+        "description": "Add tickers to the watchlist. A ticker already there is reported in already, an unknown one in unknown.\n\nCredits: free (the burst limit of the account applies).\n\nDocs: https://tickerdb.com/docs/watchlist",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/watchlist"
         },
@@ -9807,8 +10154,23 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -9823,7 +10185,7 @@
           "Watchlist"
         ],
         "summary": "Remove tickers from the watchlist.",
-        "description": "Remove tickers from the watchlist.\n\nCredits: free (the per-key burst limit applies).\n\nDocs: https://tickerdb.com/docs/watchlist",
+        "description": "Remove tickers from the watchlist.\n\nCredits: free (the burst limit of the account applies).\n\nDocs: https://tickerdb.com/docs/watchlist",
         "externalDocs": {
           "url": "https://tickerdb.com/docs/watchlist"
         },
@@ -9978,8 +10340,23 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -10383,8 +10760,17 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -10504,8 +10890,23 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -10621,8 +11022,23 @@
           "404": {
             "$ref": "#/components/responses/Error404"
           },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
@@ -10653,7 +11069,7 @@
         }
       },
       "X-Requests-Remaining": {
-        "description": "Credits left this period",
+        "description": "Credits you can still spend: what is left of this period's credits, plus the credit balance when it can be drawn",
         "schema": {
           "type": "string"
         }
@@ -10693,7 +11109,7 @@
         }
       },
       "Error402": {
-        "description": "The monthly credits are used up and there is no credit balance. error.type: insufficient_credit_balance.",
+        "description": "The monthly credits are used up and the credit balance cannot cover the request (also Free when its credits run out). error.type: insufficient_credit_balance.",
         "content": {
           "application/json": {
             "schema": {
@@ -10722,8 +11138,58 @@
           }
         }
       },
+      "Error405": {
+        "description": "The route does not take this method; the Allow header lists the ones it does. error.type: method_not_allowed.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error413": {
+        "description": "A POST body is too large. error.type: payload_too_large.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error415": {
+        "description": "A POST body is not JSON (Content-Type: application/json). error.type: unsupported_media_type.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error422": {
+        "description": "The query ran past the plan's limits (rows read, rows returned or time). Narrow it. error.type: query_too_expensive.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
       "Error429": {
-        "description": "Too many requests at once. Retry after the Retry-After header. error.type: rate_limit_exceeded, too_many_concurrent_queries, auth_rate_limited.",
+        "description": "Too many requests in 10 seconds (retry after the Retry-After header), monthly credits used up with overage off, a request costing more than the credits left, or the heavy-query pool busy. error.type: rate_limit_exceeded, insufficient_credits, too_many_concurrent_queries, auth_rate_limited.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "A fault on our side; the message says whether retrying can help. error.type: internal_error.",
         "content": {
           "application/json": {
             "schema": {
@@ -10733,7 +11199,7 @@
         }
       },
       "Error503": {
-        "description": "Usage could not be checked. Retry shortly. error.type: rate_limit_unavailable.",
+        "description": "Usage could not be checked, or market data is briefly unavailable. Retry shortly. error.type: rate_limit_unavailable, upstream_unavailable.",
         "content": {
           "application/json": {
             "schema": {
@@ -10829,7 +11295,7 @@
               "string",
               "null"
             ],
-            "description": "A stock's sector on the row date (e.g. Technology, Healthcare): the sector of the SIC code on its newest SEC filing accepted by the row's knowledge cutoff (point in time), else the data vendor's se..."
+            "description": "A stock's sector on the row date (e.g. Technology, Healthcare): the sector of the SIC code on its newest SEC filing accepted by the row's knowledge cutoff (point in time); before its first such fil..."
           },
           "market_cap_usd": {
             "type": [
@@ -13209,7 +13675,7 @@
               "number",
               "null"
             ],
-            "description": "The one support level chosen for the asset, in the same units as the close, adjusted for splits up to the row date."
+            "description": "The one support level chosen for the asset, in the same units as the close: split-adjusted to today, as /v1/ohlcv bars (adjustment=raw: as quoted on the row date)."
           },
           "support_distance_zone": {
             "type": [
@@ -13369,7 +13835,7 @@
               "number",
               "null"
             ],
-            "description": "The one resistance level chosen for the asset, in the same units as the close, adjusted for splits up to the row date."
+            "description": "The one resistance level chosen for the asset, in the same units as the close: split-adjusted to today, as /v1/ohlcv bars (adjustment=raw: as quoted on the row date)."
           },
           "resistance_distance_zone": {
             "type": [

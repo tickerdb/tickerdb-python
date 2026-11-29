@@ -140,12 +140,12 @@ def test_offset_paging_with_and_without_has_more(db, recorder):
     recorder.requests.clear()
     recorder.add({"results": [{"n": i} for i in range(3)]})  # search has no has_more: a full page means more
     recorder.add({"results": [{"n": 3}]})
-    assert len(list(db.iter_search(limit=3))) == 4
+    assert len(list(db.iter_search(filters=[{"field": "momentum_rsi_zone", "op": "eq", "value": "oversold"}], limit=3))) == 4
     assert [q["offset"] for q in recorder.queries()] == ["0", "3"]
 
     recorder.requests.clear()
     recorder.add({"results": []})
-    assert list(db.iter_search()) == []
+    assert list(db.iter_search(filters=[{"field": "momentum_rsi_zone", "op": "eq", "value": "oversold"}])) == []
     assert len(recorder.requests) == 1
 
 
@@ -168,12 +168,12 @@ def test_history_pages_by_token_and_continues_a_page_that_outgrew_itself(db, rec
 def test_the_default_page_shrinks_to_the_plan_s_largest(db, recorder):
     recorder.add({"error": {"type": "invalid_parameter", "message": "limit must be a whole number from 1 to 50.", "max_limit": 50}}, status=400)
     recorder.add({"results": [{"n": 1}]})
-    assert list(db.iter_search()) == [{"n": 1}]
+    assert list(db.iter_search(filters=[{"field": "momentum_rsi_zone", "op": "eq", "value": "oversold"}])) == [{"n": 1}]
     assert [q["limit"] for q in recorder.queries()] == ["250", "50"]
     # A limit the caller chose is theirs: the error is raised.
     recorder.add({"error": {"type": "invalid_parameter", "message": "limit ...", "max_limit": 50}}, status=400)
     with pytest.raises(tickerdb.InvalidRequestError):
-        list(db.iter_search(limit=200))
+        list(db.iter_search(filters=[{"field": "momentum_rsi_zone", "op": "eq", "value": "oversold"}], limit=200))
 
 
 def test_frame_takes_an_iterator(db, recorder):

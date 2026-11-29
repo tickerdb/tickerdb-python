@@ -28,7 +28,7 @@ OPERATIONS: Dict[str, Operation] = {
     "model_history": Operation(name="model_history", method="GET", rows='rows', paging=None, max_limit=2000, auth=True, post_twin=False),
     "model_holdings": Operation(name="model_holdings", method="GET", rows='holdings', paging=None, max_limit=None, auth=True, post_twin=False),
     "model_trades": Operation(name="model_trades", method="GET", rows='trades', paging='offset', max_limit=1000, auth=True, post_twin=False),
-    "statement_lines": Operation(name="statement_lines", method="GET", rows='rows', paging=None, max_limit=None, auth=True, post_twin=False),
+    "statement_lines": Operation(name="statement_lines", method="GET", rows='rows', paging=None, max_limit=1000, auth=True, post_twin=False),
     "statements": Operation(name="statements", method="GET", rows='statements', paging=None, max_limit=40, auth=True, post_twin=False),
     "schema": Operation(name="schema", method="GET", rows='fields', paging=None, max_limit=None, auth=True, post_twin=False),
     "status": Operation(name="status", method="GET", rows=None, paging=None, max_limit=None, auth=True, post_twin=False),
@@ -81,7 +81,7 @@ class SyncAPI:
     def ohlcv(self, ticker: str, *, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, cursor: Optional[str] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, adjustment: Optional[Literal["split", "split_dividend", "raw"]] = None) -> Result:
         """Daily or weekly OHLCV bars for a stock, ETF or crypto pair, split-adjusted, from 2019.
 
-        Credits: 1 per 100 bars of limit (default 100), or of the start-end span when shorter.
+        Credits: 1 per 100 bars returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/ohlcv
 
@@ -101,7 +101,7 @@ class SyncAPI:
     def iter_ohlcv(self, ticker: str, *, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, adjustment: Optional[Literal["split", "split_dividend", "raw"]] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
         """Every row, a page at a time: Daily or weekly OHLCV bars for a stock, ETF or crypto pair, split-adjusted, from 2019.
 
-        Credits: 1 per 100 bars of limit (default 100), or of the start-end span when shorter.
+        Credits: 1 per 100 bars returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/ohlcv
 
@@ -119,10 +119,10 @@ class SyncAPI:
         """
         return self._paginate("ohlcv", f"/v1/ohlcv/{_segment(ticker)}", {"timeframe": timeframe, "start": start, "end": end, "order": order, "limit": limit, "adjustment": adjustment}, max_rows)
 
-    def search(self, *, filters: Optional[Filters] = None, fields: Optional[Names] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, sort_by: Optional[str] = None, sort_direction: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, offset: Optional[int] = None, member_of: Optional[str] = None, held_by: Optional[str] = None) -> Result:
+    def search(self, filters: Filters, *, fields: Optional[Names] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, sort_by: Optional[str] = None, sort_direction: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, offset: Optional[int] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, adjustment: Optional[Literal["split", "raw"]] = None) -> Result:
         """Screen 10,000+ US stocks, ETFs and crypto by any band or raw value (e.g. RSI oversold, strong uptrend, cheap P/E), on the latest or any past date.
 
-        Credits: 1 per 100 rows of limit (default 20, at most 250).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/search
 
@@ -139,14 +139,15 @@ class SyncAPI:
             offset: Rows to skip, for pagination (at most 10000)
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
+            adjustment: Basis of the price fields (trend_ma*_price, support/resistance_level_price) in filters, sort and results: split (default, split-adjusted to today, as /v1/summary) or raw (as stored: each row date's own basis)
 
         """
-        return self._call("search", "/v1/search", {"filters": filters, "fields": fields, "date": date, "start": start, "end": end, "timeframe": timeframe, "sort_by": sort_by, "sort_direction": sort_direction, "limit": limit, "offset": offset, "member_of": member_of, "held_by": held_by}, None)
+        return self._call("search", "/v1/search", {"filters": filters, "fields": fields, "date": date, "start": start, "end": end, "timeframe": timeframe, "sort_by": sort_by, "sort_direction": sort_direction, "limit": limit, "offset": offset, "member_of": member_of, "held_by": held_by, "adjustment": adjustment}, None)
 
-    def iter_search(self, *, filters: Optional[Filters] = None, fields: Optional[Names] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, sort_by: Optional[str] = None, sort_direction: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
+    def iter_search(self, filters: Filters, *, fields: Optional[Names] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, sort_by: Optional[str] = None, sort_direction: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, adjustment: Optional[Literal["split", "raw"]] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
         """Every row, a page at a time: Screen 10,000+ US stocks, ETFs and crypto by any band or raw value (e.g. RSI oversold, strong uptrend, cheap P/E), on the latest or any past date.
 
-        Credits: 1 per 100 rows of limit (default 20, at most 250).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/search
 
@@ -162,16 +163,17 @@ class SyncAPI:
             limit: Rows per page (default 20, at most 250)
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
+            adjustment: Basis of the price fields (trend_ma*_price, support/resistance_level_price) in filters, sort and results: split (default, split-adjusted to today, as /v1/summary) or raw (as stored: each row date's own basis)
 
             max_rows: Stop after this many rows
 
         """
-        return self._paginate("search", "/v1/search", {"filters": filters, "fields": fields, "date": date, "start": start, "end": end, "timeframe": timeframe, "sort_by": sort_by, "sort_direction": sort_direction, "limit": limit, "member_of": member_of, "held_by": held_by}, max_rows)
+        return self._paginate("search", "/v1/search", {"filters": filters, "fields": fields, "date": date, "start": start, "end": end, "timeframe": timeframe, "sort_by": sort_by, "sort_direction": sort_direction, "limit": limit, "member_of": member_of, "held_by": held_by, "adjustment": adjustment}, max_rows)
 
-    def universe(self, fields: Names, *, date: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, asset_class: Optional[Literal["stock", "etf", "crypto"]] = None, member_of: Optional[str] = None, held_by: Optional[str] = None) -> Result:
+    def universe(self, fields: Names, *, date: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, asset_class: Optional[Literal["stock", "etf", "crypto"]] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, adjustment: Optional[Literal["split", "raw"]] = None) -> Result:
         """Chosen fields for every ticker in the universe on one date: a whole-market cross-section.
 
-        Credits: 25 per 10 fields.
+        Credits: 25 per 10 fields, any date (75 at most); an empty answer is free.
 
         Docs: https://tickerdb.com/docs/universe
 
@@ -182,14 +184,15 @@ class SyncAPI:
             asset_class: stock, etf or crypto
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
+            adjustment: Basis of the price fields (trend_ma*_price, support/resistance_level_price) in filters, sort and results: split (default, split-adjusted to today, as /v1/summary) or raw (as stored: each row date's own basis)
 
         """
-        return self._call("universe", "/v1/universe", {"fields": fields, "date": date, "timeframe": timeframe, "asset_class": asset_class, "member_of": member_of, "held_by": held_by}, None)
+        return self._call("universe", "/v1/universe", {"fields": fields, "date": date, "timeframe": timeframe, "asset_class": asset_class, "member_of": member_of, "held_by": held_by, "adjustment": adjustment}, None)
 
     def history(self, *, tickers: Optional[Names] = None, fields: Optional[Names] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, asset_class: Optional[Literal["stock", "etf", "crypto"]] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, ohlcv: Optional[bool] = None, adjustment: Optional[Literal["split", "split_dividend", "raw"]] = None, limit: Optional[int] = None, page_token: Optional[str] = None, dry_run: Optional[bool] = None) -> Result:
         """Point-in-time history of chosen fields for many tickers over a date range (a panel for backtests), paged.
 
-        Credits: the dry_run price of the request (later pages: the minimum).
+        Credits: the same as the equivalent separate calls, charged once on the first page (dry_run and later pages: free).
 
         Docs: https://tickerdb.com/docs/history
 
@@ -203,7 +206,7 @@ class SyncAPI:
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
-            adjustment: Price basis: split (default), split_dividend (total return) or raw (as traded)
+            adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
             limit: Rows per page; the default and the most is the page size of your plan
             page_token: A token from page_tokens of the first page, to read another page
             dry_run: true returns the price and the number of pages, without rows and without charging
@@ -214,7 +217,7 @@ class SyncAPI:
     def iter_history(self, *, tickers: Optional[Names] = None, fields: Optional[Names] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, asset_class: Optional[Literal["stock", "etf", "crypto"]] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, ohlcv: Optional[bool] = None, adjustment: Optional[Literal["split", "split_dividend", "raw"]] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
         """Every row, a page at a time: Point-in-time history of chosen fields for many tickers over a date range (a panel for backtests), paged.
 
-        Credits: the dry_run price of the request (later pages: the minimum).
+        Credits: the same as the equivalent separate calls, charged once on the first page (dry_run and later pages: free).
 
         Docs: https://tickerdb.com/docs/history
 
@@ -228,7 +231,7 @@ class SyncAPI:
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
-            adjustment: Price basis: split (default), split_dividend (total return) or raw (as traded)
+            adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
             limit: Rows per page; the default and the most is the page size of your plan
 
             max_rows: Stop after this many rows
@@ -239,7 +242,7 @@ class SyncAPI:
     def market(self, *, timeframe: Optional[Literal["daily", "weekly"]] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, fields: Optional[Names] = None, filters: Optional[Filters] = None, changes: Optional[Union[bool, str, Sequence[str]]] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None) -> Result:
         """Market-level and macro regime data: breadth, fear and greed, volatility, rates and economic series, per date.
 
-        Credits: 1 for one date; a range: 1 per 100 rows of limit (default 100), or of the span when shorter.
+        Credits: 1 for one date; a range: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/market
 
@@ -260,7 +263,7 @@ class SyncAPI:
     def diff(self, tickers: Names, *, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None) -> Result:
         """What changed for chosen tickers: band flips and new events since the last run, or between two dates.
 
-        Credits: 1 for the newest run; between two dates: 1 per ticker.
+        Credits: 1 for the newest run; between two dates: 1 per known ticker.
 
         Docs: https://tickerdb.com/docs/diff
 
@@ -274,7 +277,7 @@ class SyncAPI:
         return self._call("diff", "/v1/diff", {"tickers": tickers, "timeframe": timeframe, "start": start, "end": end}, None)
 
     def funds(self, *, q: Optional[str] = None, ticker: Optional[str] = None, etf_only: Optional[bool] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
-        """Search funds and ETFs that file SEC N-PORT holdings, by name or by a ticker they hold.
+        """Search funds and ETFs that file SEC N-PORT holdings, by name or by the fund's own ticker or SEC series id (who holds a stock: /v1/funds/holders).
 
         Credits: 1 credit.
 
@@ -291,7 +294,7 @@ class SyncAPI:
         return self._call("funds", "/v1/funds", {"q": q, "ticker": ticker, "etf_only": etf_only, "limit": limit, "offset": offset}, None)
 
     def iter_funds(self, *, q: Optional[str] = None, ticker: Optional[str] = None, etf_only: Optional[bool] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
-        """Every row, a page at a time: Search funds and ETFs that file SEC N-PORT holdings, by name or by a ticker they hold.
+        """Every row, a page at a time: Search funds and ETFs that file SEC N-PORT holdings, by name or by the fund's own ticker or SEC series id (who holds a stock: /v1/funds/holders).
 
         Credits: 1 credit.
 
@@ -311,7 +314,7 @@ class SyncAPI:
     def fund_holders(self, ticker: str, *, date: Optional[DateLike] = None, etf_only: Optional[bool] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """Which funds and ETFs hold a ticker, with shares and weights, from SEC N-PORT filings, point in time.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1, plus 1 per 100 funds beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#holders
 
@@ -328,7 +331,7 @@ class SyncAPI:
     def iter_fund_holders(self, ticker: str, *, date: Optional[DateLike] = None, etf_only: Optional[bool] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
         """Every row, a page at a time: Which funds and ETFs hold a ticker, with shares and weights, from SEC N-PORT filings, point in time.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1, plus 1 per 100 funds beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#holders
 
@@ -346,7 +349,7 @@ class SyncAPI:
     def fund_holdings(self, fund: str, *, date: Optional[DateLike] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """A fund or ETF's holdings with shares and weights, from its SEC N-PORT filings, point in time.
 
-        Credits: 1 per 100 rows of limit (default 500).
+        Credits: 1, plus 1 per 100 lines beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#holdings
 
@@ -362,7 +365,7 @@ class SyncAPI:
     def iter_fund_holdings(self, fund: str, *, date: Optional[DateLike] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
         """Every row, a page at a time: A fund or ETF's holdings with shares and weights, from its SEC N-PORT filings, point in time.
 
-        Credits: 1 per 100 rows of limit (default 500).
+        Credits: 1, plus 1 per 100 lines beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#holdings
 
@@ -389,7 +392,7 @@ class SyncAPI:
     def index_members(self, index: str, *, date: Optional[DateLike] = None) -> Result:
         """An index's members on a date, point in time.
 
-        Credits: 1 per 100 of the index's members on the date.
+        Credits: 1, plus 1 per 100 members beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#members
 
@@ -444,7 +447,7 @@ class SyncAPI:
     def insider_trades(self, insider: str, *, start: Optional[DateLike] = None, end: Optional[DateLike] = None, ticker: Optional[str] = None, open_market_only: Optional[bool] = None, exclude_planned: Optional[bool] = None, owner: Optional[str] = None, exclude_options: Optional[bool] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """An insider's disclosed trades by disclosure date: Form 4, 13F changes or congressional reports.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/insiders
 
@@ -467,7 +470,7 @@ class SyncAPI:
     def iter_insider_trades(self, insider: str, *, start: Optional[DateLike] = None, end: Optional[DateLike] = None, ticker: Optional[str] = None, open_market_only: Optional[bool] = None, exclude_planned: Optional[bool] = None, owner: Optional[str] = None, exclude_options: Optional[bool] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
         """Every row, a page at a time: An insider's disclosed trades by disclosure date: Form 4, 13F changes or congressional reports.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/insiders
 
@@ -491,7 +494,7 @@ class SyncAPI:
     def insider_holdings(self, insider: str, *, date: Optional[DateLike] = None, source: Optional[Literal["form4", "13f", "congress"]] = None, ticker: Optional[str] = None, owner: Optional[str] = None, include_closed: Optional[bool] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """What an insider's disclosures say they hold, as of a date.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/insiders
 
@@ -511,7 +514,7 @@ class SyncAPI:
     def iter_insider_holdings(self, insider: str, *, date: Optional[DateLike] = None, source: Optional[Literal["form4", "13f", "congress"]] = None, ticker: Optional[str] = None, owner: Optional[str] = None, include_closed: Optional[bool] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
         """Every row, a page at a time: What an insider's disclosures say they hold, as of a date.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/insiders
 
@@ -548,7 +551,7 @@ class SyncAPI:
     def models_holdings(self, *, ticker: Optional[str] = None, asset_class: Optional[Literal["stock", "crypto"]] = None, state: Optional[Literal["held", "entering", "exiting"]] = None, return_zone: Optional[Names] = None, weight_zone: Optional[Names] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """Which of TickerDB's trading models currently hold a ticker.
 
-        Credits: 1 per 100 rows of limit (default 250).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -567,7 +570,7 @@ class SyncAPI:
     def iter_models_holdings(self, *, ticker: Optional[str] = None, asset_class: Optional[Literal["stock", "crypto"]] = None, state: Optional[Literal["held", "entering", "exiting"]] = None, return_zone: Optional[Names] = None, weight_zone: Optional[Names] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
         """Every row, a page at a time: Which of TickerDB's trading models currently hold a ticker.
 
-        Credits: 1 per 100 rows of limit (default 250).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -600,7 +603,7 @@ class SyncAPI:
     def model_history(self, slug: str, *, start: Optional[DateLike] = None, end: Optional[DateLike] = None, fields: Optional[Names] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None) -> Result:
         """A trading model's daily equity and signal history.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -633,7 +636,7 @@ class SyncAPI:
     def model_trades(self, slug: str, *, status: Optional[Literal["open", "closed", "all"]] = None, segment: Optional[Literal["backtest", "live", "all"]] = None, ticker: Optional[str] = None, exit_type: Optional[Names] = None, outcome_zone: Optional[Names] = None, path_zone: Optional[Names] = None, relative_zone: Optional[Names] = None, duration_zone: Optional[Names] = None, entry_market_regime_zone: Optional[Names] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """A trading model's closed and open trades.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -660,7 +663,7 @@ class SyncAPI:
     def iter_model_trades(self, slug: str, *, status: Optional[Literal["open", "closed", "all"]] = None, segment: Optional[Literal["backtest", "live", "all"]] = None, ticker: Optional[str] = None, exit_type: Optional[Names] = None, outcome_zone: Optional[Names] = None, path_zone: Optional[Names] = None, relative_zone: Optional[Names] = None, duration_zone: Optional[Names] = None, entry_market_regime_zone: Optional[Names] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> Iterator[Row]:
         """Every row, a page at a time: A trading model's closed and open trades.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -688,7 +691,7 @@ class SyncAPI:
     def statement_lines(self, *, tickers: Optional[Names] = None, lines: Optional[Names] = None, period: Optional[Literal["quarterly", "annual", "ttm"]] = None, limit: Optional[int] = None, as_of: Optional[DateLike] = None, version: Optional[Literal["latest", "first_reported"]] = None, since: Optional[DateLike] = None, share_basis: Optional[Literal["as_filed", "as_of"]] = None) -> Result:
         """Chosen financial statement lines (revenue, net income, cash...) for up to 50 companies, from their own SEC filings, point in time.
 
-        Credits: 1 per 100 rows of tickers x limit (default 8 periods); with since: of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/statements
 
@@ -696,7 +699,7 @@ class SyncAPI:
             tickers: Up to 50 tickers, comma-separated. Not needed with since
             lines: Comma-separated statement lines, e.g. revenue,net_income
             period: quarterly (default), annual or ttm
-            limit: Periods per ticker, newest first (default 8); with since: rows per page (default 100)
+            limit: Periods per ticker, newest first (default 8, at most 40); with since: rows per page (default 100, at most 1,000 with lines and 250 without) (at most 1000)
             as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
             version: latest (default) or first_reported
             since: Timestamp: statements that became public after it
@@ -708,7 +711,7 @@ class SyncAPI:
     def statements(self, ticker: str, *, statement: Optional[Names] = None, period: Optional[Literal["quarterly", "annual", "ttm"]] = None, limit: Optional[int] = None, as_of: Optional[DateLike] = None, version: Optional[Literal["latest", "first_reported"]] = None, revisions: Optional[bool] = None, lines: Optional[Names] = None, provenance: Optional[bool] = None, share_basis: Optional[Literal["as_filed", "as_of"]] = None, bands: Optional[bool] = None) -> Result:
         """One company's income statement, balance sheet and cash flow from its own SEC filings, point in time, with every restatement.
 
-        Credits: 1 per 100 periods of limit (default 8, at most 40; revisions counted at 10 versions a period).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/statements
 
@@ -731,7 +734,7 @@ class SyncAPI:
     def schema(self, *, search: Optional[str] = None, category: Optional[Names] = None, level: Optional[Literal["ticker", "market", "model", "statement"]] = None, compact: Optional[bool] = None, markers: Optional[bool] = None) -> Result:
         """Every field: its name, type, category, band values and description. Search it instead of guessing a field name.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/schema
 
@@ -748,7 +751,7 @@ class SyncAPI:
     def status(self) -> Result:
         """The newest released date of each asset class and timeframe, and when it was released. Poll it to learn when new data is out.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/status
 
@@ -758,7 +761,7 @@ class SyncAPI:
     def account(self) -> Result:
         """Your plan, its limits, the credits used and left, and the first date your plan can read.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/account
 
@@ -768,7 +771,7 @@ class SyncAPI:
     def watchlist(self) -> Result:
         """The account's watchlist: the tickers it tracks.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/watchlist
 
@@ -778,7 +781,7 @@ class SyncAPI:
     def watchlist_add(self, tickers: Names) -> Result:
         """Add tickers to the watchlist. A ticker already there is reported in already, an unknown one in unknown.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/watchlist
 
@@ -791,7 +794,7 @@ class SyncAPI:
     def watchlist_remove(self, tickers: Names) -> Result:
         """Remove tickers from the watchlist.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/watchlist
 
@@ -881,7 +884,7 @@ class AsyncAPI:
     async def ohlcv(self, ticker: str, *, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, cursor: Optional[str] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, adjustment: Optional[Literal["split", "split_dividend", "raw"]] = None) -> Result:
         """Daily or weekly OHLCV bars for a stock, ETF or crypto pair, split-adjusted, from 2019.
 
-        Credits: 1 per 100 bars of limit (default 100), or of the start-end span when shorter.
+        Credits: 1 per 100 bars returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/ohlcv
 
@@ -901,7 +904,7 @@ class AsyncAPI:
     async def iter_ohlcv(self, ticker: str, *, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, adjustment: Optional[Literal["split", "split_dividend", "raw"]] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
         """Every row, a page at a time: Daily or weekly OHLCV bars for a stock, ETF or crypto pair, split-adjusted, from 2019.
 
-        Credits: 1 per 100 bars of limit (default 100), or of the start-end span when shorter.
+        Credits: 1 per 100 bars returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/ohlcv
 
@@ -920,10 +923,10 @@ class AsyncAPI:
         async for row in self._paginate("ohlcv", f"/v1/ohlcv/{_segment(ticker)}", {"timeframe": timeframe, "start": start, "end": end, "order": order, "limit": limit, "adjustment": adjustment}, max_rows):
             yield row
 
-    async def search(self, *, filters: Optional[Filters] = None, fields: Optional[Names] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, sort_by: Optional[str] = None, sort_direction: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, offset: Optional[int] = None, member_of: Optional[str] = None, held_by: Optional[str] = None) -> Result:
+    async def search(self, filters: Filters, *, fields: Optional[Names] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, sort_by: Optional[str] = None, sort_direction: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, offset: Optional[int] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, adjustment: Optional[Literal["split", "raw"]] = None) -> Result:
         """Screen 10,000+ US stocks, ETFs and crypto by any band or raw value (e.g. RSI oversold, strong uptrend, cheap P/E), on the latest or any past date.
 
-        Credits: 1 per 100 rows of limit (default 20, at most 250).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/search
 
@@ -940,14 +943,15 @@ class AsyncAPI:
             offset: Rows to skip, for pagination (at most 10000)
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
+            adjustment: Basis of the price fields (trend_ma*_price, support/resistance_level_price) in filters, sort and results: split (default, split-adjusted to today, as /v1/summary) or raw (as stored: each row date's own basis)
 
         """
-        return await self._call("search", "/v1/search", {"filters": filters, "fields": fields, "date": date, "start": start, "end": end, "timeframe": timeframe, "sort_by": sort_by, "sort_direction": sort_direction, "limit": limit, "offset": offset, "member_of": member_of, "held_by": held_by}, None)
+        return await self._call("search", "/v1/search", {"filters": filters, "fields": fields, "date": date, "start": start, "end": end, "timeframe": timeframe, "sort_by": sort_by, "sort_direction": sort_direction, "limit": limit, "offset": offset, "member_of": member_of, "held_by": held_by, "adjustment": adjustment}, None)
 
-    async def iter_search(self, *, filters: Optional[Filters] = None, fields: Optional[Names] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, sort_by: Optional[str] = None, sort_direction: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
+    async def iter_search(self, filters: Filters, *, fields: Optional[Names] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, sort_by: Optional[str] = None, sort_direction: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, adjustment: Optional[Literal["split", "raw"]] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
         """Every row, a page at a time: Screen 10,000+ US stocks, ETFs and crypto by any band or raw value (e.g. RSI oversold, strong uptrend, cheap P/E), on the latest or any past date.
 
-        Credits: 1 per 100 rows of limit (default 20, at most 250).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/search
 
@@ -963,17 +967,18 @@ class AsyncAPI:
             limit: Rows per page (default 20, at most 250)
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
+            adjustment: Basis of the price fields (trend_ma*_price, support/resistance_level_price) in filters, sort and results: split (default, split-adjusted to today, as /v1/summary) or raw (as stored: each row date's own basis)
 
             max_rows: Stop after this many rows
 
         """
-        async for row in self._paginate("search", "/v1/search", {"filters": filters, "fields": fields, "date": date, "start": start, "end": end, "timeframe": timeframe, "sort_by": sort_by, "sort_direction": sort_direction, "limit": limit, "member_of": member_of, "held_by": held_by}, max_rows):
+        async for row in self._paginate("search", "/v1/search", {"filters": filters, "fields": fields, "date": date, "start": start, "end": end, "timeframe": timeframe, "sort_by": sort_by, "sort_direction": sort_direction, "limit": limit, "member_of": member_of, "held_by": held_by, "adjustment": adjustment}, max_rows):
             yield row
 
-    async def universe(self, fields: Names, *, date: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, asset_class: Optional[Literal["stock", "etf", "crypto"]] = None, member_of: Optional[str] = None, held_by: Optional[str] = None) -> Result:
+    async def universe(self, fields: Names, *, date: Optional[DateLike] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, asset_class: Optional[Literal["stock", "etf", "crypto"]] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, adjustment: Optional[Literal["split", "raw"]] = None) -> Result:
         """Chosen fields for every ticker in the universe on one date: a whole-market cross-section.
 
-        Credits: 25 per 10 fields.
+        Credits: 25 per 10 fields, any date (75 at most); an empty answer is free.
 
         Docs: https://tickerdb.com/docs/universe
 
@@ -984,14 +989,15 @@ class AsyncAPI:
             asset_class: stock, etf or crypto
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
+            adjustment: Basis of the price fields (trend_ma*_price, support/resistance_level_price) in filters, sort and results: split (default, split-adjusted to today, as /v1/summary) or raw (as stored: each row date's own basis)
 
         """
-        return await self._call("universe", "/v1/universe", {"fields": fields, "date": date, "timeframe": timeframe, "asset_class": asset_class, "member_of": member_of, "held_by": held_by}, None)
+        return await self._call("universe", "/v1/universe", {"fields": fields, "date": date, "timeframe": timeframe, "asset_class": asset_class, "member_of": member_of, "held_by": held_by, "adjustment": adjustment}, None)
 
     async def history(self, *, tickers: Optional[Names] = None, fields: Optional[Names] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, asset_class: Optional[Literal["stock", "etf", "crypto"]] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, ohlcv: Optional[bool] = None, adjustment: Optional[Literal["split", "split_dividend", "raw"]] = None, limit: Optional[int] = None, page_token: Optional[str] = None, dry_run: Optional[bool] = None) -> Result:
         """Point-in-time history of chosen fields for many tickers over a date range (a panel for backtests), paged.
 
-        Credits: the dry_run price of the request (later pages: the minimum).
+        Credits: the same as the equivalent separate calls, charged once on the first page (dry_run and later pages: free).
 
         Docs: https://tickerdb.com/docs/history
 
@@ -1005,7 +1011,7 @@ class AsyncAPI:
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
-            adjustment: Price basis: split (default), split_dividend (total return) or raw (as traded)
+            adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
             limit: Rows per page; the default and the most is the page size of your plan
             page_token: A token from page_tokens of the first page, to read another page
             dry_run: true returns the price and the number of pages, without rows and without charging
@@ -1016,7 +1022,7 @@ class AsyncAPI:
     async def iter_history(self, *, tickers: Optional[Names] = None, fields: Optional[Names] = None, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, asset_class: Optional[Literal["stock", "etf", "crypto"]] = None, member_of: Optional[str] = None, held_by: Optional[str] = None, ohlcv: Optional[bool] = None, adjustment: Optional[Literal["split", "split_dividend", "raw"]] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
         """Every row, a page at a time: Point-in-time history of chosen fields for many tickers over a date range (a panel for backtests), paged.
 
-        Credits: the dry_run price of the request (later pages: the minimum).
+        Credits: the same as the equivalent separate calls, charged once on the first page (dry_run and later pages: free).
 
         Docs: https://tickerdb.com/docs/history
 
@@ -1030,7 +1036,7 @@ class AsyncAPI:
             member_of: Index id, e.g. sp500 (members on the date)
             held_by: Fund ticker, e.g. SPY (holdings on the date)
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
-            adjustment: Price basis: split (default), split_dividend (total return) or raw (as traded)
+            adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
             limit: Rows per page; the default and the most is the page size of your plan
 
             max_rows: Stop after this many rows
@@ -1042,7 +1048,7 @@ class AsyncAPI:
     async def market(self, *, timeframe: Optional[Literal["daily", "weekly"]] = None, date: Optional[DateLike] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, fields: Optional[Names] = None, filters: Optional[Filters] = None, changes: Optional[Union[bool, str, Sequence[str]]] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None) -> Result:
         """Market-level and macro regime data: breadth, fear and greed, volatility, rates and economic series, per date.
 
-        Credits: 1 for one date; a range: 1 per 100 rows of limit (default 100), or of the span when shorter.
+        Credits: 1 for one date; a range: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/market
 
@@ -1063,7 +1069,7 @@ class AsyncAPI:
     async def diff(self, tickers: Names, *, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None) -> Result:
         """What changed for chosen tickers: band flips and new events since the last run, or between two dates.
 
-        Credits: 1 for the newest run; between two dates: 1 per ticker.
+        Credits: 1 for the newest run; between two dates: 1 per known ticker.
 
         Docs: https://tickerdb.com/docs/diff
 
@@ -1077,7 +1083,7 @@ class AsyncAPI:
         return await self._call("diff", "/v1/diff", {"tickers": tickers, "timeframe": timeframe, "start": start, "end": end}, None)
 
     async def funds(self, *, q: Optional[str] = None, ticker: Optional[str] = None, etf_only: Optional[bool] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
-        """Search funds and ETFs that file SEC N-PORT holdings, by name or by a ticker they hold.
+        """Search funds and ETFs that file SEC N-PORT holdings, by name or by the fund's own ticker or SEC series id (who holds a stock: /v1/funds/holders).
 
         Credits: 1 credit.
 
@@ -1094,7 +1100,7 @@ class AsyncAPI:
         return await self._call("funds", "/v1/funds", {"q": q, "ticker": ticker, "etf_only": etf_only, "limit": limit, "offset": offset}, None)
 
     async def iter_funds(self, *, q: Optional[str] = None, ticker: Optional[str] = None, etf_only: Optional[bool] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
-        """Every row, a page at a time: Search funds and ETFs that file SEC N-PORT holdings, by name or by a ticker they hold.
+        """Every row, a page at a time: Search funds and ETFs that file SEC N-PORT holdings, by name or by the fund's own ticker or SEC series id (who holds a stock: /v1/funds/holders).
 
         Credits: 1 credit.
 
@@ -1115,7 +1121,7 @@ class AsyncAPI:
     async def fund_holders(self, ticker: str, *, date: Optional[DateLike] = None, etf_only: Optional[bool] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """Which funds and ETFs hold a ticker, with shares and weights, from SEC N-PORT filings, point in time.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1, plus 1 per 100 funds beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#holders
 
@@ -1132,7 +1138,7 @@ class AsyncAPI:
     async def iter_fund_holders(self, ticker: str, *, date: Optional[DateLike] = None, etf_only: Optional[bool] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
         """Every row, a page at a time: Which funds and ETFs hold a ticker, with shares and weights, from SEC N-PORT filings, point in time.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1, plus 1 per 100 funds beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#holders
 
@@ -1151,7 +1157,7 @@ class AsyncAPI:
     async def fund_holdings(self, fund: str, *, date: Optional[DateLike] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """A fund or ETF's holdings with shares and weights, from its SEC N-PORT filings, point in time.
 
-        Credits: 1 per 100 rows of limit (default 500).
+        Credits: 1, plus 1 per 100 lines beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#holdings
 
@@ -1167,7 +1173,7 @@ class AsyncAPI:
     async def iter_fund_holdings(self, fund: str, *, date: Optional[DateLike] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
         """Every row, a page at a time: A fund or ETF's holdings with shares and weights, from its SEC N-PORT filings, point in time.
 
-        Credits: 1 per 100 rows of limit (default 500).
+        Credits: 1, plus 1 per 100 lines beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#holdings
 
@@ -1195,7 +1201,7 @@ class AsyncAPI:
     async def index_members(self, index: str, *, date: Optional[DateLike] = None) -> Result:
         """An index's members on a date, point in time.
 
-        Credits: 1 per 100 of the index's members on the date.
+        Credits: 1, plus 1 per 100 members beyond the first 100.
 
         Docs: https://tickerdb.com/docs/funds#members
 
@@ -1251,7 +1257,7 @@ class AsyncAPI:
     async def insider_trades(self, insider: str, *, start: Optional[DateLike] = None, end: Optional[DateLike] = None, ticker: Optional[str] = None, open_market_only: Optional[bool] = None, exclude_planned: Optional[bool] = None, owner: Optional[str] = None, exclude_options: Optional[bool] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """An insider's disclosed trades by disclosure date: Form 4, 13F changes or congressional reports.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/insiders
 
@@ -1274,7 +1280,7 @@ class AsyncAPI:
     async def iter_insider_trades(self, insider: str, *, start: Optional[DateLike] = None, end: Optional[DateLike] = None, ticker: Optional[str] = None, open_market_only: Optional[bool] = None, exclude_planned: Optional[bool] = None, owner: Optional[str] = None, exclude_options: Optional[bool] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
         """Every row, a page at a time: An insider's disclosed trades by disclosure date: Form 4, 13F changes or congressional reports.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/insiders
 
@@ -1299,7 +1305,7 @@ class AsyncAPI:
     async def insider_holdings(self, insider: str, *, date: Optional[DateLike] = None, source: Optional[Literal["form4", "13f", "congress"]] = None, ticker: Optional[str] = None, owner: Optional[str] = None, include_closed: Optional[bool] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """What an insider's disclosures say they hold, as of a date.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/insiders
 
@@ -1319,7 +1325,7 @@ class AsyncAPI:
     async def iter_insider_holdings(self, insider: str, *, date: Optional[DateLike] = None, source: Optional[Literal["form4", "13f", "congress"]] = None, ticker: Optional[str] = None, owner: Optional[str] = None, include_closed: Optional[bool] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
         """Every row, a page at a time: What an insider's disclosures say they hold, as of a date.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/insiders
 
@@ -1357,7 +1363,7 @@ class AsyncAPI:
     async def models_holdings(self, *, ticker: Optional[str] = None, asset_class: Optional[Literal["stock", "crypto"]] = None, state: Optional[Literal["held", "entering", "exiting"]] = None, return_zone: Optional[Names] = None, weight_zone: Optional[Names] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """Which of TickerDB's trading models currently hold a ticker.
 
-        Credits: 1 per 100 rows of limit (default 250).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -1376,7 +1382,7 @@ class AsyncAPI:
     async def iter_models_holdings(self, *, ticker: Optional[str] = None, asset_class: Optional[Literal["stock", "crypto"]] = None, state: Optional[Literal["held", "entering", "exiting"]] = None, return_zone: Optional[Names] = None, weight_zone: Optional[Names] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
         """Every row, a page at a time: Which of TickerDB's trading models currently hold a ticker.
 
-        Credits: 1 per 100 rows of limit (default 250).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -1410,7 +1416,7 @@ class AsyncAPI:
     async def model_history(self, slug: str, *, start: Optional[DateLike] = None, end: Optional[DateLike] = None, fields: Optional[Names] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None) -> Result:
         """A trading model's daily equity and signal history.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -1443,7 +1449,7 @@ class AsyncAPI:
     async def model_trades(self, slug: str, *, status: Optional[Literal["open", "closed", "all"]] = None, segment: Optional[Literal["backtest", "live", "all"]] = None, ticker: Optional[str] = None, exit_type: Optional[Names] = None, outcome_zone: Optional[Names] = None, path_zone: Optional[Names] = None, relative_zone: Optional[Names] = None, duration_zone: Optional[Names] = None, entry_market_regime_zone: Optional[Names] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> Result:
         """A trading model's closed and open trades.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -1470,7 +1476,7 @@ class AsyncAPI:
     async def iter_model_trades(self, slug: str, *, status: Optional[Literal["open", "closed", "all"]] = None, segment: Optional[Literal["backtest", "live", "all"]] = None, ticker: Optional[str] = None, exit_type: Optional[Names] = None, outcome_zone: Optional[Names] = None, path_zone: Optional[Names] = None, relative_zone: Optional[Names] = None, duration_zone: Optional[Names] = None, entry_market_regime_zone: Optional[Names] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None, max_rows: Optional[int] = None) -> AsyncIterator[Row]:
         """Every row, a page at a time: A trading model's closed and open trades.
 
-        Credits: 1 per 100 rows of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/models
 
@@ -1499,7 +1505,7 @@ class AsyncAPI:
     async def statement_lines(self, *, tickers: Optional[Names] = None, lines: Optional[Names] = None, period: Optional[Literal["quarterly", "annual", "ttm"]] = None, limit: Optional[int] = None, as_of: Optional[DateLike] = None, version: Optional[Literal["latest", "first_reported"]] = None, since: Optional[DateLike] = None, share_basis: Optional[Literal["as_filed", "as_of"]] = None) -> Result:
         """Chosen financial statement lines (revenue, net income, cash...) for up to 50 companies, from their own SEC filings, point in time.
 
-        Credits: 1 per 100 rows of tickers x limit (default 8 periods); with since: of limit (default 100).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/statements
 
@@ -1507,7 +1513,7 @@ class AsyncAPI:
             tickers: Up to 50 tickers, comma-separated. Not needed with since
             lines: Comma-separated statement lines, e.g. revenue,net_income
             period: quarterly (default), annual or ttm
-            limit: Periods per ticker, newest first (default 8); with since: rows per page (default 100)
+            limit: Periods per ticker, newest first (default 8, at most 40); with since: rows per page (default 100, at most 1,000 with lines and 250 without) (at most 1000)
             as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
             version: latest (default) or first_reported
             since: Timestamp: statements that became public after it
@@ -1519,7 +1525,7 @@ class AsyncAPI:
     async def statements(self, ticker: str, *, statement: Optional[Names] = None, period: Optional[Literal["quarterly", "annual", "ttm"]] = None, limit: Optional[int] = None, as_of: Optional[DateLike] = None, version: Optional[Literal["latest", "first_reported"]] = None, revisions: Optional[bool] = None, lines: Optional[Names] = None, provenance: Optional[bool] = None, share_basis: Optional[Literal["as_filed", "as_of"]] = None, bands: Optional[bool] = None) -> Result:
         """One company's income statement, balance sheet and cash flow from its own SEC filings, point in time, with every restatement.
 
-        Credits: 1 per 100 periods of limit (default 8, at most 40; revisions counted at 10 versions a period).
+        Credits: 1 per 100 rows returned (1 minimum).
 
         Docs: https://tickerdb.com/docs/statements
 
@@ -1542,7 +1548,7 @@ class AsyncAPI:
     async def schema(self, *, search: Optional[str] = None, category: Optional[Names] = None, level: Optional[Literal["ticker", "market", "model", "statement"]] = None, compact: Optional[bool] = None, markers: Optional[bool] = None) -> Result:
         """Every field: its name, type, category, band values and description. Search it instead of guessing a field name.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/schema
 
@@ -1559,7 +1565,7 @@ class AsyncAPI:
     async def status(self) -> Result:
         """The newest released date of each asset class and timeframe, and when it was released. Poll it to learn when new data is out.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/status
 
@@ -1569,7 +1575,7 @@ class AsyncAPI:
     async def account(self) -> Result:
         """Your plan, its limits, the credits used and left, and the first date your plan can read.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/account
 
@@ -1579,7 +1585,7 @@ class AsyncAPI:
     async def watchlist(self) -> Result:
         """The account's watchlist: the tickers it tracks.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/watchlist
 
@@ -1589,7 +1595,7 @@ class AsyncAPI:
     async def watchlist_add(self, tickers: Names) -> Result:
         """Add tickers to the watchlist. A ticker already there is reported in already, an unknown one in unknown.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/watchlist
 
@@ -1602,7 +1608,7 @@ class AsyncAPI:
     async def watchlist_remove(self, tickers: Names) -> Result:
         """Remove tickers from the watchlist.
 
-        Credits: free (the per-key burst limit applies).
+        Credits: free (the burst limit of the account applies).
 
         Docs: https://tickerdb.com/docs/watchlist
 

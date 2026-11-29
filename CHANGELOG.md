@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.1.0] - 2026-11-29
+
+Regenerated from the API after its 2026-11-28 audit fixes.
+
+### Added
+
+- `adjustment` (`split`, the default, or `raw`) on `history` without OHLCV, `search` and `universe`:
+  price fields such as `trend_ma50_price` are now split-adjusted on every route, as the docs said.
+- New response keys: `clipped_to_tenure` on summary, OHLCV and diff ranges (a range is served only
+  while the symbol was that company's); `has_more` / `pages_remaining` on history, `has_more` /
+  `next_offset` on search, `has_more` on market ranges and model history.
+- `tickers` on diff, statements and watchlist diff also accepts a JSON array.
+
+### Changed
+
+- `search` requires `filters`, as the API always did (a search without them was a 400).
+- The `sector` field description gives the SEC SIC rule.
+
 ## [1.0.0] - 2026-11-28
 
 A rewrite for the current TickerDB API. It breaks 0.2 code: see "Upgrading from 0.2" in the README.
