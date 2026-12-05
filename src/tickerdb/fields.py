@@ -708,7 +708,7 @@ TICKER: Dict[str, Field] = {
     'index_exposure_tier_prev': Field('string', ('none', 'low', 'medium', 'high'), 'The value index_exposure_tier had before it changed, on the row where it changed (when _periods = 1); null otherwise.'),
     'garp_valuation_historic_score': Field('number', None, "Valuation sub-score, 1-100: the P/E against the median of the stock's own weekly P/E history; the valuation part of garp_core_score."),
     'garp_reference_pe_ratio': Field('number', None, "The median weekly P/E of the stock's own history that the current P/E is compared against."),
-    'garp_business_score': Field('number', None, 'Business sub-score, 1-100: revenue growth, margin change, free-cash-flow margin and EPS growth from SEC statements (shared by garp_core_score).'),
+    'garp_business_score': Field('number', None, 'Business sub-score, 1-100: revenue growth, margin change, free-cash-flow margin and EPS growth from SEC statements (shared by garp_core_score); free-cash-flow margin does not apply to financials an...'),
     'garp_business_reason': Field('string', ('insufficient_inputs', 'stale_financials', 'not_applicable_sector', 'no_financing_evidence', 'tracking_group_mixed', 'tracking_group_consolidated'), "Why garp_business_score is null: insufficient_inputs, stale_financials, or tracking_group_mixed (a tracking stock: its EPS is its group's while revenue, margins and cash flow are the whole issuer's..."),
     'garp_business_coverage_pct': Field('number', None, 'Share of the business inputs present, in percent.'),
     'garp_resilience_score': Field('number', None, 'Resilience sub-score, 1-100: leverage (net debt to trailing EBITDA) and interest coverage (shared by garp_core_score).'),
@@ -735,8 +735,8 @@ TICKER: Dict[str, Field] = {
     'garp_core_rank_percentile_change_13w_points': Field('number', None, 'Change of garp_core_rank_percentile against 13 weeks earlier, in percentile points.'),
     'garp_core_coverage_pct': Field('number', None, 'Share of the garp_core_score inputs present, in percent.'),
     'garp_core_confidence': Field('string', ('moderate', 'limited', 'low'), 'Evidence behind garp_core_score: moderate, limited or low.'),
-    'garp_core_eligible': Field('boolean', None, 'Whether the stock has enough evidence to be scored and ranked for garp_core_score.'),
-    'garp_core_exclusion_reason': Field('string', ('valuation_unavailable', 'business_unavailable', 'low_coverage', 'implausible_pe'), "Why garp_core_score is null: valuation_unavailable, business_unavailable, low_coverage, or implausible_pe (the P/E is below 1 or the stock's own reference P/E is more than 10 times it: a data error..."),
+    'garp_core_eligible': Field('boolean', None, 'Whether the stock is ranked for garp_core_score: enough evidence overall and at least 3 of the business inputs that apply (3 of 4; all 3 for financials and real estate).'),
+    'garp_core_exclusion_reason': Field('string', ('valuation_unavailable', 'business_unavailable', 'low_coverage', 'insufficient_business_inputs', 'implausible_pe'), 'Why garp_core_score is null or the stock is not ranked: valuation_unavailable, business_unavailable, low_coverage, insufficient_business_inputs (fewer than 3 applicable business inputs: scored, not...'),
 }
 
 MARKET: Dict[str, Field] = {

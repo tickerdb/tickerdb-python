@@ -18352,7 +18352,7 @@
               "number",
               "null"
             ],
-            "description": "Business sub-score, 1-100: revenue growth, margin change, free-cash-flow margin and EPS growth from SEC statements (shared by garp_core_score)."
+            "description": "Business sub-score, 1-100: revenue growth, margin change, free-cash-flow margin and EPS growth from SEC statements (shared by garp_core_score); free-cash-flow margin does not apply to financials an..."
           },
           "garp_business_reason": {
             "type": [
@@ -18596,7 +18596,7 @@
               "boolean",
               "null"
             ],
-            "description": "Whether the stock has enough evidence to be scored and ranked for garp_core_score."
+            "description": "Whether the stock is ranked for garp_core_score: enough evidence overall and at least 3 of the business inputs that apply (3 of 4; all 3 for financials and real estate)."
           },
           "garp_core_exclusion_reason": {
             "type": [
@@ -18607,10 +18607,11 @@
               "valuation_unavailable",
               "business_unavailable",
               "low_coverage",
+              "insufficient_business_inputs",
               "implausible_pe",
               null
             ],
-            "description": "Why garp_core_score is null: valuation_unavailable, business_unavailable, low_coverage, or implausible_pe (the P/E is below 1 or the stock's own reference P/E is more than 10 times it: a data error..."
+            "description": "Why garp_core_score is null or the stock is not ranked: valuation_unavailable, business_unavailable, low_coverage, insufficient_business_inputs (fewer than 3 applicable business inputs: scored, not..."
           }
         },
         "additionalProperties": true

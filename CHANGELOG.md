@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.1] - 2026-12-05
+
+Regenerated from the live API document.
+
+### Changed
+
+- `garp_core_exclusion_reason` gains `insufficient_business_inputs`: the stock is scored but not
+  ranked because fewer than 3 of the business inputs that apply are present (all 3 for financials
+  and real estate).
+- Descriptions of `garp_core_eligible`, `garp_core_exclusion_reason` and `garp_business_score`
+  follow the API.
+
 ## [1.1.0] - 2026-11-29
 
 Regenerated from the API after its 2026-11-28 audit fixes.
