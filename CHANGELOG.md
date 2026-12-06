@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.2.0] - 2026-12-06
+
+Regenerated from the live API document.
+
+### Added
+
+- `earnings()`: what each company's earnings press release said per fiscal quarter, GAAP and
+  adjusted figures side by side, as known on any date (`as_of`). `metrics`, `reconciliation`,
+  `share_basis`. Pro and Commercial plans.
+- `guidance()`: every guide a company gave for each guided year or quarter, how it moved and
+  whether the company delivered. `period` (`all`, `annual`, `quarter`), `metrics`, `as_of`,
+  `share_basis`. Pro and Commercial plans.
+- The company-reported fields in `fields`: adjusted EPS, EBITDA and free cash flow
+  (`fundamentals_*_adjusted_*`, `fundamentals_fcf_company_reported_*`) and the company's guidance
+  (`guidance_*`). Pro and Commercial plans.
+
 ## [1.1.1] - 2026-12-05
 
 Regenerated from the live API document.

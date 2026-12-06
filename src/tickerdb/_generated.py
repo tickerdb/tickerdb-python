@@ -30,6 +30,8 @@ OPERATIONS: Dict[str, Operation] = {
     "model_trades": Operation(name="model_trades", method="GET", rows='trades', paging='offset', max_limit=1000, auth=True, post_twin=False),
     "statement_lines": Operation(name="statement_lines", method="GET", rows='rows', paging=None, max_limit=1000, auth=True, post_twin=False),
     "statements": Operation(name="statements", method="GET", rows='statements', paging=None, max_limit=40, auth=True, post_twin=False),
+    "earnings": Operation(name="earnings", method="GET", rows='data', paging=None, max_limit=40, auth=True, post_twin=False),
+    "guidance": Operation(name="guidance", method="GET", rows='data', paging=None, max_limit=20, auth=True, post_twin=False),
     "schema": Operation(name="schema", method="GET", rows='fields', paging=None, max_limit=None, auth=True, post_twin=False),
     "status": Operation(name="status", method="GET", rows=None, paging=None, max_limit=None, auth=True, post_twin=False),
     "account": Operation(name="account", method="GET", rows=None, paging=None, max_limit=None, auth=True, post_twin=False),
@@ -730,6 +732,42 @@ class SyncAPI:
 
         """
         return self._call("statements", f"/v1/statements/{_segment(ticker)}", {"statement": statement, "period": period, "limit": limit, "as_of": as_of, "version": version, "revisions": revisions, "lines": lines, "provenance": provenance, "share_basis": share_basis, "bands": bands}, None)
+
+    def earnings(self, tickers: Names, *, limit: Optional[int] = None, as_of: Optional[DateLike] = None, metrics: Optional[Names] = None, reconciliation: Optional[bool] = None, share_basis: Optional[Literal["as_filed", "as_of"]] = None) -> Result:
+        """What each company's earnings press release said per fiscal quarter: GAAP and adjusted (non-GAAP) revenue, EPS, income, EBITDA and free cash flow, point in time.
+
+        Credits: 1 per 100 rows returned (1 minimum).
+
+        Docs: https://tickerdb.com/docs/earnings
+
+        Args:
+            tickers: Up to 50 tickers, comma-separated
+            limit: Fiscal quarters per ticker, newest first (default 8, at most 40)
+            as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
+            metrics: Metrics to return, comma-separated: revenue, eps_diluted, net_income, operating_income, operating_margin, ebitda, free_cash_flow. Default: all
+            reconciliation: true adds the GAAP-to-adjusted lines of each adjusted figure, where held
+            share_basis: as_filed: per-share values and share counts as printed. as_of: adjusted for stock splits known at as_of
+
+        """
+        return self._call("earnings", "/v1/earnings", {"tickers": tickers, "limit": limit, "as_of": as_of, "metrics": metrics, "reconciliation": reconciliation, "share_basis": share_basis}, None)
+
+    def guidance(self, tickers: Names, *, limit: Optional[int] = None, period: Optional[Literal["all", "annual", "quarter"]] = None, metrics: Optional[Names] = None, as_of: Optional[DateLike] = None, share_basis: Optional[Literal["as_filed", "as_of"]] = None) -> Result:
+        """Company guidance per fiscal year or quarter: every guide the company gave, each revision, and whether it delivered, point in time.
+
+        Credits: 1 per 100 rows returned (1 minimum).
+
+        Docs: https://tickerdb.com/docs/guidance
+
+        Args:
+            tickers: Up to 50 tickers, comma-separated
+            limit: Guided periods per ticker, newest first (default 4, at most 20)
+            period: Guided periods: all (default), annual or quarter
+            metrics: Metrics to return, comma-separated: revenue, eps_diluted, net_income, operating_income, operating_margin, gross_margin, ebitda, free_cash_flow, operating_expenses, capex, tax_rate. Default: all
+            as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
+            share_basis: as_filed: per-share values and share counts as printed. as_of: adjusted for stock splits known at as_of
+
+        """
+        return self._call("guidance", "/v1/guidance", {"tickers": tickers, "limit": limit, "period": period, "metrics": metrics, "as_of": as_of, "share_basis": share_basis}, None)
 
     def schema(self, *, search: Optional[str] = None, category: Optional[Names] = None, level: Optional[Literal["ticker", "market", "model", "statement"]] = None, compact: Optional[bool] = None, markers: Optional[bool] = None) -> Result:
         """Every field: its name, type, category, band values and description. Search it instead of guessing a field name.
@@ -1544,6 +1582,42 @@ class AsyncAPI:
 
         """
         return await self._call("statements", f"/v1/statements/{_segment(ticker)}", {"statement": statement, "period": period, "limit": limit, "as_of": as_of, "version": version, "revisions": revisions, "lines": lines, "provenance": provenance, "share_basis": share_basis, "bands": bands}, None)
+
+    async def earnings(self, tickers: Names, *, limit: Optional[int] = None, as_of: Optional[DateLike] = None, metrics: Optional[Names] = None, reconciliation: Optional[bool] = None, share_basis: Optional[Literal["as_filed", "as_of"]] = None) -> Result:
+        """What each company's earnings press release said per fiscal quarter: GAAP and adjusted (non-GAAP) revenue, EPS, income, EBITDA and free cash flow, point in time.
+
+        Credits: 1 per 100 rows returned (1 minimum).
+
+        Docs: https://tickerdb.com/docs/earnings
+
+        Args:
+            tickers: Up to 50 tickers, comma-separated
+            limit: Fiscal quarters per ticker, newest first (default 8, at most 40)
+            as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
+            metrics: Metrics to return, comma-separated: revenue, eps_diluted, net_income, operating_income, operating_margin, ebitda, free_cash_flow. Default: all
+            reconciliation: true adds the GAAP-to-adjusted lines of each adjusted figure, where held
+            share_basis: as_filed: per-share values and share counts as printed. as_of: adjusted for stock splits known at as_of
+
+        """
+        return await self._call("earnings", "/v1/earnings", {"tickers": tickers, "limit": limit, "as_of": as_of, "metrics": metrics, "reconciliation": reconciliation, "share_basis": share_basis}, None)
+
+    async def guidance(self, tickers: Names, *, limit: Optional[int] = None, period: Optional[Literal["all", "annual", "quarter"]] = None, metrics: Optional[Names] = None, as_of: Optional[DateLike] = None, share_basis: Optional[Literal["as_filed", "as_of"]] = None) -> Result:
+        """Company guidance per fiscal year or quarter: every guide the company gave, each revision, and whether it delivered, point in time.
+
+        Credits: 1 per 100 rows returned (1 minimum).
+
+        Docs: https://tickerdb.com/docs/guidance
+
+        Args:
+            tickers: Up to 50 tickers, comma-separated
+            limit: Guided periods per ticker, newest first (default 4, at most 20)
+            period: Guided periods: all (default), annual or quarter
+            metrics: Metrics to return, comma-separated: revenue, eps_diluted, net_income, operating_income, operating_margin, gross_margin, ebitda, free_cash_flow, operating_expenses, capex, tax_rate. Default: all
+            as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
+            share_basis: as_filed: per-share values and share counts as printed. as_of: adjusted for stock splits known at as_of
+
+        """
+        return await self._call("guidance", "/v1/guidance", {"tickers": tickers, "limit": limit, "period": period, "metrics": metrics, "as_of": as_of, "share_basis": share_basis}, None)
 
     async def schema(self, *, search: Optional[str] = None, category: Optional[Names] = None, level: Optional[Literal["ticker", "market", "model", "statement"]] = None, compact: Optional[bool] = None, markers: Optional[bool] = None) -> Result:
         """Every field: its name, type, category, band values and description. Search it instead of guessing a field name.

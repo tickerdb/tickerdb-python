@@ -33,7 +33,7 @@
     },
     {
       "name": "Statements",
-      "description": "Financial statements from companies' own SEC filings, point in time."
+      "description": "Financial statements from companies' own SEC filings, and what their earnings press releases said (results and guidance), point in time."
     },
     {
       "name": "Funds and indexes",
@@ -8853,6 +8853,921 @@
                       }
                     }
                   ]
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified since the ETag sent in If-None-Match. Not charged."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/v1/earnings": {
+      "get": {
+        "operationId": "getEarnings",
+        "tags": [
+          "Statements"
+        ],
+        "summary": "What each company's earnings press release said per fiscal quarter: GAAP and adjusted (non-GAAP) revenue, EPS, income...",
+        "description": "What each company's earnings press release said per fiscal quarter: GAAP and adjusted (non-GAAP) revenue, EPS, income, EBITDA and free cash flow, point in time.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/earnings",
+        "externalDocs": {
+          "url": "https://tickerdb.com/docs/earnings"
+        },
+        "parameters": [
+          {
+            "name": "tickers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Up to 50 tickers, comma-separated",
+            "example": [
+              "AAPL"
+            ]
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 8,
+              "maximum": 40
+            },
+            "description": "Fiscal quarters per ticker, newest first",
+            "example": 2
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Knowledge cutoff, YYYY-MM-DD or a timestamp"
+          },
+          {
+            "name": "metrics",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "revenue",
+                  "eps_diluted",
+                  "net_income",
+                  "operating_income",
+                  "operating_margin",
+                  "ebitda",
+                  "free_cash_flow"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Metrics to return, comma-separated: revenue, eps_diluted, net_income, operating_income, operating_margin, ebitda, free_cash_flow. Default: all"
+          },
+          {
+            "name": "reconciliation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "true adds the GAAP-to-adjusted lines of each adjusted figure, where held"
+          },
+          {
+            "name": "share_basis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "as_filed",
+                "as_of"
+              ],
+              "default": "as_filed"
+            },
+            "description": "as_filed: per-share values and share counts as printed. as_of: adjusted for stock splits known at as_of"
+          }
+        ],
+        "x-rows": "data",
+        "responses": {
+          "200": {
+            "description": "The data. Only a 2xx response is charged.",
+            "headers": {
+              "X-Request-Limit": {
+                "$ref": "#/components/headers/X-Request-Limit"
+              },
+              "X-Requests-Used": {
+                "$ref": "#/components/headers/X-Requests-Used"
+              },
+              "X-Requests-Remaining": {
+                "$ref": "#/components/headers/X-Requests-Remaining"
+              },
+              "X-Request-Reset": {
+                "$ref": "#/components/headers/X-Request-Reset"
+              },
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "as_of": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "knowledge_cutoff": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "share_basis": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tickers": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "row_count": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ticker": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "asset_id": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "currency": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "quarters": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "fiscal_year": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "fiscal_quarter": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "period_end": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "released_at": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "accession": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "currency": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "revenue": {
+                                  "type": "object",
+                                  "properties": {
+                                    "gaap": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "adjusted": {}
+                                  },
+                                  "additionalProperties": true
+                                },
+                                "eps_diluted": {
+                                  "type": "object",
+                                  "properties": {
+                                    "gaap": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "adjusted": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": true
+                                },
+                                "net_income": {
+                                  "type": "object",
+                                  "properties": {
+                                    "gaap": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "adjusted": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": true
+                                },
+                                "operating_income": {
+                                  "type": "object",
+                                  "properties": {
+                                    "gaap": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "adjusted": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": true
+                                },
+                                "operating_margin_pct": {
+                                  "type": "object",
+                                  "properties": {
+                                    "gaap": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "adjusted": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": true
+                                },
+                                "ebitda": {
+                                  "type": "object",
+                                  "properties": {
+                                    "adjusted": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": true
+                                },
+                                "free_cash_flow": {
+                                  "type": "object",
+                                  "properties": {
+                                    "company_reported": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": true
+                                },
+                                "per_share_unit": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "not_verified": {
+                                  "type": "array",
+                                  "items": {}
+                                }
+                              },
+                              "additionalProperties": true
+                            }
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "notes": {
+                      "type": "object",
+                      "properties": {
+                        "company_reported": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "as_of": "2026-11-24",
+                  "knowledge_cutoff": "2026-11-24T21:06:25.304Z",
+                  "share_basis": "as_filed",
+                  "tickers": [
+                    "XYZ"
+                  ],
+                  "row_count": 1,
+                  "data": [
+                    {
+                      "ticker": "XYZ",
+                      "asset_id": 123,
+                      "currency": "USD",
+                      "quarters": [
+                        {
+                          "fiscal_year": 2026,
+                          "fiscal_quarter": 3,
+                          "period_end": "2026-09-30",
+                          "released_at": "2026-10-28T20:05:11Z",
+                          "accession": "0000000000-26-000000",
+                          "currency": "USD",
+                          "revenue": {
+                            "gaap": 1250000000,
+                            "adjusted": null
+                          },
+                          "eps_diluted": {
+                            "gaap": 1.02,
+                            "adjusted": 1.31
+                          },
+                          "net_income": {
+                            "gaap": 205000000,
+                            "adjusted": 262000000
+                          },
+                          "operating_income": {
+                            "gaap": 250000000,
+                            "adjusted": 310000000
+                          },
+                          "operating_margin_pct": {
+                            "gaap": 20,
+                            "adjusted": 24.8
+                          },
+                          "ebitda": {
+                            "adjusted": 390000000
+                          },
+                          "free_cash_flow": {
+                            "company_reported": 180000000
+                          },
+                          "per_share_unit": "ordinary",
+                          "not_verified": []
+                        }
+                      ]
+                    }
+                  ],
+                  "notes": {
+                    "company_reported": "Adjusted figures and guidance are the company's own measures, from its earnings press releases; definitions differ by company and over time."
+                  }
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified since the ETag sent in If-None-Match. Not charged."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/v1/guidance": {
+      "get": {
+        "operationId": "getGuidance",
+        "tags": [
+          "Statements"
+        ],
+        "summary": "Company guidance per fiscal year or quarter: every guide the company gave, each revision, and whether it delivered, p...",
+        "description": "Company guidance per fiscal year or quarter: every guide the company gave, each revision, and whether it delivered, point in time.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/guidance",
+        "externalDocs": {
+          "url": "https://tickerdb.com/docs/guidance"
+        },
+        "parameters": [
+          {
+            "name": "tickers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Up to 50 tickers, comma-separated",
+            "example": [
+              "MSFT"
+            ]
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 4,
+              "maximum": 20
+            },
+            "description": "Guided periods per ticker, newest first",
+            "example": 2
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "annual",
+                "quarter"
+              ],
+              "default": "all"
+            },
+            "description": "Guided periods: all (default), annual or quarter"
+          },
+          {
+            "name": "metrics",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "revenue",
+                  "eps_diluted",
+                  "net_income",
+                  "operating_income",
+                  "operating_margin",
+                  "gross_margin",
+                  "ebitda",
+                  "free_cash_flow",
+                  "operating_expenses",
+                  "capex",
+                  "tax_rate"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Metrics to return, comma-separated: revenue, eps_diluted, net_income, operating_income, operating_margin, gross_margin, ebitda, free_cash_flow, operating_expenses, capex, tax_rate. Default: all"
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Knowledge cutoff, YYYY-MM-DD or a timestamp"
+          },
+          {
+            "name": "share_basis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "as_filed",
+                "as_of"
+              ],
+              "default": "as_filed"
+            },
+            "description": "as_filed: per-share values and share counts as printed. as_of: adjusted for stock splits known at as_of"
+          }
+        ],
+        "x-rows": "data",
+        "responses": {
+          "200": {
+            "description": "The data. Only a 2xx response is charged.",
+            "headers": {
+              "X-Request-Limit": {
+                "$ref": "#/components/headers/X-Request-Limit"
+              },
+              "X-Requests-Used": {
+                "$ref": "#/components/headers/X-Requests-Used"
+              },
+              "X-Requests-Remaining": {
+                "$ref": "#/components/headers/X-Requests-Remaining"
+              },
+              "X-Request-Reset": {
+                "$ref": "#/components/headers/X-Request-Reset"
+              },
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "as_of": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "knowledge_cutoff": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "share_basis": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tickers": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "row_count": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ticker": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "asset_id": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "periods": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "period": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "period_type": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "fiscal_year": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "fiscal_quarter": {},
+                                "period_end": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "status": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "metrics": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "metric": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "basis": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "unit": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "currency": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "per_share_unit": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "guides": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "issued_at": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "accession": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "low": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "high": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "point": {},
+                                            "stated_direction": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "revision": {
+                                              "type": "object",
+                                              "properties": {
+                                                "direction": {
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "pct": {
+                                                  "type": [
+                                                    "number",
+                                                    "null"
+                                                  ]
+                                                }
+                                              },
+                                              "additionalProperties": true
+                                            }
+                                          },
+                                          "additionalProperties": true
+                                        }
+                                      },
+                                      "growth_guides": {
+                                        "type": "array",
+                                        "items": {}
+                                      },
+                                      "delivery": {}
+                                    },
+                                    "additionalProperties": true
+                                  }
+                                }
+                              },
+                              "additionalProperties": true
+                            }
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "notes": {
+                      "type": "object",
+                      "properties": {
+                        "company_reported": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "period": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "as_of": "2026-11-24",
+                  "knowledge_cutoff": "2026-11-24T21:06:25.304Z",
+                  "share_basis": "as_filed",
+                  "tickers": [
+                    "XYZ"
+                  ],
+                  "row_count": 2,
+                  "data": [
+                    {
+                      "ticker": "XYZ",
+                      "asset_id": 123,
+                      "periods": [
+                        {
+                          "period": "FY2026",
+                          "period_type": "annual",
+                          "fiscal_year": 2026,
+                          "fiscal_quarter": null,
+                          "period_end": "2026-12-31",
+                          "status": "open",
+                          "metrics": [
+                            {
+                              "metric": "eps_diluted",
+                              "basis": "adjusted",
+                              "unit": "currency_per_share",
+                              "currency": "USD",
+                              "per_share_unit": "ordinary",
+                              "guides": [
+                                {
+                                  "issued_at": "2026-02-04T21:10:02Z",
+                                  "accession": "0000000000-26-000001",
+                                  "low": 4.8,
+                                  "high": 5.1,
+                                  "point": null,
+                                  "stated_direction": null,
+                                  "revision": {
+                                    "direction": "initiated",
+                                    "pct": null
+                                  }
+                                },
+                                {
+                                  "issued_at": "2026-04-29T20:07:40Z",
+                                  "accession": "0000000000-26-000002",
+                                  "low": 4.95,
+                                  "high": 5.15,
+                                  "point": null,
+                                  "stated_direction": "raised",
+                                  "revision": {
+                                    "direction": "raised",
+                                    "pct": 2.02
+                                  }
+                                }
+                              ],
+                              "growth_guides": [],
+                              "delivery": null
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "notes": {
+                    "company_reported": "Adjusted figures and guidance are the company's own measures, from its earnings press releases; definitions differ by company and over time."
+                  },
+                  "period": "all"
                 }
               }
             }
@@ -18157,6 +19072,1301 @@
               "null"
             ],
             "description": "How many tracked indexes hold the stock (S&P 500, 400, 600, 100, Nasdaq-100, Russell 1000, Russell 2000; see /v1/indexes), from tracking-fund N-PORT holdings public the day before the row's session"
+          },
+          "fundamentals_eps_adjusted_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Adjusted (non-GAAP) diluted earnings per share of the newest reported quarter, as the company prints it."
+          },
+          "fundamentals_eps_adjusted_ttm_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Adjusted diluted EPS of the newest four quarters added up."
+          },
+          "fundamentals_eps_adjusted_growth_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Adjusted diluted EPS of the newest quarter against the same quarter a year earlier, in percent, both on the row date's share basis."
+          },
+          "fundamentals_eps_adjusted_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of fundamentals_eps_adjusted_growth_pct, lowest to highest: shrinking, flat, moderate, strong, very_strong."
+          },
+          "fundamentals_eps_adjusted_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_eps_adjusted_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchange..."
+          },
+          "fundamentals_eps_adjusted_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_eps_adjusted_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_eps_adjusted_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_eps_adjusted_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_eps_adjusted_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_eps_adjusted_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_eps_adjusted_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value fundamentals_eps_adjusted_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_eps_adjusted_gap_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How much of the adjusted EPS comes from the adjustments: (adjusted EPS minus GAAP EPS) over the size of the adjusted EPS, in percent, both from the same press release and quarter."
+          },
+          "fundamentals_eps_adjusted_gap_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "below_gaap",
+              "near_gaap",
+              "above_gaap",
+              "far_above_gaap",
+              "loss_to_profit",
+              null
+            ],
+            "description": "Band of fundamentals_eps_adjusted_gap_pct: below_gaap (adjusted EPS under GAAP EPS), near_gaap (about the same), above_gaap (some of the adjusted EPS comes from the adjustments, up to half), far_ab..."
+          },
+          "fundamentals_eps_adjusted_gap_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_eps_adjusted_gap_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged f..."
+          },
+          "fundamentals_eps_adjusted_gap_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_eps_adjusted_gap_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_eps_adjusted_gap_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_eps_adjusted_gap_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_eps_adjusted_gap_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_eps_adjusted_gap_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_eps_adjusted_gap_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "below_gaap",
+              "near_gaap",
+              "above_gaap",
+              "far_above_gaap",
+              "loss_to_profit",
+              null
+            ],
+            "description": "The value fundamentals_eps_adjusted_gap_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_eps_adjusted_gap_change_points": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Change of the gap between adjusted and GAAP EPS: the gap over the newest four quarters (their adjusted EPS added up, less their GAAP EPS, over the size of the adjusted sum) minus the same over the ..."
+          },
+          "fundamentals_eps_adjusted_gap_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "narrowing",
+              "stable",
+              "widening",
+              null
+            ],
+            "description": "Band of fundamentals_eps_adjusted_gap_change_points: narrowing, stable, widening. widening is an earnings-quality warning: more of the adjusted profit comes from add-backs than a year ago."
+          },
+          "fundamentals_eps_adjusted_gap_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_eps_adjusted_gap_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged ..."
+          },
+          "fundamentals_eps_adjusted_gap_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_eps_adjusted_gap_trend has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_eps_adjusted_gap_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_eps_adjusted_gap_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_eps_adjusted_gap_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_eps_adjusted_gap_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_eps_adjusted_gap_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "narrowing",
+              "stable",
+              "widening",
+              null
+            ],
+            "description": "The value fundamentals_eps_adjusted_gap_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_eps_adjusted_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "reported",
+              "not_reported",
+              "not_verified",
+              null
+            ],
+            "description": "Whether the newest earnings press release gives an adjusted EPS: reported (fundamentals_eps_adjusted_usd carries it), not_reported (the release was read and prints none: a company choice, not a gap..."
+          },
+          "fundamentals_eps_adjusted_status_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_eps_adjusted_status is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for..."
+          },
+          "fundamentals_eps_adjusted_status_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_eps_adjusted_status has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_eps_adjusted_status_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_eps_adjusted_status changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_eps_adjusted_status_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_eps_adjusted_status_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_eps_adjusted_status_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "reported",
+              "not_reported",
+              "not_verified",
+              null
+            ],
+            "description": "The value fundamentals_eps_adjusted_status had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_ebitda_adjusted_usd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "EBITDA of the newest reported quarter as the company prints it, in whole US dollars: the adjusted EBITDA where the company gives one, else its plain EBITDA."
+          },
+          "fundamentals_ebitda_adjusted_margin_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "fundamentals_ebitda_adjusted_usd over the revenue printed in the same press release, in percent."
+          },
+          "fundamentals_ebitda_adjusted_margin_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "negative",
+              "low",
+              "moderate",
+              "high",
+              "very_high",
+              null
+            ],
+            "description": "Band of fundamentals_ebitda_adjusted_margin_pct, lowest to highest: negative, low, moderate, high, very_high."
+          },
+          "fundamentals_ebitda_adjusted_margin_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_ebitda_adjusted_margin_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (uncha..."
+          },
+          "fundamentals_ebitda_adjusted_margin_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_ebitda_adjusted_margin_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_ebitda_adjusted_margin_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_ebitda_adjusted_margin_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_ebitda_adjusted_margin_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_ebitda_adjusted_margin_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_ebitda_adjusted_margin_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "negative",
+              "low",
+              "moderate",
+              "high",
+              "very_high",
+              null
+            ],
+            "description": "The value fundamentals_ebitda_adjusted_margin_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_ebitda_adjusted_growth_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Company-reported EBITDA of the newest quarter against the same quarter a year earlier, in percent."
+          },
+          "fundamentals_ebitda_adjusted_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of fundamentals_ebitda_adjusted_growth_pct, lowest to highest: shrinking, flat, moderate, strong, very_strong."
+          },
+          "fundamentals_ebitda_adjusted_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_ebitda_adjusted_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (uncha..."
+          },
+          "fundamentals_ebitda_adjusted_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_ebitda_adjusted_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_ebitda_adjusted_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_ebitda_adjusted_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_ebitda_adjusted_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_ebitda_adjusted_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_ebitda_adjusted_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value fundamentals_ebitda_adjusted_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_fcf_company_reported_usd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Free cash flow of the newest reported quarter as the company defines and prints it, in whole US dollars (its plain free cash flow, never an \"adjusted free cash flow\")."
+          },
+          "fundamentals_fcf_company_reported_margin_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "fundamentals_fcf_company_reported_usd over the revenue printed in the same press release, in percent."
+          },
+          "fundamentals_fcf_company_reported_margin_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "negative",
+              "low",
+              "moderate",
+              "high",
+              "very_high",
+              null
+            ],
+            "description": "Band of fundamentals_fcf_company_reported_margin_pct, lowest to highest: negative, low, moderate, high, very_high."
+          },
+          "fundamentals_fcf_company_reported_margin_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_fcf_company_reported_margin_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (..."
+          },
+          "fundamentals_fcf_company_reported_margin_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_fcf_company_reported_margin_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_fcf_company_reported_margin_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_fcf_company_reported_margin_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_fcf_company_reported_margin_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_fcf_company_reported_margin_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_fcf_company_reported_margin_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "negative",
+              "low",
+              "moderate",
+              "high",
+              "very_high",
+              null
+            ],
+            "description": "The value fundamentals_fcf_company_reported_margin_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "stale",
+              "withdrawn",
+              "not_given",
+              null
+            ],
+            "description": "Where the company's own forecast stands: fresh (issued or confirmed recently), stale (older, the guided period is still open), withdrawn (the company withdrew it) or not_given (the newest release w..."
+          },
+          "guidance_status_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_status is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "guidance_status_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_status has held its current value; 1 means it changed on this row."
+          },
+          "guidance_status_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_status changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_status_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_status_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_status_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "stale",
+              "withdrawn",
+              "not_given",
+              null
+            ],
+            "description": "The value guidance_status had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_period": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The period the guidance fields describe, in the company's fiscal labels, e.g. FY2026 (a fiscal year) or FY2026Q4 (a fiscal quarter): the nearest fiscal year with revenue or EPS guidance whose resul..."
+          },
+          "guidance_revenue_low_usd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Low end of the revenue the company guides for the primary guided period (guidance_period), in whole US dollars."
+          },
+          "guidance_revenue_high_usd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "High end of the revenue the company guides for the primary guided period (guidance_period), in whole US dollars."
+          },
+          "guidance_revenue_growth_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Guided revenue growth for the primary guided period (guidance_period) against the year before, in percent: the company's own guided rate when it guides one, else the midpoint of its guided revenue ..."
+          },
+          "guidance_revenue_growth_basis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "stated",
+              "implied",
+              null
+            ],
+            "description": "Where guidance_revenue_growth_pct comes from: stated (the company guided a growth rate) or implied (its guided amount against the prior result)."
+          },
+          "guidance_revenue_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of guidance_revenue_growth_pct, lowest to highest: shrinking, flat, moderate, strong, very_strong."
+          },
+          "guidance_revenue_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_revenue_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a l..."
+          },
+          "guidance_revenue_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_revenue_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "guidance_revenue_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_revenue_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_revenue_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_revenue_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_revenue_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value guidance_revenue_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_eps_low_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Low end of the diluted EPS the company guides for the primary guided period (guidance_period): its adjusted EPS guide when it gives one, else GAAP (guidance_eps_basis says which)."
+          },
+          "guidance_eps_high_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "High end of the diluted EPS the company guides for the primary guided period (guidance_period) (guidance_eps_basis says on which basis)."
+          },
+          "guidance_eps_basis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "adjusted",
+              "gaap",
+              "unspecified",
+              null
+            ],
+            "description": "The basis of the guided EPS: adjusted (the company's non-GAAP EPS), gaap, or unspecified (the company did not say)."
+          },
+          "guidance_eps_growth_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Guided EPS growth for the primary guided period (guidance_period) against the year before, in percent: the company's own guided rate when it guides one, else the midpoint of its guided EPS against ..."
+          },
+          "guidance_eps_growth_basis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "stated",
+              "implied",
+              null
+            ],
+            "description": "Where guidance_eps_growth_pct comes from: stated (the company guided a growth rate) or implied (its guided EPS against the prior result)."
+          },
+          "guidance_eps_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of guidance_eps_growth_pct, lowest to highest: shrinking, flat, moderate, strong, very_strong."
+          },
+          "guidance_eps_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_eps_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long ..."
+          },
+          "guidance_eps_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_eps_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "guidance_eps_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_eps_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_eps_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_eps_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_eps_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value guidance_eps_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_direction": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "raised",
+              "maintained",
+              "lowered",
+              "initiated",
+              "withdrawn",
+              "mixed",
+              null
+            ],
+            "description": "What the newest guidance release did to the primary guided period (guidance_period): raised, maintained, lowered, initiated (a first guide, as the company states it), withdrawn, or mixed (revenue a..."
+          },
+          "guidance_direction_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_direction is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "guidance_direction_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_direction has held its current value; 1 means it changed on this row."
+          },
+          "guidance_direction_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_direction changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_direction_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_direction_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_direction_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "raised",
+              "maintained",
+              "lowered",
+              "initiated",
+              "withdrawn",
+              "mixed",
+              null
+            ],
+            "description": "The value guidance_direction had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_revenue_revision_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Change of the guided revenue midpoint against the company's previous guide for the same period, in percent; zero when unchanged."
+          },
+          "guidance_revenue_revision_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "big_cut",
+              "cut",
+              "unchanged",
+              "raise",
+              "big_raise",
+              null
+            ],
+            "description": "Band of guidance_revenue_revision_pct, lowest to highest: big_cut, cut, unchanged, raise, big_raise."
+          },
+          "guidance_revenue_revision_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_revenue_revision_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a..."
+          },
+          "guidance_revenue_revision_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_revenue_revision_zone has held its current value; 1 means it changed on this row."
+          },
+          "guidance_revenue_revision_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_revenue_revision_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_revenue_revision_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_revenue_revision_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_revenue_revision_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "big_cut",
+              "cut",
+              "unchanged",
+              "raise",
+              "big_raise",
+              null
+            ],
+            "description": "The value guidance_revenue_revision_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_eps_revision_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Change of the guided EPS midpoint against the company's previous guide for the same period and basis, in percent, both on the row date's share basis; zero when unchanged."
+          },
+          "guidance_eps_revision_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "big_cut",
+              "cut",
+              "unchanged",
+              "raise",
+              "big_raise",
+              null
+            ],
+            "description": "Band of guidance_eps_revision_pct, lowest to highest: big_cut, cut, unchanged, raise, big_raise."
+          },
+          "guidance_eps_revision_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_eps_revision_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a lon..."
+          },
+          "guidance_eps_revision_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_eps_revision_zone has held its current value; 1 means it changed on this row."
+          },
+          "guidance_eps_revision_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_eps_revision_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_eps_revision_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_eps_revision_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_eps_revision_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "big_cut",
+              "cut",
+              "unchanged",
+              "raise",
+              "big_raise",
+              null
+            ],
+            "description": "The value guidance_eps_revision_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_age_days_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Calendar days from the acceptance of the newest guidance release for the primary guided period (guidance_period) to the row date."
+          },
+          "guidance_range_width_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Width of the guided range against its midpoint, in percent: (high minus low) over the size of the midpoint, of the revenue guide when there is one, else of the EPS guide."
+          },
+          "guidance_range_width_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "tight",
+              "normal",
+              "wide",
+              null
+            ],
+            "description": "Band of guidance_range_width_pct: tight, normal, wide."
+          },
+          "guidance_range_width_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_range_width_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long..."
+          },
+          "guidance_range_width_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_range_width_zone has held its current value; 1 means it changed on this row."
+          },
+          "guidance_range_width_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_range_width_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_range_width_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_range_width_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_range_width_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "tight",
+              "normal",
+              "wide",
+              null
+            ],
+            "description": "The value guidance_range_width_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_raise_streak_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many guidance updates in a row raised the guide, counted back from the newest over the last three years, on the company's EPS guides when it guides EPS, else its revenue guides."
+          },
+          "guidance_raise_streak_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "single",
+              "repeated",
+              "persistent",
+              null
+            ],
+            "description": "Band of guidance_raise_streak_count, shortest to longest run of raises: none, single, repeated, persistent."
+          },
+          "guidance_raise_streak_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_raise_streak_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a lon..."
+          },
+          "guidance_raise_streak_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_raise_streak_zone has held its current value; 1 means it changed on this row."
+          },
+          "guidance_raise_streak_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_raise_streak_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_raise_streak_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_raise_streak_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_raise_streak_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "single",
+              "repeated",
+              "persistent",
+              null
+            ],
+            "description": "The value guidance_raise_streak_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_delivery_period": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The newest guided period whose result is known, e.g. FY2025 or FY2026Q3: the period the delivery fields judge."
+          },
+          "guidance_revenue_delivery_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Reported revenue of guidance_delivery_period against the midpoint of the company's own earlier guide for it, in percent."
+          },
+          "guidance_revenue_delivery_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "missed",
+              "met",
+              "beat",
+              null
+            ],
+            "description": "How the reported revenue of guidance_delivery_period compares with the guided range: missed (below it), met (inside it) or beat (above it), with a small tolerance at the ends."
+          },
+          "guidance_revenue_delivery_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_revenue_delivery_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a..."
+          },
+          "guidance_revenue_delivery_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_revenue_delivery_zone has held its current value; 1 means it changed on this row."
+          },
+          "guidance_revenue_delivery_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_revenue_delivery_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_revenue_delivery_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_revenue_delivery_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_revenue_delivery_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "missed",
+              "met",
+              "beat",
+              null
+            ],
+            "description": "The value guidance_revenue_delivery_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "guidance_eps_delivery_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Reported EPS of guidance_delivery_period against the midpoint of the company's own earlier guide for it, in percent, on the same basis only (an adjusted guide against the adjusted result, a GAAP gu..."
+          },
+          "guidance_eps_delivery_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "missed",
+              "met",
+              "beat",
+              null
+            ],
+            "description": "How the reported EPS of guidance_delivery_period compares with the guided range: missed (below it), met (inside it) or beat (above it), with a small tolerance at the ends."
+          },
+          "guidance_eps_delivery_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled guidance_eps_delivery_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a lon..."
+          },
+          "guidance_eps_delivery_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that guidance_eps_delivery_zone has held its current value; 1 means it changed on this row."
+          },
+          "guidance_eps_delivery_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times guidance_eps_delivery_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "guidance_eps_delivery_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window guidance_eps_delivery_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "guidance_eps_delivery_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "missed",
+              "met",
+              "beat",
+              null
+            ],
+            "description": "The value guidance_eps_delivery_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
           },
           "filing_exec_change_recent": {
             "type": [
