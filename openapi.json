@@ -333,7 +333,10 @@
                       ]
                     },
                     "ohlcv": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "open": {
                           "type": [
@@ -369,7 +372,10 @@
                       "additionalProperties": true
                     },
                     "trend": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "direction": {
                           "type": [
@@ -391,7 +397,10 @@
                         },
                         "stage": {},
                         "ma_slopes": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8": {
                               "type": [
@@ -445,7 +454,10 @@
                           ]
                         },
                         "moving_average_values": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8_price": {
                               "type": [
@@ -487,7 +499,10 @@
                           "additionalProperties": true
                         },
                         "distance_from_ma_zone": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8": {
                               "type": [
@@ -529,7 +544,10 @@
                           "additionalProperties": true
                         },
                         "distance_from_ma_pct": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8": {
                               "type": [
@@ -571,7 +589,10 @@
                           "additionalProperties": true
                         },
                         "ma_slopes_pct": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8": {
                               "type": [
@@ -628,7 +649,10 @@
                       "additionalProperties": true
                     },
                     "momentum": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "rsi": {
                           "type": [
@@ -695,7 +719,10 @@
                       "additionalProperties": true
                     },
                     "extremes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "condition": {
                           "type": [
@@ -718,7 +745,10 @@
                       "additionalProperties": true
                     },
                     "volatility": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "regime": {
                           "type": [
@@ -760,7 +790,10 @@
                       "additionalProperties": true
                     },
                     "volume": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "ratio_zone": {
                           "type": [
@@ -815,7 +848,10 @@
                       "additionalProperties": true
                     },
                     "support_level": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "level_price": {
                           "type": [
@@ -887,7 +923,10 @@
                       "additionalProperties": true
                     },
                     "resistance_level": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "level_price": {
                           "type": [
@@ -1662,7 +1701,10 @@
                       ]
                     },
                     "latest_dates_by_asset_class": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "stock": {
                           "type": [
@@ -1984,7 +2026,10 @@
                     },
                     "date": {},
                     "latest_dates_by_asset_class": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "stock": {
                           "type": [
@@ -2244,7 +2289,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "A token from page_tokens of the first page, to read another page"
+            "description": "A token from the first page's page_tokens (together they reach every row), or a page's next_page_token"
           },
           {
             "name": "dry_run",
@@ -2362,7 +2407,10 @@
                       ]
                     },
                     "cost": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "credits": {
                           "type": [
@@ -2662,7 +2710,10 @@
                       ]
                     },
                     "cost": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "credits": {
                           "type": [
@@ -3108,6 +3159,580 @@
         }
       }
     },
+    "/v1/sectors": {
+      "get": {
+        "operationId": "getSectors",
+        "tags": [
+          "Market data"
+        ],
+        "summary": "Every US stock sector on one date: its trend, breadth, valuation and growth as bands and numbers, and how its stocks ...",
+        "description": "Every US stock sector on one date: its trend, breadth, valuation and growth as bands and numbers, and how its stocks spread across any stock field.\n\nCredits: 1, plus 1 per 100 rows beyond the first 100, plus 1 per 10 stock fields rolled up.\n\nDocs: https://tickerdb.com/docs/sectors",
+        "externalDocs": {
+          "url": "https://tickerdb.com/docs/sectors"
+        },
+        "parameters": [
+          {
+            "name": "timeframe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "daily",
+                "weekly"
+              ],
+              "default": "daily"
+            },
+            "description": "daily (default) or weekly"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Point-in-time date, YYYY-MM-DD (data as known that day)"
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Sector fields (sector_*), or stock fields to roll up per sector (up to 25): a band gives the stocks in each value, a number its median and quartiles. Default: every sector field",
+            "example": [
+              "sector_trend",
+              "sector_pe_zone",
+              "momentum_rsi_zone"
+            ]
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Up to 10 conditions on sector fields as a JSON array of {field, op, value}"
+          },
+          {
+            "name": "changes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true, or the sector bands to watch: only sectors where one of them changed on the date"
+          }
+        ],
+        "x-rows": "rows",
+        "responses": {
+          "200": {
+            "description": "The data. Only a 2xx response is charged.",
+            "headers": {
+              "X-Request-Limit": {
+                "$ref": "#/components/headers/X-Request-Limit"
+              },
+              "X-Requests-Used": {
+                "$ref": "#/components/headers/X-Requests-Used"
+              },
+              "X-Requests-Remaining": {
+                "$ref": "#/components/headers/X-Requests-Remaining"
+              },
+              "X-Request-Reset": {
+                "$ref": "#/components/headers/X-Request-Reset"
+              },
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "timeframe": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "knowledge_cutoff": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "date_mode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "date": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "row_count": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SectorFields"
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "level": "sector",
+                  "timeframe": "daily",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date",
+                  "fields": [
+                    "sector_trend",
+                    "sector_pe_zone",
+                    "momentum_rsi_zone"
+                  ],
+                  "date_mode": "latest",
+                  "date": "2026-11-30",
+                  "row_count": 2,
+                  "rows": [
+                    {
+                      "sector": "Technology",
+                      "slug": "technology",
+                      "date": "2026-11-30",
+                      "data_status": "eod",
+                      "sector_trend": "uptrend",
+                      "sector_pe_zone": "stretched",
+                      "momentum_rsi_zone": {
+                        "members": 851,
+                        "labels": {
+                          "oversold": {
+                            "count": 41,
+                            "share_pct": 4.8179,
+                            "entered": 9,
+                            "left": 3
+                          },
+                          "neutral": {
+                            "count": 702,
+                            "share_pct": 82.4912,
+                            "entered": 37,
+                            "left": 41
+                          },
+                          "overbought": {
+                            "count": 108,
+                            "share_pct": 12.6909,
+                            "entered": 14,
+                            "left": 16
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "sector": "Utilities",
+                      "slug": "utilities",
+                      "date": "2026-11-30",
+                      "data_status": "eod",
+                      "sector_trend": "neutral",
+                      "sector_pe_zone": "fair",
+                      "momentum_rsi_zone": {
+                        "members": 121,
+                        "labels": {
+                          "neutral": {
+                            "count": 109,
+                            "share_pct": 90.0826,
+                            "entered": 4,
+                            "left": 6
+                          },
+                          "overbought": {
+                            "count": 12,
+                            "share_pct": 9.9174,
+                            "entered": 6,
+                            "left": 4
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified since the ETag sent in If-None-Match. Not charged."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/v1/sectors/{sector}": {
+      "get": {
+        "operationId": "getSector",
+        "tags": [
+          "Market data"
+        ],
+        "summary": "One sector on one date or over a date range; all is every stock together.",
+        "description": "One sector on one date or over a date range; all is every stock together.\n\nCredits: 1, plus 1 per 100 rows beyond the first 100, plus 1 per 10 stock fields rolled up.\n\nDocs: https://tickerdb.com/docs/sectors",
+        "externalDocs": {
+          "url": "https://tickerdb.com/docs/sectors"
+        },
+        "parameters": [
+          {
+            "name": "sector",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "technology",
+            "description": "Sector slug, e.g. technology or financial-services; all is every stock together"
+          },
+          {
+            "name": "timeframe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "daily",
+                "weekly"
+              ],
+              "default": "daily"
+            },
+            "description": "daily (default) or weekly"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Point-in-time date, YYYY-MM-DD (data as known that day)"
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Sector fields (sector_*), or stock fields to roll up per sector (up to 25): a band gives the stocks in each value, a number its median and quartiles. Default: every sector field",
+            "example": [
+              "sector_trend"
+            ]
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Up to 10 conditions on sector fields as a JSON array of {field, op, value}"
+          },
+          {
+            "name": "changes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true, or the sector bands to watch: only dates on which one of them changed"
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Start date, YYYY-MM-DD",
+            "example": "2026-11-01"
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "End date, YYYY-MM-DD",
+            "example": "2026-11-30"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            },
+            "description": "Date ranges only: desc (newest first, default) or asc"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 100,
+              "maximum": 2000
+            },
+            "description": "Date ranges only: rows per request"
+          }
+        ],
+        "x-rows": "rows",
+        "responses": {
+          "200": {
+            "description": "The data. Only a 2xx response is charged.",
+            "headers": {
+              "X-Request-Limit": {
+                "$ref": "#/components/headers/X-Request-Limit"
+              },
+              "X-Requests-Used": {
+                "$ref": "#/components/headers/X-Requests-Used"
+              },
+              "X-Requests-Remaining": {
+                "$ref": "#/components/headers/X-Requests-Remaining"
+              },
+              "X-Request-Reset": {
+                "$ref": "#/components/headers/X-Request-Reset"
+              },
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "timeframe": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "knowledge_cutoff": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sector": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "slug": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "date_mode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "start": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "end": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "order": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "row_count": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "has_more": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SectorFields"
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "level": "sector",
+                  "timeframe": "daily",
+                  "knowledge_cutoff": "04:00 UTC on the calendar day after the snapshot date",
+                  "sector": "Technology",
+                  "slug": "technology",
+                  "fields": [
+                    "sector_trend"
+                  ],
+                  "date_mode": "range",
+                  "start": "2026-11-01",
+                  "end": "2026-11-30",
+                  "order": "desc",
+                  "row_count": 2,
+                  "has_more": true,
+                  "rows": [
+                    {
+                      "sector": "Technology",
+                      "slug": "technology",
+                      "date": "2026-11-30",
+                      "data_status": "eod",
+                      "sector_trend": "uptrend"
+                    },
+                    {
+                      "sector": "Technology",
+                      "slug": "technology",
+                      "date": "2026-11-27",
+                      "data_status": "eod",
+                      "sector_trend": "uptrend"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified since the ETag sent in If-None-Match. Not charged."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
     "/v1/diff": {
       "get": {
         "operationId": "getDiff",
@@ -3211,20 +3836,32 @@
                       ]
                     },
                     "changes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {},
                       "additionalProperties": true
                     },
                     "coverage_changes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {},
                       "additionalProperties": true
                     },
                     "ticker_context": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "AAPL": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "last_changed_date": {
                               "type": [
@@ -3236,7 +3873,10 @@
                           "additionalProperties": true
                         },
                         "MSFT": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "last_changed_date": {
                               "type": [
@@ -3411,7 +4051,10 @@
                   "type": "object",
                   "properties": {
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "q": {
                           "type": [
@@ -3715,7 +4358,10 @@
                       ]
                     },
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "etf_only": {
                           "type": [
@@ -4036,7 +4682,10 @@
                   "type": "object",
                   "properties": {
                     "fund": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "fund_id": {
                           "type": [
@@ -4111,7 +4760,10 @@
                       ]
                     },
                     "filing": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "accession": {
                           "type": [
@@ -4675,7 +5327,10 @@
                       ]
                     },
                     "source": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "fund_id": {
                           "type": [
@@ -4952,7 +5607,10 @@
                       }
                     },
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "ticker": {},
                         "type": {},
@@ -5361,7 +6019,10 @@
                   "type": "object",
                   "properties": {
                     "insider": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "slug": {
                           "type": [
@@ -5427,7 +6088,10 @@
                       ]
                     },
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "ticker": {},
                         "open_market_only": {
@@ -5828,7 +6492,10 @@
                   "type": "object",
                   "properties": {
                     "insider": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "slug": {
                           "type": [
@@ -5951,7 +6618,10 @@
                       ]
                     },
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "ticker": {}
                       },
@@ -7791,10 +8461,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "minimum": 1,
-              "maximum": 1000
+              "minimum": 1
             },
-            "description": "Periods per ticker, newest first (default 8, at most 40); with since: rows per page (default 100, at most 1,000 with lines and 250 without)",
+            "description": "With tickers: periods per ticker, newest first (default 8, at most 40). With since: rows per page (default 100, at most 1,000 with lines and 250 without)",
             "example": 2
           },
           {
@@ -8444,7 +9113,10 @@
                             ]
                           },
                           "income": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "revenue": {
                                 "type": [
@@ -8516,7 +9188,10 @@
                             "additionalProperties": true
                           },
                           "balance_sheet": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "cash": {
                                 "type": [
@@ -8608,7 +9283,10 @@
                             "additionalProperties": true
                           },
                           "cash_flow": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "operating_cash_flow": {
                                 "type": [
@@ -9115,7 +9793,10 @@
                                   ]
                                 },
                                 "revenue": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9128,7 +9809,10 @@
                                   "additionalProperties": true
                                 },
                                 "eps_diluted": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9146,7 +9830,10 @@
                                   "additionalProperties": true
                                 },
                                 "net_income": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9164,7 +9851,10 @@
                                   "additionalProperties": true
                                 },
                                 "operating_income": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9182,7 +9872,10 @@
                                   "additionalProperties": true
                                 },
                                 "operating_margin_pct": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9200,7 +9893,10 @@
                                   "additionalProperties": true
                                 },
                                 "ebitda": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "adjusted": {
                                       "type": [
@@ -9212,7 +9908,10 @@
                                   "additionalProperties": true
                                 },
                                 "free_cash_flow": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "company_reported": {
                                       "type": [
@@ -9242,7 +9941,10 @@
                       }
                     },
                     "notes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "company_reported": {
                           "type": [
@@ -9644,7 +10346,10 @@
                                               ]
                                             },
                                             "revision": {
-                                              "type": "object",
+                                              "type": [
+                                                "object",
+                                                "null"
+                                              ],
                                               "properties": {
                                                 "direction": {
                                                   "type": [
@@ -9683,7 +10388,10 @@
                       }
                     },
                     "notes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "company_reported": {
                           "type": [
@@ -9808,6 +10516,423 @@
         }
       }
     },
+    "/v1/kpis": {
+      "get": {
+        "operationId": "getKpis",
+        "tags": [
+          "Statements"
+        ],
+        "summary": "The operating KPIs each company states in its earnings press release (subscribers, recurring revenue, same-store sale...",
+        "description": "The operating KPIs each company states in its earnings press release (subscribers, recurring revenue, same-store sales, backlog, deliveries and more), per fiscal quarter, point in time.\n\nCredits: 1 per 100 rows returned (1 minimum).\n\nDocs: https://tickerdb.com/docs/kpis",
+        "externalDocs": {
+          "url": "https://tickerdb.com/docs/kpis"
+        },
+        "parameters": [
+          {
+            "name": "tickers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Up to 50 tickers, comma-separated",
+            "example": [
+              "XYZ"
+            ]
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 8,
+              "maximum": 40
+            },
+            "description": "Fiscal quarters per ticker, newest first",
+            "example": 1
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Knowledge cutoff, YYYY-MM-DD or a timestamp"
+          },
+          {
+            "name": "kpis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "subscribers",
+                  "paid_users",
+                  "customers",
+                  "dau",
+                  "mau",
+                  "net_additions",
+                  "arr",
+                  "net_revenue_retention",
+                  "gross_revenue_retention",
+                  "churn",
+                  "same_store_sales",
+                  "store_count",
+                  "deliveries",
+                  "production",
+                  "backlog",
+                  "remaining_performance_obligations",
+                  "bookings",
+                  "book_to_bill",
+                  "gmv",
+                  "payment_volume",
+                  "take_rate",
+                  "arpu",
+                  "average_selling_price",
+                  "revpar",
+                  "occupancy",
+                  "load_factor",
+                  "assets_under_management",
+                  "headcount",
+                  "organic_revenue_growth",
+                  "other"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Only these kinds of KPI, comma-separated. other is a measure with no kind of its own"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "company",
+                "segment"
+              ],
+              "default": "all"
+            },
+            "description": "company: company-wide figures. segment: figures for one segment, brand or region. all: both"
+          }
+        ],
+        "x-rows": "data",
+        "responses": {
+          "200": {
+            "description": "The data. Only a 2xx response is charged.",
+            "headers": {
+              "X-Request-Limit": {
+                "$ref": "#/components/headers/X-Request-Limit"
+              },
+              "X-Requests-Used": {
+                "$ref": "#/components/headers/X-Requests-Used"
+              },
+              "X-Requests-Remaining": {
+                "$ref": "#/components/headers/X-Requests-Remaining"
+              },
+              "X-Request-Reset": {
+                "$ref": "#/components/headers/X-Request-Reset"
+              },
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "as_of": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "knowledge_cutoff": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tickers": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "row_count": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ticker": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "asset_id": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "quarters": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "period_end": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "fiscal_year": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "fiscal_quarter": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "released_at": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "accession": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "kpis": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kpi": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "label": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "scope": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "period_type": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "basis": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": [
+                                          "number",
+                                          "null"
+                                        ]
+                                      },
+                                      "unit": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "comparison": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "prior_value": {
+                                        "type": [
+                                          "number",
+                                          "null"
+                                        ]
+                                      },
+                                      "change": {
+                                        "type": [
+                                          "number",
+                                          "null"
+                                        ]
+                                      },
+                                      "change_kind": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": true
+                                  }
+                                }
+                              },
+                              "additionalProperties": true
+                            }
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "notes": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "company_kpis": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "as_of": "2026-11-15",
+                  "knowledge_cutoff": "2026-11-15T12:00:00Z",
+                  "tickers": [
+                    "XYZ"
+                  ],
+                  "row_count": 1,
+                  "data": [
+                    {
+                      "ticker": "XYZ",
+                      "asset_id": 1,
+                      "quarters": [
+                        {
+                          "period_end": "2026-09-30",
+                          "fiscal_year": 2026,
+                          "fiscal_quarter": 3,
+                          "released_at": "2026-10-15T20:01:12Z",
+                          "accession": "acc-q3",
+                          "kpis": [
+                            {
+                              "kpi": "subscribers",
+                              "label": "Paid subscribers",
+                              "scope": "company",
+                              "period_type": "period_end",
+                              "basis": "reported",
+                              "value": 306100000,
+                              "unit": "count",
+                              "comparison": "year_over_year",
+                              "prior_value": 282700000,
+                              "change": 8.3,
+                              "change_kind": "percent"
+                            },
+                            {
+                              "kpi": "net_additions",
+                              "label": "Paid net additions",
+                              "scope": "company",
+                              "period_type": "quarter",
+                              "basis": "reported",
+                              "value": 4500000,
+                              "unit": "count"
+                            },
+                            {
+                              "kpi": "subscribers",
+                              "label": "North America paid subscribers",
+                              "scope": "segment",
+                              "period_type": "period_end",
+                              "basis": "reported",
+                              "value": 92400000,
+                              "unit": "count"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "notes": {
+                    "company_kpis": "Each KPI is the company's own measure, from its earnings press release, with the company's own label; definitions differ by company and over time."
+                  }
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified since the ETag sent in If-None-Match. Not charged."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
     "/v1/schema/fields": {
       "get": {
         "operationId": "getSchemaFields",
@@ -9852,12 +10977,13 @@
               "type": "string",
               "enum": [
                 "ticker",
+                "sector",
                 "market",
                 "model",
                 "statement"
               ]
             },
-            "description": "ticker, market, model or statement"
+            "description": "ticker, sector, market, model or statement"
           },
           {
             "name": "compact",
@@ -10114,16 +11240,28 @@
                       ]
                     },
                     "timeframes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "daily": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "asset_classes": {
-                              "type": "object",
+                              "type": [
+                                "object",
+                                "null"
+                              ],
                               "properties": {
                                 "stock": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10153,7 +11291,10 @@
                                   "additionalProperties": true
                                 },
                                 "etf": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10183,7 +11324,10 @@
                                   "additionalProperties": true
                                 },
                                 "crypto": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10216,7 +11360,10 @@
                               "additionalProperties": true
                             },
                             "market": {
-                              "type": "object",
+                              "type": [
+                                "object",
+                                "null"
+                              ],
                               "properties": {
                                 "date": {
                                   "type": [
@@ -10282,13 +11429,22 @@
                           "additionalProperties": true
                         },
                         "weekly": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "asset_classes": {
-                              "type": "object",
+                              "type": [
+                                "object",
+                                "null"
+                              ],
                               "properties": {
                                 "stock": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10318,7 +11474,10 @@
                                   "additionalProperties": true
                                 },
                                 "etf": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10348,7 +11507,10 @@
                                   "additionalProperties": true
                                 },
                                 "crypto": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10381,7 +11543,10 @@
                               "additionalProperties": true
                             },
                             "market": {
-                              "type": "object",
+                              "type": [
+                                "object",
+                                "null"
+                              ],
                               "properties": {
                                 "date": {
                                   "type": [
@@ -10645,7 +11810,10 @@
                       ]
                     },
                     "limits": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "monthly_requests": {
                           "type": [
@@ -10675,7 +11843,10 @@
                       "additionalProperties": true
                     },
                     "usage": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "monthly_requests_used": {
                           "type": [
@@ -11414,7 +12585,10 @@
                             ]
                           },
                           "score": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "now": {
                                 "type": [
@@ -11438,7 +12612,10 @@
                             "additionalProperties": true
                           },
                           "upside_pct": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "now": {
                                 "type": [
@@ -11462,7 +12639,10 @@
                             "additionalProperties": true
                           },
                           "downside_pct": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "now": {
                                 "type": [
@@ -11486,7 +12666,10 @@
                             "additionalProperties": true
                           },
                           "earnings": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "proximity_zone": {
                                 "type": [
@@ -11507,7 +12690,10 @@
                                 ]
                               },
                               "next": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "date": {
                                     "type": [
@@ -11548,7 +12734,10 @@
                             "additionalProperties": true
                           },
                           "insiders": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "buys": {
                                 "type": [
@@ -18804,7 +19993,7 @@
               "deep_overbought",
               null
             ],
-            "description": "Most common momentum_rsi_zone among the assets of this asset's sector."
+            "description": "Whether the sector's members lean overbought or oversold: the share of its assets with an RSI above neutral less the share below, as a band from oversold through neutral_low, neutral and neutral_hi..."
           },
           "sector_trend": {
             "type": [
@@ -18819,7 +20008,7 @@
               "strong_downtrend",
               null
             ],
-            "description": "Most common trend_direction among the assets of this asset's sector."
+            "description": "Which way the sector's members are trending: the share of its assets in an uptrend less the share in a downtrend, as a band from strong_downtrend to strong_uptrend. neutral when the two shares are ..."
           },
           "sector_asset_vs_sector_rsi_zone": {
             "type": [
@@ -18895,7 +20084,7 @@
               "deeply_overvalued",
               null
             ],
-            "description": "Most common fundamentals_valuation_zone among the stocks of this asset's sector on the date; null when none has one."
+            "description": "How cheap or rich the sector's stocks are on the date: the band of the median fundamentals_valuation_percentile among the stocks of this asset's sector, from deep_value to deeply_overvalued."
           },
           "sector_stocks_elevated_volume_count": {
             "type": [
@@ -20367,6 +21556,1364 @@
               null
             ],
             "description": "The value guidance_eps_delivery_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_same_store_sales_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Same-store (comparable) sales growth of the newest reported quarter, in percent, as the company prints it."
+          },
+          "fundamentals_kpi_same_store_sales_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "declining",
+              "flat",
+              "growing",
+              "strong",
+              null
+            ],
+            "description": "Band of fundamentals_kpi_same_store_sales_pct, lowest to highest: declining, flat, growing, strong."
+          },
+          "fundamentals_kpi_same_store_sales_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_same_store_sales_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchang..."
+          },
+          "fundamentals_kpi_same_store_sales_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_same_store_sales_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_same_store_sales_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_same_store_sales_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_same_store_sales_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_same_store_sales_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_same_store_sales_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "declining",
+              "flat",
+              "growing",
+              "strong",
+              null
+            ],
+            "description": "The value fundamentals_kpi_same_store_sales_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_same_store_sales_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "Same-store sales growth of the newest quarter against the previous quarter's: accelerating, steady or decelerating (lowest to highest: decelerating, steady, accelerating)."
+          },
+          "fundamentals_kpi_same_store_sales_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_same_store_sales_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchan..."
+          },
+          "fundamentals_kpi_same_store_sales_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_same_store_sales_trend has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_same_store_sales_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_same_store_sales_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_same_store_sales_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_same_store_sales_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_same_store_sales_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "The value fundamentals_kpi_same_store_sales_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_same_store_sales_streak_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Reported quarters in a row with same-store sales growth above zero, counted back from the newest over the last two years (8 quarters at most); 0 when the newest is zero or below."
+          },
+          "fundamentals_kpi_same_store_sales_streak_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "single",
+              "repeated",
+              "persistent",
+              null
+            ],
+            "description": "Band of fundamentals_kpi_same_store_sales_streak_count, shortest to longest run: none, single, repeated, persistent."
+          },
+          "fundamentals_kpi_same_store_sales_streak_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_same_store_sales_streak_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (..."
+          },
+          "fundamentals_kpi_same_store_sales_streak_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_same_store_sales_streak_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_same_store_sales_streak_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_same_store_sales_streak_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_same_store_sales_streak_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_same_store_sales_streak_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_same_store_sales_streak_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "single",
+              "repeated",
+              "persistent",
+              null
+            ],
+            "description": "The value fundamentals_kpi_same_store_sales_streak_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_arr_usd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Annual (or annualized) recurring revenue at the end of the newest reported quarter, in US dollars."
+          },
+          "fundamentals_kpi_arr_growth_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Year-over-year growth of fundamentals_kpi_arr_usd, in percent: against the year-ago figure the same release prints beside it, else against our reading of the release a year earlier; null without a ..."
+          },
+          "fundamentals_kpi_arr_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of fundamentals_kpi_arr_growth_pct, lowest to highest: shrinking, flat, moderate, strong, very_strong."
+          },
+          "fundamentals_kpi_arr_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_arr_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for..."
+          },
+          "fundamentals_kpi_arr_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_arr_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_arr_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_arr_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_arr_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_arr_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_arr_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value fundamentals_kpi_arr_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_arr_growth_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "Recurring revenue growth of the newest quarter against the previous quarter's: accelerating, steady or decelerating (lowest to highest: decelerating, steady, accelerating)."
+          },
+          "fundamentals_kpi_arr_growth_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_arr_growth_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged fo..."
+          },
+          "fundamentals_kpi_arr_growth_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_arr_growth_trend has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_arr_growth_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_arr_growth_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_arr_growth_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_arr_growth_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_arr_growth_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "The value fundamentals_kpi_arr_growth_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_rpo_usd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Total remaining performance obligations (RPO: contracted revenue not yet recognized) at the end of the newest reported quarter, in US dollars."
+          },
+          "fundamentals_kpi_rpo_growth_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Year-over-year growth of fundamentals_kpi_rpo_usd, in percent: against the year-ago figure the same release prints beside it, else against our reading of the release a year earlier; null without a ..."
+          },
+          "fundamentals_kpi_rpo_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of fundamentals_kpi_rpo_growth_pct, lowest to highest: shrinking, flat, moderate, strong, very_strong."
+          },
+          "fundamentals_kpi_rpo_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_rpo_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for..."
+          },
+          "fundamentals_kpi_rpo_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_rpo_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_rpo_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_rpo_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_rpo_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_rpo_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_rpo_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value fundamentals_kpi_rpo_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_backlog_usd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Order backlog at the end of the newest reported quarter, in US dollars."
+          },
+          "fundamentals_kpi_backlog_growth_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Year-over-year growth of fundamentals_kpi_backlog_usd, in percent: against the year-ago figure the same release prints beside it, else against our reading of the release a year earlier; null withou..."
+          },
+          "fundamentals_kpi_backlog_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of fundamentals_kpi_backlog_growth_pct, lowest to highest: shrinking, flat, moderate, strong, very_strong."
+          },
+          "fundamentals_kpi_backlog_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_backlog_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged..."
+          },
+          "fundamentals_kpi_backlog_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_backlog_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_backlog_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_backlog_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_backlog_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_backlog_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_backlog_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value fundamentals_kpi_backlog_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_backlog_growth_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "Backlog growth of the newest quarter against the previous quarter's: accelerating, steady or decelerating (lowest to highest: decelerating, steady, accelerating)."
+          },
+          "fundamentals_kpi_backlog_growth_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_backlog_growth_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchange..."
+          },
+          "fundamentals_kpi_backlog_growth_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_backlog_growth_trend has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_backlog_growth_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_backlog_growth_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_backlog_growth_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_backlog_growth_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_backlog_growth_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "The value fundamentals_kpi_backlog_growth_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_book_to_bill_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Book-to-bill of the newest reported quarter: orders received over revenue billed, as the company prints it."
+          },
+          "fundamentals_kpi_book_to_bill_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "below_one",
+              "about_one",
+              "above_one",
+              "strong",
+              null
+            ],
+            "description": "Band of fundamentals_kpi_book_to_bill_ratio, lowest to highest: below_one, about_one, above_one, strong."
+          },
+          "fundamentals_kpi_book_to_bill_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_book_to_bill_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged f..."
+          },
+          "fundamentals_kpi_book_to_bill_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_book_to_bill_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_book_to_bill_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_book_to_bill_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_book_to_bill_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_book_to_bill_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_book_to_bill_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "below_one",
+              "about_one",
+              "above_one",
+              "strong",
+              null
+            ],
+            "description": "The value fundamentals_kpi_book_to_bill_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_net_revenue_retention_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Net revenue retention (also called net dollar retention), in percent, as the company prints it; 110 means existing customers spend 10% more than a year before."
+          },
+          "fundamentals_kpi_net_revenue_retention_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "contracting",
+              "expanding",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of fundamentals_kpi_net_revenue_retention_pct, lowest to highest: contracting (below 100), expanding, strong, very_strong."
+          },
+          "fundamentals_kpi_net_revenue_retention_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_net_revenue_retention_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (un..."
+          },
+          "fundamentals_kpi_net_revenue_retention_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_net_revenue_retention_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_net_revenue_retention_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_net_revenue_retention_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_net_revenue_retention_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_net_revenue_retention_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_net_revenue_retention_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "contracting",
+              "expanding",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value fundamentals_kpi_net_revenue_retention_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_net_revenue_retention_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "Net revenue retention of the newest quarter against the previous quarter's: accelerating, steady or decelerating (lowest to highest: decelerating, steady, accelerating)."
+          },
+          "fundamentals_kpi_net_revenue_retention_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_net_revenue_retention_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (u..."
+          },
+          "fundamentals_kpi_net_revenue_retention_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_net_revenue_retention_trend has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_net_revenue_retention_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_net_revenue_retention_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_net_revenue_retention_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_net_revenue_retention_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_net_revenue_retention_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "The value fundamentals_kpi_net_revenue_retention_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_store_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Stores, restaurants or locations open at the end of the newest reported quarter."
+          },
+          "fundamentals_kpi_store_count_growth_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Year-over-year growth of fundamentals_kpi_store_count, in percent: against the year-ago figure the same release prints beside it, else against our reading of the release a year earlier; null withou..."
+          },
+          "fundamentals_kpi_store_count_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of fundamentals_kpi_store_count_growth_pct, lowest to highest: shrinking, flat, moderate, strong, very_strong, on a scale of its own since store counts move slowly."
+          },
+          "fundamentals_kpi_store_count_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_store_count_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (uncha..."
+          },
+          "fundamentals_kpi_store_count_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_store_count_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_store_count_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_store_count_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_store_count_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_store_count_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_store_count_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value fundamentals_kpi_store_count_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_organic_revenue_growth_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Organic revenue growth of the newest reported quarter against a year before, in percent, as the company prints it (its own definition of organic)."
+          },
+          "fundamentals_kpi_organic_revenue_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "Band of fundamentals_kpi_organic_revenue_growth_pct, lowest to highest: shrinking, flat, moderate, strong, very_strong."
+          },
+          "fundamentals_kpi_organic_revenue_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_organic_revenue_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (u..."
+          },
+          "fundamentals_kpi_organic_revenue_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_organic_revenue_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_organic_revenue_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_organic_revenue_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_organic_revenue_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_organic_revenue_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_organic_revenue_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shrinking",
+              "flat",
+              "moderate",
+              "strong",
+              "very_strong",
+              null
+            ],
+            "description": "The value fundamentals_kpi_organic_revenue_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "fundamentals_kpi_organic_revenue_growth_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "Organic revenue growth of the newest quarter against the previous quarter's: accelerating, steady or decelerating (lowest to highest: decelerating, steady, accelerating)."
+          },
+          "fundamentals_kpi_organic_revenue_growth_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled fundamentals_kpi_organic_revenue_growth_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (..."
+          },
+          "fundamentals_kpi_organic_revenue_growth_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that fundamentals_kpi_organic_revenue_growth_trend has held its current value; 1 means it changed on this row."
+          },
+          "fundamentals_kpi_organic_revenue_growth_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times fundamentals_kpi_organic_revenue_growth_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "fundamentals_kpi_organic_revenue_growth_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window fundamentals_kpi_organic_revenue_growth_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "fundamentals_kpi_organic_revenue_growth_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "decelerating",
+              "steady",
+              "accelerating",
+              null
+            ],
+            "description": "The value fundamentals_kpi_organic_revenue_growth_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "momentum_return_1w_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "One-week price return, in percent: the close of the row against the close 7 calendar days before it (the nearest earlier bar when that day has none)."
+          },
+          "momentum_return_1w_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "sharp_decline",
+              "moderate_decline",
+              "slight_decline",
+              "flat",
+              "slight_gain",
+              "moderate_gain",
+              "sharp_gain",
+              null
+            ],
+            "description": "How big momentum_return_1w_pct is for this asset: ranked against the asset's own past returns over the same window in the trailing 7 years, banded sharp_decline, moderate_decline, slight_decline, f..."
+          },
+          "momentum_return_1w_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled momentum_return_1w_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long t..."
+          },
+          "momentum_return_1w_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that momentum_return_1w_zone has held its current value; 1 means it changed on this row."
+          },
+          "momentum_return_1w_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times momentum_return_1w_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "momentum_return_1w_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window momentum_return_1w_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "momentum_return_1w_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "sharp_decline",
+              "moderate_decline",
+              "slight_decline",
+              "flat",
+              "slight_gain",
+              "moderate_gain",
+              "sharp_gain",
+              null
+            ],
+            "description": "The value momentum_return_1w_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "momentum_return_1m_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "One-month price return, in percent: the close of the row against the close 28 calendar days before it (the nearest earlier bar when that day has none)."
+          },
+          "momentum_return_1m_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "sharp_decline",
+              "moderate_decline",
+              "slight_decline",
+              "flat",
+              "slight_gain",
+              "moderate_gain",
+              "sharp_gain",
+              null
+            ],
+            "description": "How big momentum_return_1m_pct is for this asset: ranked against the asset's own past returns over the same window in the trailing 7 years, banded sharp_decline, moderate_decline, slight_decline, f..."
+          },
+          "momentum_return_1m_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled momentum_return_1m_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long t..."
+          },
+          "momentum_return_1m_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that momentum_return_1m_zone has held its current value; 1 means it changed on this row."
+          },
+          "momentum_return_1m_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times momentum_return_1m_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "momentum_return_1m_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window momentum_return_1m_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "momentum_return_1m_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "sharp_decline",
+              "moderate_decline",
+              "slight_decline",
+              "flat",
+              "slight_gain",
+              "moderate_gain",
+              "sharp_gain",
+              null
+            ],
+            "description": "The value momentum_return_1m_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "momentum_return_3m_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Three-month price return, in percent: the close of the row against the close 91 calendar days before it (the nearest earlier bar when that day has none)."
+          },
+          "momentum_return_3m_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "sharp_decline",
+              "moderate_decline",
+              "slight_decline",
+              "flat",
+              "slight_gain",
+              "moderate_gain",
+              "sharp_gain",
+              null
+            ],
+            "description": "How big momentum_return_3m_pct is for this asset: ranked against the asset's own past returns over the same window in the trailing 7 years, banded sharp_decline, moderate_decline, slight_decline, f..."
+          },
+          "momentum_return_3m_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled momentum_return_3m_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long t..."
+          },
+          "momentum_return_3m_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that momentum_return_3m_zone has held its current value; 1 means it changed on this row."
+          },
+          "momentum_return_3m_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times momentum_return_3m_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "momentum_return_3m_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window momentum_return_3m_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "momentum_return_3m_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "sharp_decline",
+              "moderate_decline",
+              "slight_decline",
+              "flat",
+              "slight_gain",
+              "moderate_gain",
+              "sharp_gain",
+              null
+            ],
+            "description": "The value momentum_return_3m_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "momentum_return_1y_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "One-year price return, in percent: the close of the row against the close 364 calendar days before it (the nearest earlier bar when that day has none)."
+          },
+          "momentum_return_1y_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "sharp_decline",
+              "moderate_decline",
+              "slight_decline",
+              "flat",
+              "slight_gain",
+              "moderate_gain",
+              "sharp_gain",
+              null
+            ],
+            "description": "How big momentum_return_1y_pct is for this asset: ranked against the asset's own past returns over the same window in the trailing 7 years, banded sharp_decline, moderate_decline, slight_decline, f..."
+          },
+          "momentum_return_1y_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled momentum_return_1y_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long t..."
+          },
+          "momentum_return_1y_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that momentum_return_1y_zone has held its current value; 1 means it changed on this row."
+          },
+          "momentum_return_1y_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times momentum_return_1y_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "momentum_return_1y_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window momentum_return_1y_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "momentum_return_1y_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "sharp_decline",
+              "moderate_decline",
+              "slight_decline",
+              "flat",
+              "slight_gain",
+              "moderate_gain",
+              "sharp_gain",
+              null
+            ],
+            "description": "The value momentum_return_1y_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "range_distance_52w_high_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Distance of the close from the highest close of the last 52 weeks (364 days), in percent: 0 at a new 52-week closing high, otherwise negative (-20 = 20% below the high)."
+          },
+          "range_distance_52w_low_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Distance of the close from the lowest close of the last 52 weeks (364 days), in percent: 0 at a new 52-week closing low, otherwise positive (25 = 25% above the low)."
+          },
+          "range_52w_position_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "at_high",
+              "near_high",
+              "upper_half",
+              "lower_half",
+              "near_low",
+              "at_low",
+              null
+            ],
+            "description": "Where the close sits between the lowest and the highest close of the last 52 weeks, highest to lowest: at_high (a new 52-week closing high), near_high, upper_half, lower_half, near_low, at_low (a n..."
+          },
+          "range_52w_position_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled range_52w_position_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long t..."
+          },
+          "range_52w_position_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that range_52w_position_zone has held its current value; 1 means it changed on this row."
+          },
+          "range_52w_position_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times range_52w_position_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "range_52w_position_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window range_52w_position_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "range_52w_position_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "at_high",
+              "near_high",
+              "upper_half",
+              "lower_half",
+              "near_low",
+              "at_low",
+              null
+            ],
+            "description": "The value range_52w_position_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
           },
           "filing_exec_change_recent": {
             "type": [
@@ -25359,6 +27906,1811 @@
           }
         },
         "additionalProperties": true
+      },
+      "SectorFields": {
+        "type": "object",
+        "description": "A row of sector fields for one sector and date (/v1/sectors). Only the fields asked for are present. A stock field asked for (momentum_rsi_zone, fundamentals_pe_ratio) is an object: for a band, members and labels {label: {count, share_pct, entered, left}}; for a number, members, median, p25 and p75 (US-dollar amounts also sum); for a true/false field, members, true_count and share_pct.",
+        "properties": {
+          "sector": {
+            "type": "string",
+            "description": "The sector name, or All for every stock together"
+          },
+          "slug": {
+            "type": "string",
+            "description": "The sector as it appears in the URL"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "data_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "preliminary",
+              "eod",
+              null
+            ],
+            "description": "preliminary until the day's final numbers are out"
+          },
+          "sector_rsi_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "deep_oversold",
+              "oversold",
+              "neutral_low",
+              "neutral",
+              "neutral_high",
+              "overbought",
+              "deep_overbought",
+              null
+            ],
+            "description": "Whether the sector's members lean overbought or oversold: the share of its assets with an RSI above neutral less the share below, as a band from oversold through neutral_low, neutral and neutral_hi..."
+          },
+          "sector_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "strong_uptrend",
+              "uptrend",
+              "neutral",
+              "downtrend",
+              "strong_downtrend",
+              null
+            ],
+            "description": "Which way the sector's members are trending: the share of its assets in an uptrend less the share in a downtrend, as a band from strong_downtrend to strong_uptrend. neutral when the two shares are ..."
+          },
+          "sector_stocks_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Assets in this asset's sector with a row on the date and timeframe (the denominator of the other sector counts)."
+          },
+          "sector_valuation_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "deep_value",
+              "undervalued",
+              "fair_value",
+              "overvalued",
+              "deeply_overvalued",
+              null
+            ],
+            "description": "How cheap or rich the sector's stocks are on the date: the band of the median fundamentals_valuation_percentile among the stocks of this asset's sector, from deep_value to deeply_overvalued."
+          },
+          "sector_market_cap_usd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Combined market cap of the sector's stocks in US dollars."
+          },
+          "sector_market_cap_share_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The sector's share of the combined market cap of all stocks, in percent."
+          },
+          "sector_market_cap_share_change_1m_points": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Change in the sector's share of total market cap over about a month, in percentage points."
+          },
+          "sector_weight_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "falling",
+              "steady",
+              "rising",
+              null
+            ],
+            "description": "Whether the sector's share of total market cap is rising, steady or falling over about a month."
+          },
+          "sector_weight_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_weight_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_weight_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_weight_trend has held its current value; 1 means it changed on this row."
+          },
+          "sector_weight_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_weight_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_weight_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_weight_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_weight_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "falling",
+              "steady",
+              "rising",
+              null
+            ],
+            "description": "The value sector_weight_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_top5_cap_share_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Share of the sector's market cap held by its five largest stocks, in percent."
+          },
+          "sector_concentration_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "diffuse",
+              "moderate",
+              "concentrated",
+              null
+            ],
+            "description": "How much of the sector sits in its five largest stocks: diffuse, moderate or concentrated."
+          },
+          "sector_concentration_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_concentration_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long..."
+          },
+          "sector_concentration_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_concentration_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_concentration_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_concentration_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_concentration_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_concentration_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_concentration_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "diffuse",
+              "moderate",
+              "concentrated",
+              null
+            ],
+            "description": "The value sector_concentration_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_stocks_above_ma50_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks trading above their 50-period moving average."
+          },
+          "sector_breadth_ma50_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "weak",
+              "neutral",
+              "strong",
+              null
+            ],
+            "description": "Band of sector_stocks_above_ma50_pct: weak, neutral or strong."
+          },
+          "sector_breadth_ma50_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_breadth_ma50_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long ..."
+          },
+          "sector_breadth_ma50_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_breadth_ma50_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_breadth_ma50_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_breadth_ma50_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_breadth_ma50_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_breadth_ma50_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_breadth_ma50_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "weak",
+              "neutral",
+              "strong",
+              null
+            ],
+            "description": "The value sector_breadth_ma50_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_stocks_above_ma200_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks trading above their 200-period moving average."
+          },
+          "sector_breadth_ma200_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "weak",
+              "neutral",
+              "strong",
+              null
+            ],
+            "description": "Band of sector_stocks_above_ma200_pct: weak, neutral or strong."
+          },
+          "sector_breadth_ma200_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_breadth_ma200_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long..."
+          },
+          "sector_breadth_ma200_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_breadth_ma200_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_breadth_ma200_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_breadth_ma200_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_breadth_ma200_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_breadth_ma200_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_breadth_ma200_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "weak",
+              "neutral",
+              "strong",
+              null
+            ],
+            "description": "The value sector_breadth_ma200_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_stocks_oversold_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks that are oversold or deeply oversold on RSI."
+          },
+          "sector_stocks_overbought_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks that are overbought or deeply overbought on RSI."
+          },
+          "sector_rsi_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_rsi_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_rsi_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_rsi_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_rsi_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_rsi_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_rsi_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_rsi_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_rsi_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "deep_oversold",
+              "oversold",
+              "neutral_low",
+              "neutral",
+              "neutral_high",
+              "overbought",
+              "deep_overbought",
+              null
+            ],
+            "description": "The value sector_rsi_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_stocks_uptrend_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks in an uptrend or strong uptrend."
+          },
+          "sector_trend_participation_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "narrow",
+              "mixed",
+              "broad",
+              null
+            ],
+            "description": "How many of the sector's stocks share an uptrend: narrow, mixed or broad."
+          },
+          "sector_trend_participation_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_trend_participation_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for ..."
+          },
+          "sector_trend_participation_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_trend_participation_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_trend_participation_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_trend_participation_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_trend_participation_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_trend_participation_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_trend_participation_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "narrow",
+              "mixed",
+              "broad",
+              null
+            ],
+            "description": "The value sector_trend_participation_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_trend has held its current value; 1 means it changed on this row."
+          },
+          "sector_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "strong_downtrend",
+              "downtrend",
+              "neutral",
+              "uptrend",
+              "strong_uptrend",
+              null
+            ],
+            "description": "The value sector_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_breadth_rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Rank among the sectors by sector_stocks_above_ma200_pct on the row date; 1 has the most stocks above their 200-period average."
+          },
+          "sector_pe_median_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median price-to-earnings ratio of the sector's stocks."
+          },
+          "sector_pe_aggregate_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The sector's combined market cap over its combined trailing-twelve-month net income."
+          },
+          "sector_pe_vs_market_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "sector_pe_median_ratio over the median P/E of all stocks on the same date; 1.2 means the sector's median is 20% higher."
+          },
+          "sector_pe_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "cheap",
+              "fair",
+              "stretched",
+              null
+            ],
+            "description": "The sector's median P/E against the sector's own last three years: cheap, fair or stretched."
+          },
+          "sector_pe_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_pe_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_pe_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_pe_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_pe_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_pe_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_pe_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_pe_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_pe_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "cheap",
+              "fair",
+              "stretched",
+              null
+            ],
+            "description": "The value sector_pe_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_ps_median_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median price-to-sales ratio of the sector's stocks."
+          },
+          "sector_ps_vs_market_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "sector_ps_median_ratio over the median price-to-sales of all stocks on the same date."
+          },
+          "sector_ps_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "cheap",
+              "fair",
+              "stretched",
+              null
+            ],
+            "description": "The sector's median price-to-sales against the sector's own last three years: cheap, fair or stretched."
+          },
+          "sector_ps_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_ps_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_ps_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_ps_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_ps_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_ps_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_ps_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_ps_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_ps_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "cheap",
+              "fair",
+              "stretched",
+              null
+            ],
+            "description": "The value sector_ps_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_ev_to_ebitda_median_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median EV/EBITDA of the sector's stocks."
+          },
+          "sector_ev_to_ebitda_vs_market_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "sector_ev_to_ebitda_median_ratio over the median EV/EBITDA of all stocks on the same date."
+          },
+          "sector_ev_to_ebitda_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "cheap",
+              "fair",
+              "stretched",
+              null
+            ],
+            "description": "The sector's median EV/EBITDA against the sector's own last three years: cheap, fair or stretched."
+          },
+          "sector_ev_to_ebitda_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_ev_to_ebitda_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long ..."
+          },
+          "sector_ev_to_ebitda_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_ev_to_ebitda_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_ev_to_ebitda_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_ev_to_ebitda_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_ev_to_ebitda_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_ev_to_ebitda_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_ev_to_ebitda_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "cheap",
+              "fair",
+              "stretched",
+              null
+            ],
+            "description": "The value sector_ev_to_ebitda_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_pb_median_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median price-to-book ratio of the sector's stocks."
+          },
+          "sector_pb_vs_market_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "sector_pb_median_ratio over the median price-to-book of all stocks on the same date."
+          },
+          "sector_pb_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "cheap",
+              "fair",
+              "stretched",
+              null
+            ],
+            "description": "The sector's median price-to-book against the sector's own last three years: cheap, fair or stretched."
+          },
+          "sector_pb_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_pb_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_pb_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_pb_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_pb_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_pb_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_pb_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_pb_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_pb_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "cheap",
+              "fair",
+              "stretched",
+              null
+            ],
+            "description": "The value sector_pb_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_valuation_percentile": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How cheap or rich the sector's stocks are against their own histories, 0-100: the median fundamentals_valuation_percentile among its stocks on the row date."
+          },
+          "sector_valuation_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_valuation_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_valuation_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_valuation_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_valuation_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_valuation_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_valuation_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_valuation_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_valuation_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "deep_value",
+              "deeply_overvalued",
+              "fair_value",
+              "overvalued",
+              "undervalued",
+              null
+            ],
+            "description": "The value sector_valuation_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_valuation_rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Rank among the sectors by sector_valuation_percentile on the row date; 1 is the sector whose stocks are cheapest against their own histories."
+          },
+          "sector_revenue_growth_median_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median year-over-year revenue growth of the sector's stocks, in percent."
+          },
+          "sector_revenue_growth_vs_market_points": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "sector_revenue_growth_median_pct minus the median revenue growth of all stocks, in percentage points."
+          },
+          "sector_revenue_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "contracting",
+              "slow",
+              "moderate",
+              "strong",
+              null
+            ],
+            "description": "Band of sector_revenue_growth_median_pct: contracting, slow, moderate or strong."
+          },
+          "sector_revenue_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_revenue_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a lon..."
+          },
+          "sector_revenue_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_revenue_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_revenue_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_revenue_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_revenue_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_revenue_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_revenue_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "contracting",
+              "slow",
+              "moderate",
+              "strong",
+              null
+            ],
+            "description": "The value sector_revenue_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_eps_growth_median_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median year-over-year EPS growth of the sector's stocks, in percent."
+          },
+          "sector_eps_growth_vs_market_points": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "sector_eps_growth_median_pct minus the median EPS growth of all stocks, in percentage points."
+          },
+          "sector_earnings_growth_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "contracting",
+              "slow",
+              "moderate",
+              "strong",
+              null
+            ],
+            "description": "Band of sector_eps_growth_median_pct: contracting, slow, moderate or strong."
+          },
+          "sector_earnings_growth_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_earnings_growth_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a lo..."
+          },
+          "sector_earnings_growth_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_earnings_growth_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_earnings_growth_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_earnings_growth_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_earnings_growth_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_earnings_growth_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_earnings_growth_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "contracting",
+              "slow",
+              "moderate",
+              "strong",
+              null
+            ],
+            "description": "The value sector_earnings_growth_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_operating_margin_median_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median operating margin of the sector's stocks, in percent."
+          },
+          "sector_operating_margin_change_1q_points": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Change in the sector's median operating margin over about a quarter, in percentage points."
+          },
+          "sector_margin_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "contracting",
+              "steady",
+              "expanding",
+              null
+            ],
+            "description": "Whether the sector's median operating margin is expanding, steady or contracting over about a quarter."
+          },
+          "sector_margin_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_margin_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_margin_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_margin_trend has held its current value; 1 means it changed on this row."
+          },
+          "sector_margin_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_margin_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_margin_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_margin_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_margin_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "contracting",
+              "steady",
+              "expanding",
+              null
+            ],
+            "description": "The value sector_margin_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_growth_rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Rank among the sectors by sector_revenue_growth_median_pct on the row date; 1 is growing fastest."
+          },
+          "sector_garp_core_median_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median GARP Core score of the sector's stocks, 0-100."
+          },
+          "sector_garp_ranked_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks that have a GARP Core rank."
+          },
+          "sector_garp_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              null
+            ],
+            "description": "The sector's median GARP Core score against the sector's own last three years: low, normal or high."
+          },
+          "sector_garp_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_garp_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_garp_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_garp_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_garp_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_garp_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_garp_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_garp_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_garp_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              null
+            ],
+            "description": "The value sector_garp_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_guidance_raised_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's companies that raised their own guidance, among those that raised, kept or lowered it."
+          },
+          "sector_guidance_lowered_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's companies that lowered their own guidance, among those that raised, kept or lowered it."
+          },
+          "sector_guidance_trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "lowering",
+              "mixed",
+              "raising",
+              null
+            ],
+            "description": "How the sector's companies are moving their guidance: raising when clearly more raise than lower, lowering when more lower than raise, mixed in between."
+          },
+          "sector_guidance_trend_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_guidance_trend is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_guidance_trend_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_guidance_trend has held its current value; 1 means it changed on this row."
+          },
+          "sector_guidance_trend_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_guidance_trend changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_guidance_trend_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_guidance_trend_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_guidance_trend_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "lowering",
+              "mixed",
+              "raising",
+              null
+            ],
+            "description": "The value sector_guidance_trend had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_insider_buying_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks where insiders are net buyers, among stocks with an insider reading."
+          },
+          "sector_insider_selling_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks where insiders are net sellers, among stocks with an insider reading."
+          },
+          "sector_insider_sentiment_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "net_selling",
+              "balanced",
+              "net_buying",
+              null
+            ],
+            "description": "How insider trading leans across the sector's stocks: net_buying when more have insider buying than selling, net_selling when clearly more have selling, balanced in between."
+          },
+          "sector_insider_sentiment_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_insider_sentiment_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a ..."
+          },
+          "sector_insider_sentiment_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_insider_sentiment_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_insider_sentiment_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_insider_sentiment_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_insider_sentiment_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_insider_sentiment_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_insider_sentiment_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "net_selling",
+              "balanced",
+              "net_buying",
+              null
+            ],
+            "description": "The value sector_insider_sentiment_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_analyst_upgrading_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks whose analyst consensus is being upgraded, among stocks with a consensus."
+          },
+          "sector_analyst_downgrading_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks whose analyst consensus is being downgraded, among stocks with a consensus."
+          },
+          "sector_analyst_revision_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "downgrades_lead",
+              "balanced",
+              "upgrades_lead",
+              null
+            ],
+            "description": "Whether more of the sector's stocks are being upgraded than downgraded by analysts: upgrades_lead, balanced or downgrades_lead."
+          },
+          "sector_analyst_revision_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_analyst_revision_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a l..."
+          },
+          "sector_analyst_revision_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_analyst_revision_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_analyst_revision_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_analyst_revision_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_analyst_revision_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_analyst_revision_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_analyst_revision_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "downgrades_lead",
+              "balanced",
+              "upgrades_lead",
+              null
+            ],
+            "description": "The value sector_analyst_revision_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_return_1w_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median one-week price return of the sector's stocks, in percent (each stock's momentum_return_1w_pct; every stock counts the same)."
+          },
+          "sector_return_1m_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median one-month (28-day) price return of the sector's stocks, in percent."
+          },
+          "sector_return_3m_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median three-month (91-day) price return of the sector's stocks, in percent."
+          },
+          "sector_return_1y_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median one-year (364-day) price return of the sector's stocks, in percent."
+          },
+          "sector_return_1m_vs_market_points": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "sector_return_1m_pct minus the median one-month return of all stocks, in percentage points."
+          },
+          "sector_return_3m_vs_market_points": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "sector_return_3m_pct minus the median three-month return of all stocks, in percentage points."
+          },
+          "sector_return_1y_vs_market_points": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "sector_return_1y_pct minus the median one-year return of all stocks, in percentage points."
+          },
+          "sector_leadership_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "underperforming",
+              "in_line",
+              "outperforming",
+              null
+            ],
+            "description": "Whether the sector's median three-month return is ahead of, level with or behind the median of all stocks: outperforming, in_line or underperforming."
+          },
+          "sector_leadership_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_leadership_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long ti..."
+          },
+          "sector_leadership_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_leadership_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_leadership_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_leadership_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_leadership_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_leadership_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_leadership_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "underperforming",
+              "in_line",
+              "outperforming",
+              null
+            ],
+            "description": "The value sector_leadership_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_rotation_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "leading",
+              "weakening",
+              "lagging",
+              "improving",
+              null
+            ],
+            "description": "Where the sector is in a rotation, from its three-month and one-month returns against all stocks: leading (ahead and gaining), weakening (ahead, losing ground), lagging (behind and losing) or impro..."
+          },
+          "sector_rotation_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_rotation_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "sector_rotation_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_rotation_state has held its current value; 1 means it changed on this row."
+          },
+          "sector_rotation_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_rotation_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_rotation_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_rotation_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_rotation_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "leading",
+              "weakening",
+              "lagging",
+              "improving",
+              null
+            ],
+            "description": "The value sector_rotation_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_relative_strength_rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Rank among the sectors by sector_return_3m_pct on the row date; 1 is the strongest."
+          },
+          "sector_relative_strength_rank_change_1m_positions": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Change in sector_relative_strength_rank against the sector's own rank about a month earlier; positive means it moved up."
+          },
+          "sector_return_dispersion_points": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How far apart the sector's stocks are: the 75th percentile of their one-month returns minus the 25th, in percentage points."
+          },
+          "sector_dispersion_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              null
+            ],
+            "description": "sector_return_dispersion_points against the sector's own last three years: low (stocks moving together), normal or high (stocks moving apart)."
+          },
+          "sector_dispersion_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_dispersion_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long ti..."
+          },
+          "sector_dispersion_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_dispersion_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_dispersion_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_dispersion_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_dispersion_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_dispersion_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_dispersion_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              null
+            ],
+            "description": "The value sector_dispersion_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "sector_stocks_near_52w_high_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks at or near their 52-week closing high (range_52w_position_zone at_high or near_high)."
+          },
+          "sector_stocks_near_52w_low_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Percent of the sector's stocks at or near their 52-week closing low (range_52w_position_zone near_low or at_low)."
+          },
+          "sector_highs_lows_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "lows_lead",
+              "balanced",
+              "highs_lead",
+              null
+            ],
+            "description": "Whether more of the sector's stocks sit near a 52-week high than near a low: highs_lead, balanced or lows_lead."
+          },
+          "sector_highs_lows_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled sector_highs_lows_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long ti..."
+          },
+          "sector_highs_lows_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that sector_highs_lows_zone has held its current value; 1 means it changed on this row."
+          },
+          "sector_highs_lows_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times sector_highs_lows_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "sector_highs_lows_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window sector_highs_lows_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "sector_highs_lows_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "lows_lead",
+              "balanced",
+              "highs_lead",
+              null
+            ],
+            "description": "The value sector_highs_lows_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          }
+        },
+        "additionalProperties": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "The roll-up of a stock field for this sector and date"
+        }
       },
       "ModelFields": {
         "type": "object",

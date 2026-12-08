@@ -13,6 +13,8 @@ OPERATIONS: Dict[str, Operation] = {
     "universe": Operation(name="universe", method="GET", rows='rows', paging=None, max_limit=None, auth=True, post_twin=False),
     "history": Operation(name="history", method="GET", rows='rows', paging='tokens', max_limit=None, auth=True, post_twin=True),
     "market": Operation(name="market", method="GET", rows='rows', paging=None, max_limit=2000, auth=True, post_twin=False),
+    "sectors": Operation(name="sectors", method="GET", rows='rows', paging=None, max_limit=None, auth=True, post_twin=False),
+    "sector": Operation(name="sector", method="GET", rows='rows', paging=None, max_limit=2000, auth=True, post_twin=False),
     "diff": Operation(name="diff", method="GET", rows=None, paging=None, max_limit=None, auth=True, post_twin=False),
     "funds": Operation(name="funds", method="GET", rows='funds', paging='offset', max_limit=100, auth=True, post_twin=False),
     "fund_holders": Operation(name="fund_holders", method="GET", rows='funds', paging='offset', max_limit=1000, auth=True, post_twin=False),
@@ -28,10 +30,11 @@ OPERATIONS: Dict[str, Operation] = {
     "model_history": Operation(name="model_history", method="GET", rows='rows', paging=None, max_limit=2000, auth=True, post_twin=False),
     "model_holdings": Operation(name="model_holdings", method="GET", rows='holdings', paging=None, max_limit=None, auth=True, post_twin=False),
     "model_trades": Operation(name="model_trades", method="GET", rows='trades', paging='offset', max_limit=1000, auth=True, post_twin=False),
-    "statement_lines": Operation(name="statement_lines", method="GET", rows='rows', paging=None, max_limit=1000, auth=True, post_twin=False),
+    "statement_lines": Operation(name="statement_lines", method="GET", rows='rows', paging=None, max_limit=None, auth=True, post_twin=False),
     "statements": Operation(name="statements", method="GET", rows='statements', paging=None, max_limit=40, auth=True, post_twin=False),
     "earnings": Operation(name="earnings", method="GET", rows='data', paging=None, max_limit=40, auth=True, post_twin=False),
     "guidance": Operation(name="guidance", method="GET", rows='data', paging=None, max_limit=20, auth=True, post_twin=False),
+    "kpis": Operation(name="kpis", method="GET", rows='data', paging=None, max_limit=40, auth=True, post_twin=False),
     "schema": Operation(name="schema", method="GET", rows='fields', paging=None, max_limit=None, auth=True, post_twin=False),
     "status": Operation(name="status", method="GET", rows=None, paging=None, max_limit=None, auth=True, post_twin=False),
     "account": Operation(name="account", method="GET", rows=None, paging=None, max_limit=None, auth=True, post_twin=False),
@@ -210,7 +213,7 @@ class SyncAPI:
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
             adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
             limit: Rows per page; the default and the most is the page size of your plan
-            page_token: A token from page_tokens of the first page, to read another page
+            page_token: A token from the first page's page_tokens (together they reach every row), or a page's next_page_token
             dry_run: true returns the price and the number of pages, without rows and without charging
 
         """
@@ -261,6 +264,45 @@ class SyncAPI:
 
         """
         return self._call("market", "/v1/market", {"timeframe": timeframe, "date": date, "start": start, "end": end, "fields": fields, "filters": filters, "changes": changes, "order": order, "limit": limit}, None)
+
+    def sectors(self, *, timeframe: Optional[Literal["daily", "weekly"]] = None, date: Optional[DateLike] = None, fields: Optional[Names] = None, filters: Optional[Filters] = None, changes: Optional[Union[bool, str, Sequence[str]]] = None) -> Result:
+        """Every US stock sector on one date: its trend, breadth, valuation and growth as bands and numbers, and how its stocks spread across any stock field.
+
+        Credits: 1, plus 1 per 100 rows beyond the first 100, plus 1 per 10 stock fields rolled up.
+
+        Docs: https://tickerdb.com/docs/sectors
+
+        Args:
+            timeframe: daily (default) or weekly
+            date: Point-in-time date, YYYY-MM-DD (data as known that day)
+            fields: Sector fields (sector_*), or stock fields to roll up per sector (up to 25): a band gives the stocks in each value, a number its median and quartiles. Default: every sector field
+            filters: Up to 10 conditions on sector fields as a JSON array of {field, op, value}
+            changes: true, or the sector bands to watch: only sectors where one of them changed on the date
+
+        """
+        return self._call("sectors", "/v1/sectors", {"timeframe": timeframe, "date": date, "fields": fields, "filters": filters, "changes": changes}, None)
+
+    def sector(self, sector: str, *, timeframe: Optional[Literal["daily", "weekly"]] = None, date: Optional[DateLike] = None, fields: Optional[Names] = None, filters: Optional[Filters] = None, changes: Optional[Union[bool, str, Sequence[str]]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None) -> Result:
+        """One sector on one date or over a date range; all is every stock together.
+
+        Credits: 1, plus 1 per 100 rows beyond the first 100, plus 1 per 10 stock fields rolled up.
+
+        Docs: https://tickerdb.com/docs/sectors
+
+        Args:
+            sector: Sector slug, e.g. technology or financial-services; all is every stock together
+            timeframe: daily (default) or weekly
+            date: Point-in-time date, YYYY-MM-DD (data as known that day)
+            fields: Sector fields (sector_*), or stock fields to roll up per sector (up to 25): a band gives the stocks in each value, a number its median and quartiles. Default: every sector field
+            filters: Up to 10 conditions on sector fields as a JSON array of {field, op, value}
+            changes: true, or the sector bands to watch: only dates on which one of them changed
+            start: Start date, YYYY-MM-DD
+            end: End date, YYYY-MM-DD
+            order: Date ranges only: desc (newest first, default) or asc
+            limit: Date ranges only: rows per request (default 100, at most 2000)
+
+        """
+        return self._call("sector", f"/v1/sectors/{_segment(sector)}", {"timeframe": timeframe, "date": date, "fields": fields, "filters": filters, "changes": changes, "start": start, "end": end, "order": order, "limit": limit}, None)
 
     def diff(self, tickers: Names, *, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None) -> Result:
         """What changed for chosen tickers: band flips and new events since the last run, or between two dates.
@@ -701,7 +743,7 @@ class SyncAPI:
             tickers: Up to 50 tickers, comma-separated. Not needed with since
             lines: Comma-separated statement lines, e.g. revenue,net_income
             period: quarterly (default), annual or ttm
-            limit: Periods per ticker, newest first (default 8, at most 40); with since: rows per page (default 100, at most 1,000 with lines and 250 without) (at most 1000)
+            limit: With tickers: periods per ticker, newest first (default 8, at most 40). With since: rows per page (default 100, at most 1,000 with lines and 250 without)
             as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
             version: latest (default) or first_reported
             since: Timestamp: statements that became public after it
@@ -769,7 +811,24 @@ class SyncAPI:
         """
         return self._call("guidance", "/v1/guidance", {"tickers": tickers, "limit": limit, "period": period, "metrics": metrics, "as_of": as_of, "share_basis": share_basis}, None)
 
-    def schema(self, *, search: Optional[str] = None, category: Optional[Names] = None, level: Optional[Literal["ticker", "market", "model", "statement"]] = None, compact: Optional[bool] = None, markers: Optional[bool] = None) -> Result:
+    def kpis(self, tickers: Names, *, limit: Optional[int] = None, as_of: Optional[DateLike] = None, kpis: Optional[Names] = None, scope: Optional[Literal["all", "company", "segment"]] = None) -> Result:
+        """The operating KPIs each company states in its earnings press release (subscribers, recurring revenue, same-store sales, backlog, deliveries and more), per fiscal quarter, point in time.
+
+        Credits: 1 per 100 rows returned (1 minimum).
+
+        Docs: https://tickerdb.com/docs/kpis
+
+        Args:
+            tickers: Up to 50 tickers, comma-separated
+            limit: Fiscal quarters per ticker, newest first (default 8, at most 40)
+            as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
+            kpis: Only these kinds of KPI, comma-separated. other is a measure with no kind of its own
+            scope: company: company-wide figures. segment: figures for one segment, brand or region. all: both
+
+        """
+        return self._call("kpis", "/v1/kpis", {"tickers": tickers, "limit": limit, "as_of": as_of, "kpis": kpis, "scope": scope}, None)
+
+    def schema(self, *, search: Optional[str] = None, category: Optional[Names] = None, level: Optional[Literal["ticker", "sector", "market", "model", "statement"]] = None, compact: Optional[bool] = None, markers: Optional[bool] = None) -> Result:
         """Every field: its name, type, category, band values and description. Search it instead of guessing a field name.
 
         Credits: free (the burst limit of the account applies).
@@ -779,7 +838,7 @@ class SyncAPI:
         Args:
             search: Words that must all appear in the field's name, category or description
             category: One or more field categories, comma-separated
-            level: ticker, market, model or statement
+            level: ticker, sector, market, model or statement
             compact: true: only the first sentence of each description
             markers: true: include the change-marker fields of every tracked band
 
@@ -1051,7 +1110,7 @@ class AsyncAPI:
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
             adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
             limit: Rows per page; the default and the most is the page size of your plan
-            page_token: A token from page_tokens of the first page, to read another page
+            page_token: A token from the first page's page_tokens (together they reach every row), or a page's next_page_token
             dry_run: true returns the price and the number of pages, without rows and without charging
 
         """
@@ -1103,6 +1162,45 @@ class AsyncAPI:
 
         """
         return await self._call("market", "/v1/market", {"timeframe": timeframe, "date": date, "start": start, "end": end, "fields": fields, "filters": filters, "changes": changes, "order": order, "limit": limit}, None)
+
+    async def sectors(self, *, timeframe: Optional[Literal["daily", "weekly"]] = None, date: Optional[DateLike] = None, fields: Optional[Names] = None, filters: Optional[Filters] = None, changes: Optional[Union[bool, str, Sequence[str]]] = None) -> Result:
+        """Every US stock sector on one date: its trend, breadth, valuation and growth as bands and numbers, and how its stocks spread across any stock field.
+
+        Credits: 1, plus 1 per 100 rows beyond the first 100, plus 1 per 10 stock fields rolled up.
+
+        Docs: https://tickerdb.com/docs/sectors
+
+        Args:
+            timeframe: daily (default) or weekly
+            date: Point-in-time date, YYYY-MM-DD (data as known that day)
+            fields: Sector fields (sector_*), or stock fields to roll up per sector (up to 25): a band gives the stocks in each value, a number its median and quartiles. Default: every sector field
+            filters: Up to 10 conditions on sector fields as a JSON array of {field, op, value}
+            changes: true, or the sector bands to watch: only sectors where one of them changed on the date
+
+        """
+        return await self._call("sectors", "/v1/sectors", {"timeframe": timeframe, "date": date, "fields": fields, "filters": filters, "changes": changes}, None)
+
+    async def sector(self, sector: str, *, timeframe: Optional[Literal["daily", "weekly"]] = None, date: Optional[DateLike] = None, fields: Optional[Names] = None, filters: Optional[Filters] = None, changes: Optional[Union[bool, str, Sequence[str]]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None, order: Optional[Literal["asc", "desc"]] = None, limit: Optional[int] = None) -> Result:
+        """One sector on one date or over a date range; all is every stock together.
+
+        Credits: 1, plus 1 per 100 rows beyond the first 100, plus 1 per 10 stock fields rolled up.
+
+        Docs: https://tickerdb.com/docs/sectors
+
+        Args:
+            sector: Sector slug, e.g. technology or financial-services; all is every stock together
+            timeframe: daily (default) or weekly
+            date: Point-in-time date, YYYY-MM-DD (data as known that day)
+            fields: Sector fields (sector_*), or stock fields to roll up per sector (up to 25): a band gives the stocks in each value, a number its median and quartiles. Default: every sector field
+            filters: Up to 10 conditions on sector fields as a JSON array of {field, op, value}
+            changes: true, or the sector bands to watch: only dates on which one of them changed
+            start: Start date, YYYY-MM-DD
+            end: End date, YYYY-MM-DD
+            order: Date ranges only: desc (newest first, default) or asc
+            limit: Date ranges only: rows per request (default 100, at most 2000)
+
+        """
+        return await self._call("sector", f"/v1/sectors/{_segment(sector)}", {"timeframe": timeframe, "date": date, "fields": fields, "filters": filters, "changes": changes, "start": start, "end": end, "order": order, "limit": limit}, None)
 
     async def diff(self, tickers: Names, *, timeframe: Optional[Literal["daily", "weekly"]] = None, start: Optional[DateLike] = None, end: Optional[DateLike] = None) -> Result:
         """What changed for chosen tickers: band flips and new events since the last run, or between two dates.
@@ -1551,7 +1649,7 @@ class AsyncAPI:
             tickers: Up to 50 tickers, comma-separated. Not needed with since
             lines: Comma-separated statement lines, e.g. revenue,net_income
             period: quarterly (default), annual or ttm
-            limit: Periods per ticker, newest first (default 8, at most 40); with since: rows per page (default 100, at most 1,000 with lines and 250 without) (at most 1000)
+            limit: With tickers: periods per ticker, newest first (default 8, at most 40). With since: rows per page (default 100, at most 1,000 with lines and 250 without)
             as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
             version: latest (default) or first_reported
             since: Timestamp: statements that became public after it
@@ -1619,7 +1717,24 @@ class AsyncAPI:
         """
         return await self._call("guidance", "/v1/guidance", {"tickers": tickers, "limit": limit, "period": period, "metrics": metrics, "as_of": as_of, "share_basis": share_basis}, None)
 
-    async def schema(self, *, search: Optional[str] = None, category: Optional[Names] = None, level: Optional[Literal["ticker", "market", "model", "statement"]] = None, compact: Optional[bool] = None, markers: Optional[bool] = None) -> Result:
+    async def kpis(self, tickers: Names, *, limit: Optional[int] = None, as_of: Optional[DateLike] = None, kpis: Optional[Names] = None, scope: Optional[Literal["all", "company", "segment"]] = None) -> Result:
+        """The operating KPIs each company states in its earnings press release (subscribers, recurring revenue, same-store sales, backlog, deliveries and more), per fiscal quarter, point in time.
+
+        Credits: 1 per 100 rows returned (1 minimum).
+
+        Docs: https://tickerdb.com/docs/kpis
+
+        Args:
+            tickers: Up to 50 tickers, comma-separated
+            limit: Fiscal quarters per ticker, newest first (default 8, at most 40)
+            as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
+            kpis: Only these kinds of KPI, comma-separated. other is a measure with no kind of its own
+            scope: company: company-wide figures. segment: figures for one segment, brand or region. all: both
+
+        """
+        return await self._call("kpis", "/v1/kpis", {"tickers": tickers, "limit": limit, "as_of": as_of, "kpis": kpis, "scope": scope}, None)
+
+    async def schema(self, *, search: Optional[str] = None, category: Optional[Names] = None, level: Optional[Literal["ticker", "sector", "market", "model", "statement"]] = None, compact: Optional[bool] = None, markers: Optional[bool] = None) -> Result:
         """Every field: its name, type, category, band values and description. Search it instead of guessing a field name.
 
         Credits: free (the burst limit of the account applies).
@@ -1629,7 +1744,7 @@ class AsyncAPI:
         Args:
             search: Words that must all appear in the field's name, category or description
             category: One or more field categories, comma-separated
-            level: ticker, market, model or statement
+            level: ticker, sector, market, model or statement
             compact: true: only the first sentence of each description
             markers: true: include the change-marker fields of every tracked band
 

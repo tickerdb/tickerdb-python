@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.3.0] - 2026-12-08
+
+Regenerated from the live API document.
+
+### Added
+
+- `sectors()`: every US stock sector on one date, with its own fields (`sector_*`: trend, breadth,
+  valuation, growth, returns against all stocks, rotation, ranks). Name up to 25 stock fields in
+  `fields` to see how each sector's stocks spread across them. `filters`, `changes`, `timeframe`,
+  `date`.
+- `sector(sector)`: one sector on a date or over a date range (`start`, `end`, `order`, `limit`).
+  `sector("all", fields=[...])` is every stock together.
+- `kpis()`: the operating KPIs each company states in its earnings press release, per fiscal
+  quarter, as known on any date (`as_of`). `kpis`, `scope` (`all`, `company`, `segment`). Pro and
+  Commercial plans.
+- The KPI fields in `fields` (`fundamentals_kpi_*`): same-store sales, ARR, RPO, backlog,
+  book-to-bill, net revenue retention, store count and organic revenue growth. Pro and Commercial
+  plans.
+
 ## [1.2.0] - 2026-12-06
 
 Regenerated from the live API document.
