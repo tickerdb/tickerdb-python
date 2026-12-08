@@ -333,7 +333,10 @@
                       ]
                     },
                     "ohlcv": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "open": {
                           "type": [
@@ -369,7 +372,10 @@
                       "additionalProperties": true
                     },
                     "trend": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "direction": {
                           "type": [
@@ -391,7 +397,10 @@
                         },
                         "stage": {},
                         "ma_slopes": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8": {
                               "type": [
@@ -445,7 +454,10 @@
                           ]
                         },
                         "moving_average_values": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8_price": {
                               "type": [
@@ -487,7 +499,10 @@
                           "additionalProperties": true
                         },
                         "distance_from_ma_zone": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8": {
                               "type": [
@@ -529,7 +544,10 @@
                           "additionalProperties": true
                         },
                         "distance_from_ma_pct": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8": {
                               "type": [
@@ -571,7 +589,10 @@
                           "additionalProperties": true
                         },
                         "ma_slopes_pct": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "ma_8": {
                               "type": [
@@ -628,7 +649,10 @@
                       "additionalProperties": true
                     },
                     "momentum": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "rsi": {
                           "type": [
@@ -695,7 +719,10 @@
                       "additionalProperties": true
                     },
                     "extremes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "condition": {
                           "type": [
@@ -718,7 +745,10 @@
                       "additionalProperties": true
                     },
                     "volatility": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "regime": {
                           "type": [
@@ -760,7 +790,10 @@
                       "additionalProperties": true
                     },
                     "volume": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "ratio_zone": {
                           "type": [
@@ -815,7 +848,10 @@
                       "additionalProperties": true
                     },
                     "support_level": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "level_price": {
                           "type": [
@@ -887,7 +923,10 @@
                       "additionalProperties": true
                     },
                     "resistance_level": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "level_price": {
                           "type": [
@@ -1662,7 +1701,10 @@
                       ]
                     },
                     "latest_dates_by_asset_class": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "stock": {
                           "type": [
@@ -1984,7 +2026,10 @@
                     },
                     "date": {},
                     "latest_dates_by_asset_class": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "stock": {
                           "type": [
@@ -2244,7 +2289,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "A token from page_tokens of the first page, to read another page"
+            "description": "A token from the first page's page_tokens (together they reach every row), or a page's next_page_token"
           },
           {
             "name": "dry_run",
@@ -2362,7 +2407,10 @@
                       ]
                     },
                     "cost": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "credits": {
                           "type": [
@@ -2662,7 +2710,10 @@
                       ]
                     },
                     "cost": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "credits": {
                           "type": [
@@ -3211,20 +3262,32 @@
                       ]
                     },
                     "changes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {},
                       "additionalProperties": true
                     },
                     "coverage_changes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {},
                       "additionalProperties": true
                     },
                     "ticker_context": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "AAPL": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "last_changed_date": {
                               "type": [
@@ -3236,7 +3299,10 @@
                           "additionalProperties": true
                         },
                         "MSFT": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "last_changed_date": {
                               "type": [
@@ -3411,7 +3477,10 @@
                   "type": "object",
                   "properties": {
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "q": {
                           "type": [
@@ -3715,7 +3784,10 @@
                       ]
                     },
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "etf_only": {
                           "type": [
@@ -4036,7 +4108,10 @@
                   "type": "object",
                   "properties": {
                     "fund": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "fund_id": {
                           "type": [
@@ -4111,7 +4186,10 @@
                       ]
                     },
                     "filing": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "accession": {
                           "type": [
@@ -4675,7 +4753,10 @@
                       ]
                     },
                     "source": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "fund_id": {
                           "type": [
@@ -4952,7 +5033,10 @@
                       }
                     },
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "ticker": {},
                         "type": {},
@@ -5361,7 +5445,10 @@
                   "type": "object",
                   "properties": {
                     "insider": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "slug": {
                           "type": [
@@ -5427,7 +5514,10 @@
                       ]
                     },
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "ticker": {},
                         "open_market_only": {
@@ -5828,7 +5918,10 @@
                   "type": "object",
                   "properties": {
                     "insider": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "slug": {
                           "type": [
@@ -5951,7 +6044,10 @@
                       ]
                     },
                     "filters": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "ticker": {}
                       },
@@ -7791,10 +7887,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "minimum": 1,
-              "maximum": 1000
+              "minimum": 1
             },
-            "description": "Periods per ticker, newest first (default 8, at most 40); with since: rows per page (default 100, at most 1,000 with lines and 250 without)",
+            "description": "With tickers: periods per ticker, newest first (default 8, at most 40). With since: rows per page (default 100, at most 1,000 with lines and 250 without)",
             "example": 2
           },
           {
@@ -8444,7 +8539,10 @@
                             ]
                           },
                           "income": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "revenue": {
                                 "type": [
@@ -8516,7 +8614,10 @@
                             "additionalProperties": true
                           },
                           "balance_sheet": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "cash": {
                                 "type": [
@@ -8608,7 +8709,10 @@
                             "additionalProperties": true
                           },
                           "cash_flow": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "operating_cash_flow": {
                                 "type": [
@@ -9115,7 +9219,10 @@
                                   ]
                                 },
                                 "revenue": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9128,7 +9235,10 @@
                                   "additionalProperties": true
                                 },
                                 "eps_diluted": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9146,7 +9256,10 @@
                                   "additionalProperties": true
                                 },
                                 "net_income": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9164,7 +9277,10 @@
                                   "additionalProperties": true
                                 },
                                 "operating_income": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9182,7 +9298,10 @@
                                   "additionalProperties": true
                                 },
                                 "operating_margin_pct": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "gaap": {
                                       "type": [
@@ -9200,7 +9319,10 @@
                                   "additionalProperties": true
                                 },
                                 "ebitda": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "adjusted": {
                                       "type": [
@@ -9212,7 +9334,10 @@
                                   "additionalProperties": true
                                 },
                                 "free_cash_flow": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "company_reported": {
                                       "type": [
@@ -9242,7 +9367,10 @@
                       }
                     },
                     "notes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "company_reported": {
                           "type": [
@@ -9644,7 +9772,10 @@
                                               ]
                                             },
                                             "revision": {
-                                              "type": "object",
+                                              "type": [
+                                                "object",
+                                                "null"
+                                              ],
                                               "properties": {
                                                 "direction": {
                                                   "type": [
@@ -9683,7 +9814,10 @@
                       }
                     },
                     "notes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "company_reported": {
                           "type": [
@@ -10114,16 +10248,28 @@
                       ]
                     },
                     "timeframes": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "daily": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "asset_classes": {
-                              "type": "object",
+                              "type": [
+                                "object",
+                                "null"
+                              ],
                               "properties": {
                                 "stock": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10153,7 +10299,10 @@
                                   "additionalProperties": true
                                 },
                                 "etf": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10183,7 +10332,10 @@
                                   "additionalProperties": true
                                 },
                                 "crypto": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10216,7 +10368,10 @@
                               "additionalProperties": true
                             },
                             "market": {
-                              "type": "object",
+                              "type": [
+                                "object",
+                                "null"
+                              ],
                               "properties": {
                                 "date": {
                                   "type": [
@@ -10282,13 +10437,22 @@
                           "additionalProperties": true
                         },
                         "weekly": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "asset_classes": {
-                              "type": "object",
+                              "type": [
+                                "object",
+                                "null"
+                              ],
                               "properties": {
                                 "stock": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10318,7 +10482,10 @@
                                   "additionalProperties": true
                                 },
                                 "etf": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10348,7 +10515,10 @@
                                   "additionalProperties": true
                                 },
                                 "crypto": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "date": {
                                       "type": [
@@ -10381,7 +10551,10 @@
                               "additionalProperties": true
                             },
                             "market": {
-                              "type": "object",
+                              "type": [
+                                "object",
+                                "null"
+                              ],
                               "properties": {
                                 "date": {
                                   "type": [
@@ -10645,7 +10818,10 @@
                       ]
                     },
                     "limits": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "monthly_requests": {
                           "type": [
@@ -10675,7 +10851,10 @@
                       "additionalProperties": true
                     },
                     "usage": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "monthly_requests_used": {
                           "type": [
@@ -11414,7 +11593,10 @@
                             ]
                           },
                           "score": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "now": {
                                 "type": [
@@ -11438,7 +11620,10 @@
                             "additionalProperties": true
                           },
                           "upside_pct": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "now": {
                                 "type": [
@@ -11462,7 +11647,10 @@
                             "additionalProperties": true
                           },
                           "downside_pct": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "now": {
                                 "type": [
@@ -11486,7 +11674,10 @@
                             "additionalProperties": true
                           },
                           "earnings": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "proximity_zone": {
                                 "type": [
@@ -11507,7 +11698,10 @@
                                 ]
                               },
                               "next": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "date": {
                                     "type": [
@@ -11548,7 +11742,10 @@
                             "additionalProperties": true
                           },
                           "insiders": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "buys": {
                                 "type": [

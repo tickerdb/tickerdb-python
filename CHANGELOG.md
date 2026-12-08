@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- `statement_lines()`: `limit` no longer claims one maximum of 1000. With `tickers` it is periods
+  per ticker (at most 40); with `since` it is rows per page (at most 1,000 with `lines`, 250
+  without).
+- `history()`: the first page's `page_tokens` reach every row, also when one asset has more rows
+  than `limit` (the API cuts it into several pages).
+- `openapi.json`: an object inside a response may be `null`, as the API serves it (for example
+  `status` `timeframes.daily.market`, `watchlist_diff` `earnings.next`).
+
 ## [1.2.0] - 2026-12-06
 
 Regenerated from the live API document.

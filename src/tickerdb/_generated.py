@@ -28,7 +28,7 @@ OPERATIONS: Dict[str, Operation] = {
     "model_history": Operation(name="model_history", method="GET", rows='rows', paging=None, max_limit=2000, auth=True, post_twin=False),
     "model_holdings": Operation(name="model_holdings", method="GET", rows='holdings', paging=None, max_limit=None, auth=True, post_twin=False),
     "model_trades": Operation(name="model_trades", method="GET", rows='trades', paging='offset', max_limit=1000, auth=True, post_twin=False),
-    "statement_lines": Operation(name="statement_lines", method="GET", rows='rows', paging=None, max_limit=1000, auth=True, post_twin=False),
+    "statement_lines": Operation(name="statement_lines", method="GET", rows='rows', paging=None, max_limit=None, auth=True, post_twin=False),
     "statements": Operation(name="statements", method="GET", rows='statements', paging=None, max_limit=40, auth=True, post_twin=False),
     "earnings": Operation(name="earnings", method="GET", rows='data', paging=None, max_limit=40, auth=True, post_twin=False),
     "guidance": Operation(name="guidance", method="GET", rows='data', paging=None, max_limit=20, auth=True, post_twin=False),
@@ -210,7 +210,7 @@ class SyncAPI:
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
             adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
             limit: Rows per page; the default and the most is the page size of your plan
-            page_token: A token from page_tokens of the first page, to read another page
+            page_token: A token from the first page's page_tokens (together they reach every row), or a page's next_page_token
             dry_run: true returns the price and the number of pages, without rows and without charging
 
         """
@@ -701,7 +701,7 @@ class SyncAPI:
             tickers: Up to 50 tickers, comma-separated. Not needed with since
             lines: Comma-separated statement lines, e.g. revenue,net_income
             period: quarterly (default), annual or ttm
-            limit: Periods per ticker, newest first (default 8, at most 40); with since: rows per page (default 100, at most 1,000 with lines and 250 without) (at most 1000)
+            limit: With tickers: periods per ticker, newest first (default 8, at most 40). With since: rows per page (default 100, at most 1,000 with lines and 250 without)
             as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
             version: latest (default) or first_reported
             since: Timestamp: statements that became public after it
@@ -1051,7 +1051,7 @@ class AsyncAPI:
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
             adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
             limit: Rows per page; the default and the most is the page size of your plan
-            page_token: A token from page_tokens of the first page, to read another page
+            page_token: A token from the first page's page_tokens (together they reach every row), or a page's next_page_token
             dry_run: true returns the price and the number of pages, without rows and without charging
 
         """
@@ -1551,7 +1551,7 @@ class AsyncAPI:
             tickers: Up to 50 tickers, comma-separated. Not needed with since
             lines: Comma-separated statement lines, e.g. revenue,net_income
             period: quarterly (default), annual or ttm
-            limit: Periods per ticker, newest first (default 8, at most 40); with since: rows per page (default 100, at most 1,000 with lines and 250 without) (at most 1000)
+            limit: With tickers: periods per ticker, newest first (default 8, at most 40). With since: rows per page (default 100, at most 1,000 with lines and 250 without)
             as_of: Knowledge cutoff, YYYY-MM-DD or a timestamp
             version: latest (default) or first_reported
             since: Timestamp: statements that became public after it
