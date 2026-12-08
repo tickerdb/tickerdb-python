@@ -51,8 +51,10 @@ One method per endpoint, with the endpoint's parameters as keyword arguments. Yo
 | `universe(fields)` | `/v1/universe` | Chosen fields for every asset on one date |
 | `history()` | `/v1/history` | Chosen fields for many assets over a date range |
 | `market()` | `/v1/market` | Market and macro fields per date |
+| `sectors()`, `sector(sector)` | `/v1/sectors` | Sector fields per date, and how a sector's stocks spread across any stock field |
 | `diff(tickers)` | `/v1/diff` | What changed for some tickers |
 | `statements(ticker)`, `statement_lines()` | `/v1/statements` | Financial statements from SEC filings, point in time |
+| `earnings(tickers)`, `guidance(tickers)`, `kpis(tickers)` | `/v1/earnings`, `/v1/guidance`, `/v1/kpis` | What companies said in their earnings releases: results, guidance and operating KPIs |
 | `insiders()`, `insider_trades(insider)`, `insider_holdings(insider)` | `/v1/insiders` | Company insiders, 13F institutions, members of Congress |
 | `funds()`, `fund_holdings(fund)`, `fund_holders(ticker)` | `/v1/funds` | Fund holdings from SEC N-PORT filings |
 | `indexes()`, `index_members(index)` | `/v1/indexes` | Index membership on a date |
