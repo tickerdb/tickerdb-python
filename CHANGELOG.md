@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.4.0] - 2026-12-13
+
+Regenerated from the live API document.
+
+### Added
+
+- Candle pattern fields in `fields` (`pattern_*_state`): hammer, hanging man, inverted hammer,
+  shooting star, bullish and bearish engulfing, doji (with `pattern_doji_type`), inside bar,
+  outside bar, morning star and evening star. Each says whether the pattern was detected, then
+  confirmed or failed.
+- Price gap fields in `fields` (`gap_*`): the gap at today's open (`gap_today_state`,
+  `gap_today_pct`, `gap_today_atr_zone`) and the nearest gap still open (`gap_open_state`,
+  `gap_open_age_days_count`, `gap_open_age_zone`, `gap_open_distance_pct`,
+  `gap_open_distance_zone`).
+
 ## [1.3.0] - 2026-12-08
 
 Regenerated from the live API document.

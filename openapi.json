@@ -22915,6 +22915,1106 @@
             ],
             "description": "The value range_52w_position_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
           },
+          "pattern_hammer_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "Hammer, a bullish one-day candle after a decline (before the pattern, the price is below its recent average and clearly lower than some days earlier): a small body near the top of the day's range, ..."
+          },
+          "pattern_hammer_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_hammer_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "pattern_hammer_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_hammer_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_hammer_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_hammer_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_hammer_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_hammer_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_hammer_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "The value pattern_hammer_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_hanging_man_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "Hanging man, a bearish one-day candle after a rise (before the pattern, the price is above its recent average and clearly higher than some days earlier): the hammer's shape (a small body near the t..."
+          },
+          "pattern_hanging_man_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_hanging_man_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long..."
+          },
+          "pattern_hanging_man_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_hanging_man_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_hanging_man_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_hanging_man_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_hanging_man_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_hanging_man_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_hanging_man_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "The value pattern_hanging_man_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_inverted_hammer_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "Inverted hammer, a bullish one-day candle after a decline (before the pattern, the price is below its recent average and clearly lower than some days earlier): a small body near the bottom of the d..."
+          },
+          "pattern_inverted_hammer_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_inverted_hammer_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a ..."
+          },
+          "pattern_inverted_hammer_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_inverted_hammer_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_inverted_hammer_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_inverted_hammer_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_inverted_hammer_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_inverted_hammer_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_inverted_hammer_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "The value pattern_inverted_hammer_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_shooting_star_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "Shooting star, a bearish one-day candle after a rise (before the pattern, the price is above its recent average and clearly higher than some days earlier): the inverted hammer's shape (a small body..."
+          },
+          "pattern_shooting_star_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_shooting_star_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a lo..."
+          },
+          "pattern_shooting_star_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_shooting_star_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_shooting_star_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_shooting_star_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_shooting_star_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_shooting_star_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_shooting_star_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "The value pattern_shooting_star_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_bullish_engulfing_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "Bullish engulfing, a two-day pattern after a decline (before the pattern, the price is below its recent average and clearly lower than some days earlier): a down day, then an up day whose body cove..."
+          },
+          "pattern_bullish_engulfing_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_bullish_engulfing_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for ..."
+          },
+          "pattern_bullish_engulfing_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_bullish_engulfing_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_bullish_engulfing_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_bullish_engulfing_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_bullish_engulfing_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_bullish_engulfing_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_bullish_engulfing_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "The value pattern_bullish_engulfing_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_bearish_engulfing_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "Bearish engulfing, a two-day pattern after a rise (before the pattern, the price is above its recent average and clearly higher than some days earlier): an up day, then a down day whose body covers..."
+          },
+          "pattern_bearish_engulfing_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_bearish_engulfing_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for ..."
+          },
+          "pattern_bearish_engulfing_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_bearish_engulfing_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_bearish_engulfing_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_bearish_engulfing_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_bearish_engulfing_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_bearish_engulfing_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_bearish_engulfing_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "The value pattern_bearish_engulfing_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_doji_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed_up",
+              "confirmed_down",
+              null
+            ],
+            "description": "Doji, a one-day candle that opens and closes at almost the same price: the body is a sliver of the day's range."
+          },
+          "pattern_doji_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_doji_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "pattern_doji_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_doji_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_doji_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_doji_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_doji_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_doji_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_doji_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed_up",
+              "confirmed_down",
+              null
+            ],
+            "description": "The value pattern_doji_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_doji_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "standard",
+              "dragonfly",
+              "gravestone",
+              null
+            ],
+            "description": "The kind of doji pattern_doji_state speaks of: dragonfly (almost no upper shadow, a long lower one), gravestone (almost no lower shadow, a long upper one), or standard (both). none whenever pattern..."
+          },
+          "pattern_doji_type_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_doji_type is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "pattern_doji_type_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_doji_type has held its current value; 1 means it changed on this row."
+          },
+          "pattern_doji_type_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_doji_type changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_doji_type_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_doji_type_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_doji_type_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "standard",
+              "dragonfly",
+              "gravestone",
+              null
+            ],
+            "description": "The value pattern_doji_type had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_inside_bar_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed_up",
+              "confirmed_down",
+              null
+            ],
+            "description": "Inside bar, a two-day pattern in any trend: a day with a wide range, then a day whose high and low both stay inside it. detected on the day the pattern prints at the close."
+          },
+          "pattern_inside_bar_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_inside_bar_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long ..."
+          },
+          "pattern_inside_bar_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_inside_bar_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_inside_bar_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_inside_bar_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_inside_bar_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_inside_bar_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_inside_bar_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed_up",
+              "confirmed_down",
+              null
+            ],
+            "description": "The value pattern_inside_bar_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_outside_bar_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed_up",
+              "confirmed_down",
+              null
+            ],
+            "description": "Outside bar, a two-day pattern in any trend: a day with a wide range whose high is above the previous day's high and whose low is below its low. detected on the day the pattern prints at the close."
+          },
+          "pattern_outside_bar_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_outside_bar_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long..."
+          },
+          "pattern_outside_bar_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_outside_bar_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_outside_bar_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_outside_bar_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_outside_bar_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_outside_bar_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_outside_bar_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed_up",
+              "confirmed_down",
+              null
+            ],
+            "description": "The value pattern_outside_bar_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_morning_star_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "Morning star, a bullish three-day pattern after a decline (before the pattern, the price is below its recent average and clearly lower than some days earlier): a down day with a long body, a day wi..."
+          },
+          "pattern_morning_star_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_morning_star_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a lon..."
+          },
+          "pattern_morning_star_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_morning_star_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_morning_star_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_morning_star_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_morning_star_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_morning_star_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_morning_star_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "The value pattern_morning_star_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "pattern_evening_star_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "Evening star, a bearish three-day pattern after a rise (before the pattern, the price is above its recent average and clearly higher than some days earlier): an up day with a long body, a day with ..."
+          },
+          "pattern_evening_star_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled pattern_evening_star_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a lon..."
+          },
+          "pattern_evening_star_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that pattern_evening_star_state has held its current value; 1 means it changed on this row."
+          },
+          "pattern_evening_star_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times pattern_evening_star_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "pattern_evening_star_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window pattern_evening_star_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "pattern_evening_star_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "detected",
+              "confirmed",
+              "failed",
+              null
+            ],
+            "description": "The value pattern_evening_star_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "gap_today_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "gap_up_held",
+              "gap_up_filled",
+              "gap_down_held",
+              "gap_down_filled",
+              null
+            ],
+            "description": "Whether the day opened with a price gap, and whether the gap was still open at the close."
+          },
+          "gap_today_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled gap_today_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "gap_today_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that gap_today_state has held its current value; 1 means it changed on this row."
+          },
+          "gap_today_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times gap_today_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "gap_today_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window gap_today_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "gap_today_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "gap_up_held",
+              "gap_up_filled",
+              "gap_down_held",
+              "gap_down_filled",
+              null
+            ],
+            "description": "The value gap_today_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "gap_today_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The open against the previous trading day's close, in percent (2.5 = opened 2.5% higher)."
+          },
+          "gap_today_atr_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "small",
+              "medium",
+              "large",
+              "extreme",
+              null
+            ],
+            "description": "How big today's gap is for this asset: the distance from the previous close to the open against the asset's average daily range over the last 14 days, from small to extreme."
+          },
+          "gap_today_atr_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled gap_today_atr_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "gap_today_atr_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that gap_today_atr_zone has held its current value; 1 means it changed on this row."
+          },
+          "gap_today_atr_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times gap_today_atr_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "gap_today_atr_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window gap_today_atr_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "gap_today_atr_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "small",
+              "medium",
+              "large",
+              "extreme",
+              null
+            ],
+            "description": "The value gap_today_atr_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "gap_open_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "open_up",
+              "open_down",
+              "filled_up",
+              "filled_down",
+              null
+            ],
+            "description": "The most recent gap of the last 60 trading days that has not been filled. open_up or open_down while it stays open. filled_up or filled_down only on the day it fills: the low reached the level a ga..."
+          },
+          "gap_open_state_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled gap_open_state is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "gap_open_state_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that gap_open_state has held its current value; 1 means it changed on this row."
+          },
+          "gap_open_state_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times gap_open_state changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "gap_open_state_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window gap_open_state_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "gap_open_state_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "open_up",
+              "open_down",
+              "filled_up",
+              "filled_down",
+              null
+            ],
+            "description": "The value gap_open_state had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "gap_open_age_days_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Trading days since the gap of gap_open_state opened: 0 on the gap day."
+          },
+          "gap_open_age_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "new",
+              "recent",
+              "aging",
+              "old",
+              null
+            ],
+            "description": "Band of gap_open_age_days_count, youngest to oldest: new, recent, aging, old. none when gap_open_state is none."
+          },
+          "gap_open_age_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled gap_open_age_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long time)."
+          },
+          "gap_open_age_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that gap_open_age_zone has held its current value; 1 means it changed on this row."
+          },
+          "gap_open_age_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times gap_open_age_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "gap_open_age_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window gap_open_age_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "gap_open_age_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "new",
+              "recent",
+              "aging",
+              "old",
+              null
+            ],
+            "description": "The value gap_open_age_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
+          "gap_open_distance_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How far the price must move from today's close to fill the open gap, in percent: negative under an open gap up (the price must fall), positive under an open gap down."
+          },
+          "gap_open_distance_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "near",
+              "moderate",
+              "far",
+              null
+            ],
+            "description": "How far today's close is from the level that fills the open gap, against the asset's average daily range: near, moderate, or far. none when no gap is open, and on the day the gap fills."
+          },
+          "gap_open_distance_zone_stability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fresh",
+              "holding",
+              "established",
+              "volatile",
+              null
+            ],
+            "description": "How settled gap_open_distance_zone is: volatile when it changed often in the last 30 days (12 weeks on weekly rows); otherwise fresh (just changed), holding, or established (unchanged for a long ti..."
+          },
+          "gap_open_distance_zone_periods": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Daily or weekly rows, including this one, that gap_open_distance_zone has held its current value; 1 means it changed on this row."
+          },
+          "gap_open_distance_zone_flips_recent_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many times gap_open_distance_zone changed value in the last 30 days (12 weeks on weekly rows)."
+          },
+          "gap_open_distance_zone_flips_lookback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The window gap_open_distance_zone_flips_recent_count covers: 30d on daily rows, 12w on weekly."
+          },
+          "gap_open_distance_zone_prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "near",
+              "moderate",
+              "far",
+              null
+            ],
+            "description": "The value gap_open_distance_zone had before it changed, on the row where it changed (when _periods = 1); null otherwise."
+          },
           "filing_exec_change_recent": {
             "type": [
               "boolean",
