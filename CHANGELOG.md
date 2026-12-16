@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.5.0] - 2026-12-16
+
+Regenerated from the live API document.
+
+### Added
+
+- Market breadth fields in `fields` (`market_*`): the percent of stocks below their 8, 20, 50, 100
+  and 200-day average and the same five averages in weeks (`market_stocks_below_ma8_pct`,
+  `market_stocks_below_ma8w_pct`), each with its band (`market_breadth_ma8_zone`), its percentile
+  over the last three years (`market_stocks_below_ma8_percentile`) and that percentile's band
+  (`market_breadth_ma8_history_zone`).
+- Sector breadth fields (`sector_*`): the percent of a sector's stocks above their 8, 20 and
+  100-period average beside 50 and 200, and a percentile and history band for all five.
+
+### Changed
+
+- `market()` on a date range returns fewer rows when you ask for very many fields (`fields=["*"]`).
+  `limit_note` in the response says how many.
+
 ## [1.4.0] - 2026-12-13
 
 Regenerated from the live API document.
