@@ -102,7 +102,7 @@ fields.find("rsi zone")                        # ['momentum_rsi_zone', 'momentum
 fields.TICKER["momentum_rsi_zone"].values      # ('deep_oversold', 'oversold', 'neutral_low', ...)
 ```
 
-`fields.TICKER`, `fields.MARKET` and `fields.MODEL` list every field with its type, band values and description. `db.schema(search="bull flag")` asks the API instead, with full descriptions.
+`fields.TICKER`, `fields.SECTOR`, `fields.MARKET` and `fields.MODEL` list every field with its type, band values and description. `db.schema(search="bull flag")` asks the API instead, with full descriptions.
 
 ## Search builder
 

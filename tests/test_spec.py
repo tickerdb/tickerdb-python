@@ -88,11 +88,17 @@ def test_field_tables_match_the_document(spec):
     assert list(fields.TICKER) == list(schemas["TickerFields"]["properties"])
     assert list(fields.MARKET) == list(schemas["MarketFields"]["properties"])
     assert list(fields.MODEL) == list(schemas["ModelFields"]["properties"])
+    assert list(fields.SECTOR) == list(schemas["SectorFields"]["properties"])
+    # every level the API has is listed: sector fields were missing from 1.3.0 to 1.5.0
+    levels = [name for name in schemas if name.endswith("Fields")]
+    assert len(levels) == 4, f"a new level needs a table in scripts/generate.py: {levels}"
     rsi = fields.TICKER["momentum_rsi_zone"]
     assert rsi.type == "string" and "oversold" in rsi.values
     assert fields.TICKER["market_cap_usd"].values is None
     assert "momentum_rsi_zone" in fields.find("rsi zone")
     assert fields.find("no_such_field_anywhere") == []
+    assert "sector_stocks_above_ma50_pct" in fields.find("sector above ma50")
+    assert fields.find("sector_trend").count("sector_trend") == 1       # on stock and sector rows
 
 
 @pytest.mark.parametrize("operation_id, name", [

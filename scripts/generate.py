@@ -229,6 +229,10 @@ def render_api(spec: Dict[str, Any]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+#: Table in fields.py -> the document's schema. tests/test_spec.py fails when the API adds a level.
+FIELD_TABLES = (("TICKER", "TickerFields"), ("SECTOR", "SectorFields"), ("MARKET", "MarketFields"), ("MODEL", "ModelFields"))
+
+
 def render_fields(spec: Dict[str, Any]) -> str:
     schemas = spec["components"]["schemas"]
     lines = [
@@ -251,7 +255,7 @@ def render_fields(spec: Dict[str, Any]) -> str:
         "",
         "",
     ]
-    for const, schema_name in (("TICKER", "TickerFields"), ("MARKET", "MarketFields"), ("MODEL", "ModelFields")):
+    for const, schema_name in FIELD_TABLES:
         lines.append(f"{const}: Dict[str, Field] = {{")
         for name, prop in schemas[schema_name]["properties"].items():
             kind = next(t for t in prop["type"] if t != "null")
@@ -263,7 +267,10 @@ def render_fields(spec: Dict[str, Any]) -> str:
         "def find(text: str) -> List[str]:",
         '    """The names of the fields, at any level, that contain every word of `text`."""',
         "    words = text.lower().replace(' ', '_').split('_')",
-        "    return [name for table in (TICKER, MARKET, MODEL) for name in table if all(word in name for word in words)]",
+        f"    tables = ({', '.join(const for const, _ in FIELD_TABLES)})",
+        "    # a few names are on both stock and sector rows (sector_trend): listed once",
+        "    names = dict.fromkeys(name for table in tables for name in table)",
+        "    return [name for name in names if all(word in name for word in words)]",
         "",
     ]
     return "\n".join(lines)
