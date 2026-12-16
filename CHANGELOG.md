@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.1] - 2026-12-16
+
+### Fixed
+
+- `fields.SECTOR` lists every sector field with its type, band values and description, and
+  `fields.find()` finds them. Sector fields already worked in `sectors()` and `sector()`, but the
+  list left them out.
+
 ## [1.5.0] - 2026-12-16
 
 Regenerated from the live API document.
