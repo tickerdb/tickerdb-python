@@ -260,7 +260,7 @@ class SyncAPI:
             filters: Up to 10 conditions on market fields as a JSON array of {field, op, value}
             changes: true, or the bands to watch: only dates on which one of them changed
             order: Date ranges only: desc (newest first, default) or asc
-            limit: Date ranges only: rows per request (default 100, at most 2000)
+            limit: Date ranges only: rows per request; lowered for very wide rows (fields=*), see limit_note (default 100, at most 2000)
 
         """
         return self._call("market", "/v1/market", {"timeframe": timeframe, "date": date, "start": start, "end": end, "fields": fields, "filters": filters, "changes": changes, "order": order, "limit": limit}, None)
@@ -1158,7 +1158,7 @@ class AsyncAPI:
             filters: Up to 10 conditions on market fields as a JSON array of {field, op, value}
             changes: true, or the bands to watch: only dates on which one of them changed
             order: Date ranges only: desc (newest first, default) or asc
-            limit: Date ranges only: rows per request (default 100, at most 2000)
+            limit: Date ranges only: rows per request; lowered for very wide rows (fields=*), see limit_note (default 100, at most 2000)
 
         """
         return await self._call("market", "/v1/market", {"timeframe": timeframe, "date": date, "start": start, "end": end, "fields": fields, "filters": filters, "changes": changes, "order": order, "limit": limit}, None)
