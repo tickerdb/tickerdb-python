@@ -258,7 +258,10 @@ def render_fields(spec: Dict[str, Any]) -> str:
     for const, schema_name in FIELD_TABLES:
         lines.append(f"{const}: Dict[str, Field] = {{")
         for name, prop in schemas[schema_name]["properties"].items():
-            kind = next(t for t in prop["type"] if t != "null")
+            kinds = [prop["type"]] if isinstance(prop["type"], str) else prop["type"]
+            kind = next(t for t in kinds if t != "null")
+            if kind == "array":
+                continue  # the changes list of a row, not a field
             values = tuple(v for v in prop["enum"] if v is not None) if "enum" in prop else None
             lines.append(f"    {name!r}: Field({kind!r}, {values!r}, {prop.get('description', '')!r}),")
         lines += ["}", ""]

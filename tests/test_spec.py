@@ -108,3 +108,9 @@ def test_field_tables_match_the_document(spec):
 ])
 def test_method_names(operation_id, name):
     assert generate.method_name(operation_id) == name
+
+
+def test_every_field_has_a_json_type():
+    for table in (fields.TICKER, fields.SECTOR, fields.MARKET, fields.MODEL):
+        for name, field in table.items():
+            assert field.type in {"string", "number", "integer", "boolean"}, (name, field.type)

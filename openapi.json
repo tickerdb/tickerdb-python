@@ -2280,7 +2280,7 @@
               "type": "integer",
               "minimum": 1
             },
-            "description": "Rows per page; the default and the most is the page size of your plan"
+            "description": "Rows per page; the default and the most is the page size of your plan: 20,000 rows (Free, Plus) or 90,000 (Pro, Commercial), fewer with many fields or long field names (600,000 values and about 33 MB of JSON a page). A larger limit is lowered to the page size (page_size, limit_note)"
           },
           {
             "name": "page_token",
@@ -3549,7 +3549,7 @@
               "default": 100,
               "maximum": 2000
             },
-            "description": "Date ranges only: rows per request"
+            "description": "Date ranges only: rows per request. With stock fields rolled up, at most 5,000 divided by their number (25 fields: 200 rows); a larger limit is a 400 with max_limit"
           }
         ],
         "x-rows": "rows",
@@ -5925,7 +5925,7 @@
             "schema": {
               "type": "boolean"
             },
-            "description": "true: only purchases and sales on the market (Form 4 codes P and S)"
+            "description": "true: only purchases and sales on the market (Form 4 codes P and S), without the few filings we read and found to be no trade"
           },
           {
             "name": "exclude_planned",
@@ -14227,7 +14227,7 @@
               "diverging",
               null
             ],
-            "description": "Whether volume backs trend_direction: confirmed = an uptrend with volume clearly above its 50-bar average or accumulation (volume_accumulation_state), or a downtrend with clearly above-average volu..."
+            "description": "Whether volume backs trend_direction: confirmed = an uptrend with volume clearly above its average (volume_ratio) or accumulation (volume_accumulation_state), or a downtrend with clearly above-aver..."
           },
           "trend_distance_ma8_zone": {
             "type": [
@@ -15551,7 +15551,7 @@
               "extremely_high",
               null
             ],
-            "description": "Band of volume_ratio (this bar's volume against the average of the previous 50 bars), lowest to highest: extremely_low, low, normal, above_average, high, extremely_high."
+            "description": "Band of volume_ratio (this bar's volume against the average of the previous 50 sessions, or of the previous 10 weeks on weekly rows), lowest to highest: extremely_low, low, normal, above_average, h..."
           },
           "volume_ratio_zone_prev": {
             "type": [
@@ -17561,7 +17561,7 @@
               "number",
               "null"
             ],
-            "description": "This bar's volume divided by the average volume of the previous 50 bars (this bar excluded), e.g. 1.8 = 80% above average."
+            "description": "This bar's volume divided by the average volume of the bars before it (this bar excluded): the previous 50 sessions on daily rows, the previous 10 weeks on weekly rows, e.g. 1.8 = 80% above average."
           },
           "volatility_atr_percentile": {
             "type": [
@@ -18263,6 +18263,18 @@
               "null"
             ],
             "description": "Composite valuation score, 0-100 (0 = cheapest, 100 = richest), from the P/E against the stock's own 5-year history, the P/E against its sector's median, and the P/B against its own 5-year history."
+          },
+          "fundamentals_valuation_basis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "pe_and_pb",
+              "pe_only",
+              null
+            ],
+            "description": "What fundamentals_valuation_percentile and fundamentals_valuation_zone are built from: pe_and_pb (both P/E readings and the P/B against its own history) or pe_only (the two P/E readings, for a stoc..."
           },
           "fundamentals_gross_margin_pct": {
             "type": [
@@ -24204,6 +24216,23 @@
             ],
             "description": "The median weekly P/E of the stock's own history that the current P/E is compared against."
           },
+          "garp_valuation_historic_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "no_positive_pe",
+              "no_trailing_eps",
+              "nonpositive_trailing_eps",
+              "pe_period_mismatch",
+              "non_operating_earnings",
+              "incomplete_financials",
+              "short_pe_history",
+              null
+            ],
+            "description": "Why garp_valuation_historic_score is null: no_positive_pe (a loss over the last twelve months, or no P/E), no_trailing_eps or nonpositive_trailing_eps (no positive EPS over the periods GARP reads),..."
+          },
           "garp_business_score": {
             "type": [
               "number",
@@ -24223,9 +24252,10 @@
               "no_financing_evidence",
               "tracking_group_mixed",
               "tracking_group_consolidated",
+              "annual_statements_only",
               null
             ],
-            "description": "Why garp_business_score is null: insufficient_inputs, stale_financials, or tracking_group_mixed (a tracking stock: its EPS is its group's while revenue, margins and cash flow are the whole issuer's..."
+            "description": "Why garp_business_score is null: insufficient_inputs, stale_financials, annual_statements_only (a foreign company whose newest readable statement is a full year: its interim results are not read ye..."
           },
           "garp_business_coverage_pct": {
             "type": [
@@ -24253,6 +24283,7 @@
               "no_financing_evidence",
               "tracking_group_mixed",
               "tracking_group_consolidated",
+              "annual_statements_only",
               null
             ],
             "description": "Why garp_resilience_score is null: insufficient_inputs, stale_financials, not_applicable_sector, no_financing_evidence, or tracking_group_consolidated (a tracking stock: the issuer's leverage and i..."

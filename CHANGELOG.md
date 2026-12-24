@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.6.0] - Unreleased
+
+Regenerated from the live API document (band contract 2.29.0).
+
+### Added
+
+- `fundamentals_valuation_basis`: whether the valuation band was built from P/E and P/B
+  (`pe_and_pb`) or from P/E alone (`pe_only`).
+- `garp_valuation_historic_reason`: why `garp_valuation_historic_score` is null, for example
+  `no_positive_pe` or `short_pe_history`.
+- `garp_business_reason` and `garp_resilience_reason` have a new value, `annual_statements_only`: a
+  foreign company whose newest statement we can read covers a full year.
+
+### Changed
+
+- `volume_ratio` and `volume_ratio_zone` say what they compare with: the previous 50 sessions on
+  daily rows, the previous 10 weeks on weekly rows. The values are the same as before.
+- `history()` says how many rows a page holds: 20,000 on Free and Plus, 90,000 on Pro and
+  Commercial, fewer with many fields.
+- `sector()` on a date range takes at most 5,000 rows divided by the number of stock fields you roll
+  up. A larger `limit` is an error that names the most you can ask for.
+- `insider_trades(open_market_only=True)` leaves out the few filings we read and found to be no trade.
+
+### Fixed
+
+- `fields.SECTOR` gives the type of `sector`, `slug` and `date` as `string`. It was `s`.
+
 ## [1.5.1] - 2026-12-16
 
 ### Fixed
