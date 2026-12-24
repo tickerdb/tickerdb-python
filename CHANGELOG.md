@@ -23,6 +23,10 @@ Regenerated from the live API document (band contract 2.29.0).
   up. A larger `limit` is an error that names the most you can ask for.
 - `insider_trades(open_market_only=True)` leaves out the few filings we read and found to be no trade.
 
+### Fixed
+
+- `fields.SECTOR` gives the type of `sector`, `slug` and `date` as `string`. It was `s`.
+
 ## [1.5.1] - 2026-12-16
 
 ### Fixed

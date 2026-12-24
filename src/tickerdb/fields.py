@@ -1110,9 +1110,9 @@ TICKER: Dict[str, Field] = {
 }
 
 SECTOR: Dict[str, Field] = {
-    'sector': Field('s', None, 'The sector name, or All for every stock together'),
-    'slug': Field('s', None, 'The sector as it appears in the URL'),
-    'date': Field('s', None, ''),
+    'sector': Field('string', None, 'The sector name, or All for every stock together'),
+    'slug': Field('string', None, 'The sector as it appears in the URL'),
+    'date': Field('string', None, ''),
     'data_status': Field('string', ('preliminary', 'eod'), "preliminary until the day's final numbers are out"),
     'sector_rsi_zone': Field('string', ('deep_oversold', 'oversold', 'neutral_low', 'neutral', 'neutral_high', 'overbought', 'deep_overbought'), "Whether the sector's members lean overbought or oversold: the share of its assets with an RSI above neutral less the share below, as a band from oversold through neutral_low, neutral and neutral_hi..."),
     'sector_trend': Field('string', ('strong_uptrend', 'uptrend', 'neutral', 'downtrend', 'strong_downtrend'), "Which way the sector's members are trending: the share of its assets in an uptrend less the share in a downtrend, as a band from strong_downtrend to strong_uptrend. neutral when the two shares are ..."),
