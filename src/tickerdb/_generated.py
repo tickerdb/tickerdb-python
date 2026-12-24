@@ -212,7 +212,7 @@ class SyncAPI:
             held_by: Fund ticker, e.g. SPY (holdings on the date)
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
             adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
-            limit: Rows per page; the default and the most is the page size of your plan
+            limit: Rows per page; the default and the most is the page size of your plan: 20,000 rows (Free, Plus) or 90,000 (Pro, Commercial), fewer with many fields or long field names (600,000 values and about 33 MB of JSON a page). A larger limit is lowered to the page size (page_size, limit_note)
             page_token: A token from the first page's page_tokens (together they reach every row), or a page's next_page_token
             dry_run: true returns the price and the number of pages, without rows and without charging
 
@@ -237,7 +237,7 @@ class SyncAPI:
             held_by: Fund ticker, e.g. SPY (holdings on the date)
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
             adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
-            limit: Rows per page; the default and the most is the page size of your plan
+            limit: Rows per page; the default and the most is the page size of your plan: 20,000 rows (Free, Plus) or 90,000 (Pro, Commercial), fewer with many fields or long field names (600,000 values and about 33 MB of JSON a page). A larger limit is lowered to the page size (page_size, limit_note)
 
             max_rows: Stop after this many rows
 
@@ -299,7 +299,7 @@ class SyncAPI:
             start: Start date, YYYY-MM-DD
             end: End date, YYYY-MM-DD
             order: Date ranges only: desc (newest first, default) or asc
-            limit: Date ranges only: rows per request (default 100, at most 2000)
+            limit: Date ranges only: rows per request. With stock fields rolled up, at most 5,000 divided by their number (25 fields: 200 rows); a larger limit is a 400 with max_limit (default 100, at most 2000)
 
         """
         return self._call("sector", f"/v1/sectors/{_segment(sector)}", {"timeframe": timeframe, "date": date, "fields": fields, "filters": filters, "changes": changes, "start": start, "end": end, "order": order, "limit": limit}, None)
@@ -500,7 +500,7 @@ class SyncAPI:
             start: Disclosure dates, inclusive
             end: Disclosure dates, inclusive
             ticker: Only trades in this company
-            open_market_only: true: only purchases and sales on the market (Form 4 codes P and S)
+            open_market_only: true: only purchases and sales on the market (Form 4 codes P and S), without the few filings we read and found to be no trade
             exclude_planned: true: leave out trades under a Rule 10b5-1 plan
             owner: Congress only: self, SP (spouse), JT (joint) or DC (dependent child)
             exclude_options: Congress only: true leaves out options
@@ -523,7 +523,7 @@ class SyncAPI:
             start: Disclosure dates, inclusive
             end: Disclosure dates, inclusive
             ticker: Only trades in this company
-            open_market_only: true: only purchases and sales on the market (Form 4 codes P and S)
+            open_market_only: true: only purchases and sales on the market (Form 4 codes P and S), without the few filings we read and found to be no trade
             exclude_planned: true: leave out trades under a Rule 10b5-1 plan
             owner: Congress only: self, SP (spouse), JT (joint) or DC (dependent child)
             exclude_options: Congress only: true leaves out options
@@ -1109,7 +1109,7 @@ class AsyncAPI:
             held_by: Fund ticker, e.g. SPY (holdings on the date)
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
             adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
-            limit: Rows per page; the default and the most is the page size of your plan
+            limit: Rows per page; the default and the most is the page size of your plan: 20,000 rows (Free, Plus) or 90,000 (Pro, Commercial), fewer with many fields or long field names (600,000 values and about 33 MB of JSON a page). A larger limit is lowered to the page size (page_size, limit_note)
             page_token: A token from the first page's page_tokens (together they reach every row), or a page's next_page_token
             dry_run: true returns the price and the number of pages, without rows and without charging
 
@@ -1134,7 +1134,7 @@ class AsyncAPI:
             held_by: Fund ticker, e.g. SPY (holdings on the date)
             ohlcv: true adds the price bar to each row (ohlcv_open, ohlcv_high, ohlcv_low, ohlcv_close, ohlcv_volume)
             adjustment: Basis of the bars (ohlcv=true) and of the price fields (trend_ma*_price, support/resistance_level_price): split (default), split_dividend (total return) or raw (each row date's own basis, as stored)
-            limit: Rows per page; the default and the most is the page size of your plan
+            limit: Rows per page; the default and the most is the page size of your plan: 20,000 rows (Free, Plus) or 90,000 (Pro, Commercial), fewer with many fields or long field names (600,000 values and about 33 MB of JSON a page). A larger limit is lowered to the page size (page_size, limit_note)
 
             max_rows: Stop after this many rows
 
@@ -1197,7 +1197,7 @@ class AsyncAPI:
             start: Start date, YYYY-MM-DD
             end: End date, YYYY-MM-DD
             order: Date ranges only: desc (newest first, default) or asc
-            limit: Date ranges only: rows per request (default 100, at most 2000)
+            limit: Date ranges only: rows per request. With stock fields rolled up, at most 5,000 divided by their number (25 fields: 200 rows); a larger limit is a 400 with max_limit (default 100, at most 2000)
 
         """
         return await self._call("sector", f"/v1/sectors/{_segment(sector)}", {"timeframe": timeframe, "date": date, "fields": fields, "filters": filters, "changes": changes, "start": start, "end": end, "order": order, "limit": limit}, None)
@@ -1402,7 +1402,7 @@ class AsyncAPI:
             start: Disclosure dates, inclusive
             end: Disclosure dates, inclusive
             ticker: Only trades in this company
-            open_market_only: true: only purchases and sales on the market (Form 4 codes P and S)
+            open_market_only: true: only purchases and sales on the market (Form 4 codes P and S), without the few filings we read and found to be no trade
             exclude_planned: true: leave out trades under a Rule 10b5-1 plan
             owner: Congress only: self, SP (spouse), JT (joint) or DC (dependent child)
             exclude_options: Congress only: true leaves out options
@@ -1425,7 +1425,7 @@ class AsyncAPI:
             start: Disclosure dates, inclusive
             end: Disclosure dates, inclusive
             ticker: Only trades in this company
-            open_market_only: true: only purchases and sales on the market (Form 4 codes P and S)
+            open_market_only: true: only purchases and sales on the market (Form 4 codes P and S), without the few filings we read and found to be no trade
             exclude_planned: true: leave out trades under a Rule 10b5-1 plan
             owner: Congress only: self, SP (spouse), JT (joint) or DC (dependent child)
             exclude_options: Congress only: true leaves out options
